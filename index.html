@@ -413,6 +413,211 @@
     .laura-show .laura-cap{padding:9px 16px 10px;text-align:center;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,245,232,.62);border-top:1px solid rgba(200,155,60,.45);background:linear-gradient(180deg,#10243f,#0c1c33)}
     .laura-show .laura-cap span{color:var(--gold-soft);font-weight:600}
 
+    body.share-open { overflow: hidden; }
+
+    .share-launch { margin-top: 18px; }
+    .share-launch-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border: none;
+      border-radius: 12px;
+      background: var(--navy);
+      color: var(--cream);
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .share-launch-btn:hover { box-shadow: 0 8px 18px rgba(14, 31, 56, 0.25); }
+    .share-launch p {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--gray-500);
+      text-align: center;
+    }
+
+    .share-modal[hidden] { display: none !important; }
+    .share-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(8, 16, 28, 0.72);
+      padding: 16px 16px calc(24px + env(safe-area-inset-bottom));
+    }
+    .share-panel {
+      max-width: 1080px;
+      margin: 0 auto;
+      background: var(--cream);
+      color: var(--navy);
+      border-radius: 18px;
+      box-shadow: inset 0 4px 0 var(--gold), var(--shadow);
+      padding: 20px 20px 24px;
+    }
+    .share-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .share-head h2 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--navy);
+    }
+    .share-close {
+      border: none;
+      background: transparent;
+      color: var(--navy);
+      font-size: 1.6rem;
+      line-height: 1;
+      cursor: pointer;
+      padding: 6px 10px;
+    }
+    .share-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(280px, 400px);
+      gap: 22px;
+      align-items: start;
+    }
+    .share-preview { position: sticky; top: 12px; }
+    .share-preview canvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+      background: var(--navy);
+      box-shadow: 0 16px 36px rgba(14, 31, 56, 0.28);
+    }
+    .share-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .share-actions button,
+    .share-inline button,
+    .text-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 12px 14px;
+    }
+    .share-actions button { flex: 1 1 160px; }
+    .btn-gold {
+      background: linear-gradient(135deg, #d6aa4a 0%, #b9892c 100%);
+      color: var(--navy);
+      font-weight: 800;
+    }
+    .btn-navy { background: var(--navy); color: var(--cream); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--navy);
+      border: 1.5px solid var(--gold) !important;
+    }
+    .share-block { margin-bottom: 16px; }
+    .share-block h3 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+    }
+    .share-help {
+      font-size: 0.82rem;
+      color: var(--gray-500);
+      margin-bottom: 10px;
+      text-transform: none;
+      letter-spacing: 0;
+      font-weight: 500;
+    }
+    .share-inline { display: flex; gap: 8px; }
+    .share-inline input { flex: 1; min-width: 0; }
+    .share-panel input[type="text"],
+    .share-panel input[type="url"],
+    .share-panel textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--gray-200);
+      border-radius: 10px;
+      font-size: 16px;
+      color: var(--navy);
+      background: #fff;
+      font-family: inherit;
+    }
+    .share-panel textarea { min-height: 88px; resize: vertical; }
+    .share-status {
+      min-height: 1.3em;
+      font-size: 0.86rem;
+      color: var(--navy);
+      margin-top: 8px;
+    }
+    .ped-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .dropzone {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 112px;
+      border: 1.5px dashed var(--gold);
+      border-radius: 12px;
+      background: #fff;
+      overflow: hidden;
+      text-align: center;
+      color: var(--gray-500);
+      font-size: 0.9rem;
+    }
+    .dropzone.drag { background: #fff8e8; }
+    .dropzone img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+    .dropzone img[hidden],
+    .dropzone span[hidden],
+    #sharePhotoRemove[hidden],
+    #shareNative[hidden] {
+      display: none !important;
+    }
+    .dropzone input[type="file"] {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .text-btn {
+      margin-top: 8px;
+      background: transparent;
+      color: var(--navy);
+      padding: 0;
+      min-height: 32px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+    #shareFallback {
+      border: 1px solid transparent;
+      border-radius: 14px;
+      padding: 4px;
+    }
+    #shareFallback.attention { border-color: var(--gold); background: rgba(200, 155, 60, 0.08); }
+
+    @media (max-width: 800px) {
+      .share-grid { grid-template-columns: 1fr; }
+      .share-preview { order: -1; position: static; }
+      .ped-grid { grid-template-columns: 1fr; }
+      .share-inline { flex-direction: column; }
+      .share-actions button { flex-basis: 100%; }
+    }
   </style>
 </head>
 <body>
@@ -514,6 +719,11 @@
       <div class="data-note">
         <strong>Note:</strong> These projections use 703 Arrowhead cows (Dec 2026, adjusted for post-7-year growth) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 35% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average.
       </div>
+
+      <div class="share-launch">
+        <button type="button" class="share-launch-btn" id="shareBtn">Share</button>
+        <p>Image or PDF with the projection, photo, and pedigree.</p>
+      </div>
     </div>
 
     <footer>
@@ -522,6 +732,96 @@
     </footer>
   </div>
 
+  <div id="shareModal" class="share-modal" hidden>
+    <div class="share-panel" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <div class="share-head">
+        <h2 id="shareTitle">Share projection</h2>
+        <button type="button" class="share-close" id="shareClose" aria-label="Close">×</button>
+      </div>
+      <div class="share-grid">
+        <div class="share-form">
+          <div class="share-block">
+            <h3>Hired Hand animal</h3>
+            <p class="share-help">Paste a ranch link such as blueduckfarmtx.com/Default.aspx?AnimalID=… or a hiredhandlive.com listing. If that site blocks the read, add the photo and pedigree below.</p>
+            <div class="share-inline">
+              <input type="url" id="shareUrl" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://www.blueduckfarmtx.com/Default.aspx?AnimalID=" aria-label="Hired Hand animal link" />
+              <button type="button" class="btn-navy" id="shareLoad">Load animal</button>
+            </div>
+            <div class="share-status" id="shareStatus" role="status"></div>
+          </div>
+
+          <div id="shareFallback">
+            <div class="share-block">
+              <h3>Photo and name</h3>
+              <label for="shareName">Name</label>
+              <input type="text" id="shareName" autocomplete="off" style="margin-bottom: 12px;" />
+              <label>Photo</label>
+              <div class="dropzone" id="shareDrop">
+                <input type="file" id="sharePhoto" accept="image/*" aria-label="Animal photo" />
+                <span id="sharePhotoHint">Drop a photo here, or tap to choose one</span>
+                <img id="sharePhotoThumb" alt="" hidden />
+              </div>
+              <button type="button" class="text-btn" id="sharePhotoRemove" hidden>Remove photo</button>
+            </div>
+
+            <div class="share-block">
+              <h3>Pedigree</h3>
+              <p class="share-help">Copy the animal page and paste it here, or type the names. PGS and PGD are the sire’s parents. MGS and MGD are the dam’s parents.</p>
+              <label for="sharePaste">Copied Hired Hand page</label>
+              <textarea id="sharePaste" placeholder="Paste the animal page here"></textarea>
+              <div class="share-inline" style="margin: 8px 0 14px;">
+                <button type="button" class="btn-ghost" id="shareFillPaste">Fill from pasted page</button>
+              </div>
+              <div class="ped-grid">
+                <div class="form-group">
+                  <label for="pedSire">Sire</label>
+                  <input type="text" id="pedSire" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="pedDam">Dam</label>
+                  <input type="text" id="pedDam" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="pedPgs">Paternal grandsire</label>
+                  <input type="text" id="pedPgs" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="pedPgd">Paternal granddam</label>
+                  <input type="text" id="pedPgd" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="pedMgs">Maternal grandsire</label>
+                  <input type="text" id="pedMgs" autocomplete="off" />
+                </div>
+                <div class="form-group">
+                  <label for="pedMgd">Maternal granddam</label>
+                  <input type="text" id="pedMgd" autocomplete="off" />
+                </div>
+              </div>
+            </div>
+
+            <div class="share-block">
+              <label for="shareMeasurements">Recorded horn measurements</label>
+              <textarea id="shareMeasurements" placeholder="75&quot; TTT · 11/30/2026"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="share-preview">
+          <canvas id="shareCanvas" aria-label="Share card preview"></canvas>
+          <div class="share-actions">
+            <button type="button" class="btn-gold" id="sharePng">Download Image (PNG)</button>
+            <button type="button" class="btn-navy" id="sharePdf">Download / Save PDF</button>
+            <button type="button" class="btn-ghost" id="shareNative" hidden>Native Share</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/hiredhand.js"></script>
+  <script src="js/share-card.js"></script>
+  <script src="js/share-ui.js"></script>
   <script>
     // =====================================================
     // GROWTH MODELS  (easily editable)
@@ -581,6 +881,12 @@
       if (y === 0) return `${m} mo`;
       if (m === 0) return `${y} yr`;
       return `${y} yr ${m} mo`;
+    }
+
+    function formatMDY(iso) {
+      const parts = String(iso || "").split("-");
+      if (parts.length !== 3) return iso;
+      return Number(parts[1]) + "/" + Number(parts[2]) + "/" + parts[0];
     }
 
     // Linear interpolation between milestones
@@ -674,25 +980,62 @@
         body.innerHTML = "";
 
         const displayAges = [6, 12, 18, 24, 36, 48, 60, 84, 120, 180];
-
-        displayAges.forEach(function (m) {
+        const milestones = displayAges.map(function (m) {
           const p = getPercentAtAge(currentSex, m);
           const pred = mature * p;
           const growthLeft = Math.max(0, mature - pred);
+          return {
+            months: m,
+            label: formatAge(m),
+            pctLabel: (p * 100).toFixed(1) + "%",
+            hornLabel: pred.toFixed(1) + "\"",
+            leftLabel: growthLeft < 0.3 ? "—" : "+" + growthLeft.toFixed(1) + "\"",
+            closest: false
+          };
+        });
+        let closestIdx = 0;
+        milestones.forEach(function (row, index) {
+          if (Math.abs(row.months - ageMo) < Math.abs(milestones[closestIdx].months - ageMo)) closestIdx = index;
+        });
+        milestones[closestIdx].closest = true;
 
+        milestones.forEach(function (row) {
           const tr = document.createElement("tr");
-          if (Math.abs(m - ageMo) <= 3) {
-            tr.classList.add("current-row");
-          }
-
+          if (Math.abs(row.months - ageMo) <= 3) tr.classList.add("current-row");
           tr.innerHTML =
-            "<td>" + formatAge(m) + "</td>" +
-            "<td>" + (p * 100).toFixed(1) + "%</td>" +
-            "<td>" + pred.toFixed(1) + "\"</td>" +
-            "<td>" + (growthLeft < 0.3 ? "—" : "+" + growthLeft.toFixed(1) + "\"") + "</td>";
-
+            "<td>" + row.label + "</td>" +
+            "<td>" + row.pctLabel + "</td>" +
+            "<td>" + row.hornLabel + "</td>" +
+            "<td>" + row.leftLabel + "</td>";
           body.appendChild(tr);
         });
+
+        const curve = [];
+        for (let m = 6; m <= 180; m += 3) {
+          curve.push({ months: m, inches: mature * getPercentAtAge(currentSex, m) });
+        }
+
+        const stillToGrow = Math.max(0, mature - ttt);
+        window.__hornPrediction = {
+          sex: currentSex,
+          sexLabel: GROWTH_MODELS[currentSex].label,
+          ageMonths: ageMo,
+          ageLabel: formatAge(ageMo),
+          ttt: ttt,
+          tttLabel: window.HiredHand ? window.HiredHand.formatInches(ttt) : String(ttt),
+          mature: mature,
+          matureLabel: mature.toFixed(1),
+          pctLabel: (pct * 100).toFixed(1) + "%",
+          multiplierLabel: multiplier.toFixed(3) + "×",
+          leftLabel: stillToGrow < 0.3 ? "—" : stillToGrow.toFixed(1) + "\"",
+          dobLabel: formatMDY(dobStr),
+          measLabel: formatMDY(measStr),
+          milestones: milestones,
+          curve: curve,
+          versionLabel: "v6 · 703 cows / 100 bulls",
+          disclaimer: "Individual animals can exceed or fall short of the average."
+        };
+        if (window.ShareUI) window.ShareUI.onPredicted(window.__hornPrediction);
 
         // Show results
         const resultsEl = document.getElementById("results");
