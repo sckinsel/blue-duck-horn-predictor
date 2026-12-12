@@ -6,6 +6,7 @@ struct BlueDuckHornPredictorApp: App {
 
     init() {
         FarmTheme.applyChrome()
+        ScreenshotDemo.prepareLaunch()
     }
 
     var body: some Scene {

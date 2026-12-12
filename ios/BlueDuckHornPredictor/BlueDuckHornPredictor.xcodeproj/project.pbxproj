@@ -67,6 +67,13 @@
 			fileRef = 41DAF02471BF26C56D208428 /* BlueDuckHornPredictorTests/HerdChecks.swift */;
 		};
 
+		25599653996EDA48E6BDBC5B /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ScreenshotDemoTests.swift;
+			sourceTree = "<group>";
+		};
+
 		2960E397142664163425DB4C /* PBXProject */ = {
 			isa = PBXProject;
 			attributes = {
@@ -250,11 +257,17 @@
 			sourceTree = "<group>";
 		};
 
+		64324BE0E8F14BE01DD042C1 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = D535164982785FA5C3807546 /* BlueDuckHornPredictor/Model/ScreenshotDemo.swift */;
+		};
+
 		6AA02D44832851CEDF7C1F98 /* PBXGroup */ = {
 			isa = PBXGroup;
 			children = (
 				D5FE85CA4BF3D9A365F72F6F,
 				6B6502E569235571B06A1E22,
+				D535164982785FA5C3807546,
 			);
 			name = Model;
 			path = Model;
@@ -283,6 +296,7 @@
 				C9A1B779A9C96DDEB06FDAAB,
 				2279EAEAE8D090D9B728A166,
 				DA6169B1749EE0659FC4ABAF,
+				64324BE0E8F14BE01DD042C1,
 				97D17D3DF6D8E7AE2877AEC9,
 				FDD62B1CD4B155E8B140D594,
 				A1E1A7F2C5176E39B0BDED0E,
@@ -343,6 +357,7 @@
 				8866ECEA00FEEBEE8840A905,
 				E9E6EC3E440E20ED0221E597,
 				B8E1FBBA43F9C5F50804EA52,
+				B7C8C069F5ACDF0CB21D4BEB,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -420,6 +435,11 @@
 		AB4CB2B798B565D1CDB1AFAB /* PBXBuildFile */ = {
 			isa = PBXBuildFile;
 			fileRef = BA7E4BC78365D534694C3E62 /* BlueDuckHornPredictor/Views/HerdView.swift */;
+		};
+
+		B7C8C069F5ACDF0CB21D4BEB /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 25599653996EDA48E6BDBC5B /* BlueDuckHornPredictorTests/ScreenshotDemoTests.swift */;
 		};
 
 		B8E1FBBA43F9C5F50804EA52 /* PBXBuildFile */ = {
@@ -581,6 +601,13 @@
 			fileRef = 43C7DB505EE98BD15F7B706D /* BlueDuckHornPredictor/Views/RootView.swift */;
 		};
 
+		D535164982785FA5C3807546 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ScreenshotDemo.swift;
+			sourceTree = "<group>";
+		};
+
 		D5FE85CA4BF3D9A365F72F6F /* PBXFileReference */ = {
 			isa = PBXFileReference;
 			lastKnownFileType = sourcecode.swift;
@@ -595,6 +622,7 @@
 				BD0D8F3966CA281B9E335F2D,
 				BD536DDF97FFA8C621FF1F89,
 				C2E5229D8E8C324DB21A653F,
+				25599653996EDA48E6BDBC5B,
 				BA5CACB5284E78C10281FE41,
 			);
 			name = BlueDuckHornPredictorTests;

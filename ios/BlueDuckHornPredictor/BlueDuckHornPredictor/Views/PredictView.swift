@@ -4,11 +4,13 @@ struct PredictView: View {
     @Environment(HerdStore.self) private var store
     @Binding var tab: AppTab
 
-    @State private var birthDate = Calendar.current.date(byAdding: .year, value: -2, to: Date()) ?? Date()
-    @State private var measurementDate = Date()
+    @State private var birthDate = ScreenshotDemo.scriptedBirth()?.date()
+        ?? Calendar.current.date(byAdding: .year, value: -2, to: Date())
+        ?? Date()
+    @State private var measurementDate = ScreenshotDemo.scriptedMeasurement()?.date() ?? Date()
     @State private var sex: AnimalSex = .cow
-    @State private var tipText = ""
-    @State private var showAbout = false
+    @State private var tipText = ScreenshotDemo.tipText()
+    @State private var showAbout = ScreenshotDemo.showsMethodology()
     @State private var showSave = false
     @State private var sharePayload: SharePayload?
     @FocusState private var tipFocused: Bool
@@ -38,28 +40,47 @@ struct PredictView: View {
         NavigationStack {
             ZStack {
                 FarmBackground()
-                ScrollView {
-                    VStack(spacing: 18) {
-                        FarmHeader()
-                        LauraBanner()
-                        inputCard
-                        if let prediction {
-                            resultCard(prediction)
-                            curveCard(prediction)
-                            milestoneCard(prediction)
+                ScrollViewReader { proxy in
+                    ScrollView {
+                        VStack(spacing: 18) {
+                            FarmHeader()
+                            LauraBanner()
+                            inputCard
+                            if let prediction {
+                                resultCard(prediction)
+                                    .id("screenshot-prediction")
+                                curveCard(prediction)
+                                    .id("screenshot-chart")
+                                milestoneCard(prediction)
+                                    .id("screenshot-milestones")
+                            }
+                            Text("Blue Duck Farm · \(HornEngine.versionLabel)")
+                                .font(.caption)
+                                .foregroundStyle(FarmTheme.brassSoft.opacity(0.85))
+                                .multilineTextAlignment(.center)
+                                .padding(.top, 4)
                         }
-                        Text("Blue Duck Farm · \(HornEngine.versionLabel)")
-                            .font(.caption)
-                            .foregroundStyle(FarmTheme.brassSoft.opacity(0.85))
-                            .multilineTextAlignment(.center)
-                            .padding(.top, 4)
+                        .padding(.horizontal, 16)
+                        .padding(.bottom, 28)
+                        .frame(maxWidth: 720)
+                        .frame(maxWidth: .infinity)
                     }
-                    .padding(.horizontal, 16)
-                    .padding(.bottom, 28)
-                    .frame(maxWidth: 720)
-                    .frame(maxWidth: .infinity)
+                    .scrollDismissesKeyboard(.interactively)
+                    .scrollIndicators(ScreenshotDemo.isEnabled() ? .hidden : .automatic)
+                    .task {
+                        guard ScreenshotDemo.isEnabled() else { return }
+                        let screen = ScreenshotDemo.screen()
+                        guard screen == .predict || screen == .methodology else { return }
+                        if screen == .predict {
+                            try? await Task.sleep(nanoseconds: 400_000_000)
+                            proxy.scrollTo("screenshot-prediction", anchor: .top)
+                            try? await Task.sleep(nanoseconds: 900_000_000)
+                        } else {
+                            try? await Task.sleep(nanoseconds: 1_200_000_000)
+                        }
+                        ScreenshotDemo.markReady()
+                    }
                 }
-                .scrollDismissesKeyboard(.interactively)
             }
             .overlay(alignment: .topTrailing) {
                 Button {

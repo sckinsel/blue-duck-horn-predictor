@@ -1,0 +1,128 @@
+name: iOS Release
+
+on:
+  workflow_dispatch:
+    inputs:
+      upload_to_app_store:
+        description: Archive and upload to App Store Connect when the API key secrets are set
+        type: boolean
+        default: true
+      build_number:
+        description: CURRENT_PROJECT_VERSION. Leave blank to use the GitHub run number.
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  release:
+    name: Test, screenshot, and upload
+    runs-on: macos-15
+    timeout-minutes: 90
+    env:
+      BUILD_NUMBER: "${{ inputs.build_number != '' && inputs.build_number || github.run_number }}"
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Xcode
+        run: |
+          xcode-select -p
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
+          echo "iOS Simulator SDK $sdk"
+          major=$(xcodebuild -version | awk '/Xcode/ { print $2 }' | cut -d. -f1)
+          if [[ "$major" -lt 16 ]]; then
+            echo "Xcode 16 or newer is required." >&2
+            exit 1
+          fi
+
+      - name: Unit tests
+        run: |
+          eval "$(python3 .github/scripts/select_simulator.py iphone)"
+          echo "Testing on $SIM_NAME"
+          xcodebuild test \
+            -project ios/BlueDuckHornPredictor/BlueDuckHornPredictor.xcodeproj \
+            -scheme BlueDuckHornPredictor \
+            -destination "$SIM_DESTINATION" \
+            -derivedDataPath build/DerivedData \
+            -only-testing:BlueDuckHornPredictorTests \
+            -parallel-testing-enabled NO \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY=""
+
+      - name: App Store screenshots
+        run: |
+          shopt -s nullglob
+          apps=(build/DerivedData/Build/Products/*iphonesimulator*/BlueDuckHornPredictor.app)
+          if [[ ${#apps[@]} -eq 0 ]]; then
+            echo "The unit-test build did not produce a simulator app." >&2
+            exit 1
+          fi
+          bash .github/scripts/capture_app_store_screenshots.sh "${apps[0]}" build/app-store-screenshots
+
+      - name: Upload screenshot artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: app-store-screenshots
+          path: build/app-store-screenshots/**/*.png
+          if-no-files-found: error
+
+      - name: Archive and upload to App Store Connect
+        if: inputs.upload_to_app_store
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+        run: |
+          set -euo pipefail
+          if [[ -z "${ASC_KEY_ID}" || -z "${ASC_ISSUER_ID}" || -z "${ASC_KEY_P8_BASE64}" ]]; then
+            echo "ASC_KEY_ID, ASC_ISSUER_ID, and ASC_KEY_P8_BASE64 are not all set. Skipping archive upload."
+            exit 0
+          fi
+          umask 077
+          key_path="/tmp/AuthKey_${ASC_KEY_ID}.p8"
+          trap 'rm -f "$key_path"' EXIT
+          printf '%s' "$ASC_KEY_P8_BASE64" | base64 -D > "$key_path"
+          if ! grep -q "PRIVATE KEY" "$key_path"; then
+            echo "Decoded ASC_KEY_P8_BASE64 is not a PEM private key." >&2
+            exit 1
+          fi
+          chmod 600 "$key_path"
+
+          mkdir -p build
+          xcodebuild archive \
+            -project ios/BlueDuckHornPredictor/BlueDuckHornPredictor.xcodeproj \
+            -scheme BlueDuckHornPredictor \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath build/BlueDuckHornPredictor.xcarchive \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$key_path" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            CURRENT_PROJECT_VERSION="$BUILD_NUMBER"
+
+          python3 -c 'import plistlib; from pathlib import Path; Path("build/ExportOptions.plist").write_bytes(plistlib.dumps({"method": "app-store-connect", "destination": "upload", "signingStyle": "automatic", "teamID": "XJCQ5A95MQ", "uploadSymbols": True}, fmt=plistlib.FMT_XML))'
+          plutil -lint build/ExportOptions.plist
+
+          xcodebuild -exportArchive \
+            -archivePath build/BlueDuckHornPredictor.xcarchive \
+            -exportPath build/export \
+            -exportOptionsPlist build/ExportOptions.plist \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$key_path" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Remove App Store Connect API key
+        if: always()
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          if [[ -n "${ASC_KEY_ID:-}" ]]; then
+            rm -f "/tmp/AuthKey_${ASC_KEY_ID}.p8"
+          fi
+          rm -f /tmp/AuthKey_*.p8 || true
