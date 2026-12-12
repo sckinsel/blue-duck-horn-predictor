@@ -1,0 +1,2935 @@
+{
+  "source": "https://www.blueduckfarmtx.com/",
+  "retrieved": "2026-12-12",
+  "farmUrl": "https://www.blueduckfarmtx.com",
+  "animals": [
+    {
+      "animalId": "7ed1f1d1-0c93-4095-9519-f621d1ff7504",
+      "name": "🥃 DH WHISKEY GIRL",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=7ed1f1d1-0c93-4095-9519-f621d1ff7504",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/dh-whiskey-girl.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/Untitleddesign-3.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2021-04-23",
+      "dobDisplay": "4/23/2021",
+      "sire": "WHISKEY BENT BCB",
+      "dam": "Reds Rangerette HCL",
+      "pgs": "FIFTY-FIFTY BCB",
+      "pgd": "QUEEN BEE BCB",
+      "mgs": "BIG RED HR",
+      "mgd": "HL RIO'S RANGERETTE",
+      "pgsSire": "BANDERA CHEX",
+      "pgsDam": "RINGALING BCB",
+      "pgdSire": "WORKING MAN CHEX",
+      "pgdDam": "585 Yellow Jacket",
+      "mgsSire": "J.R. GRAND SLAM",
+      "mgsDam": "LLL ROSEMARY",
+      "mgdSire": "JP RIO GRANDE",
+      "mgdDam": "EOT OUTBACK RANGERETTE",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 85.5,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 84,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 42,
+          "dateDisplay": "10/29/2022",
+          "date": "2022-10-29"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 85.5,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "d296576a-064d-4f6e-b928-681468423183",
+      "name": "2A Sweet Tea",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=d296576a-064d-4f6e-b928-681468423183",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/2a-sweet-tea.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC07004-2.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2023-02-08",
+      "dobDisplay": "2/8/2023",
+      "sire": "HL Open Range",
+      "dam": "2A Sweet Carolina",
+      "pgs": "HL Heads Up",
+      "pgd": "HL Significant",
+      "mgs": "Cowboy Catchit Chex",
+      "mgd": "CAROLINA GIRL 6/2",
+      "pgsSire": "401K",
+      "pgsDam": "HL Tuff's Stardom",
+      "pgdSire": "BADGER 90",
+      "pgdDam": "HORSESHOE J IMPORTANT",
+      "mgsSire": "COWBOY CHEX",
+      "mgsDam": "BL RIO CATCHIT",
+      "mgdSire": "RIO BLANCO CHEX",
+      "mgdDam": "IZZIE BCB",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 79.5,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 77.375,
+          "dateDisplay": "08/19/2026",
+          "date": "2026-08-19"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 72.625,
+          "dateDisplay": "02/14/2026",
+          "date": "2026-02-14"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 79.5,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "1c1d421d-8e13-4d4a-aa41-5ac3cc9376fa",
+      "name": "AL Gi Gi",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=1c1d421d-8e13-4d4a-aa41-5ac3cc9376fa",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/al-gi-gi.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG25226.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2024-06-15",
+      "dobDisplay": "6/15/2024",
+      "sire": "TEXAS SILVERADO STAR",
+      "dam": "CVL TEJAS JAQUI",
+      "pgs": "WF FRIDAY'S CHECK",
+      "pgd": "KINETIC MOTION OF STARS-719",
+      "mgs": "TEJAS TORNE",
+      "mgd": "SITTIN GORGEOUS",
+      "pgsSire": "WF CHECKERS",
+      "pgsDam": "FRIDAY 13",
+      "pgdSire": "STARBASE COMMANDER",
+      "pgdDam": "SEQUENTIAL STARS",
+      "mgsSire": "TEJAS STAR",
+      "mgsDam": "TEXAS EMPRESS 7T-FM779",
+      "mgdSire": "SITTIN BULL",
+      "mgdDam": "BS Gorgeous Bowl",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 63,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 57,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 63,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "fc373b40-5702-4d38-a157-b609dc462315",
+      "name": "BRR Becca's Tuff Miss",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=fc373b40-5702-4d38-a157-b609dc462315",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/brr-becca-s-tuff-miss.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC00787.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2017-03-21",
+      "dobDisplay": "3/21/2017",
+      "sire": "BRR Brandy's Tuff Boy",
+      "dam": "JBM Becca II",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "7Bar Brandys Heaven",
+      "mgs": "WS JAMAKIZM",
+      "mgd": "RRR Miss Becca 307",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "JP RIO GRANDE",
+      "pgdDam": "FL Brandys Beauty",
+      "mgsSire": "SHADOWIZM",
+      "mgsDam": "Jamoca",
+      "mgdSire": "IMPACTS REAR ADMIRAL",
+      "mgdDam": "MY SET",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 84.5,
+          "dateDisplay": "05/13/2026",
+          "date": "2026-05-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 84,
+          "dateDisplay": "07/30/2025",
+          "date": "2025-07-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 62.5,
+          "dateDisplay": "12/06/2019",
+          "date": "2019-12-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 56,
+          "dateDisplay": "05/13/2019",
+          "date": "2019-05-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 49,
+          "dateDisplay": "12/10/2018",
+          "date": "2018-12-10"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 23,
+          "dateDisplay": "01/09/2018",
+          "date": "2018-01-09"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 16,
+          "dateDisplay": "10/07/2017",
+          "date": "2017-10-07"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 84.5,
+        "dateDisplay": "05/13/2026",
+        "date": "2026-05-13"
+      }
+    },
+    {
+      "animalId": "e5d2115c-3321-4ca1-b7fb-401b42aef6a2",
+      "name": "DW NOBLE OIL",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=e5d2115c-3321-4ca1-b7fb-401b42aef6a2",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/dw-noble-oil.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC047232.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2023-04-20",
+      "dobDisplay": "4/20/2023",
+      "sire": "CUT'N DRIED",
+      "dam": "NOBLE ATTEMPT",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "DRAGON PEARL",
+      "mgs": "Noble Knight",
+      "mgd": "Tempt You 116/7",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "DRAG IRON",
+      "pgdDam": "Field Of Pearls",
+      "mgsSire": "OVER KILL",
+      "mgsDam": "UNBOUNDED SYMBOL",
+      "mgdSire": "TEMPTER",
+      "mgdDam": "SEQUOIA MARK",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 79.875,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 76.5,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 73,
+          "dateDisplay": "05/13/2026",
+          "date": "2026-05-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 71.5,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 69.5,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 65.625,
+          "dateDisplay": "09/08/2025",
+          "date": "2025-09-08"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 64.5,
+          "dateDisplay": "08/15/2025",
+          "date": "2025-08-15"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 60.375,
+          "dateDisplay": "06/05/2025",
+          "date": "2025-06-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 36.75,
+          "dateDisplay": "06/17/2024",
+          "date": "2024-06-17"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 48,
+          "dateDisplay": "10/29/2024",
+          "date": "2024-10-29"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 30.75,
+          "dateDisplay": "04/15/2024",
+          "date": "2024-04-15"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 79.875,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "09480d37-cc1c-431f-915a-6dfefd9075ab",
+      "name": "ECR Outlaw Ally",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=09480d37-cc1c-431f-915a-6dfefd9075ab",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/ecr-outlaw-ally.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/dsc07562-3a17e7e4.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2023-03-07",
+      "dobDisplay": "3/7/2023",
+      "sire": "AVENGER ECR",
+      "dam": "ECR Sure Outlaw",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "ECR HOUSTON TARI",
+      "mgs": "Desperado ECR",
+      "mgd": "ECR Phoebe Ann Moses",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "Houston Solution 111",
+      "pgdDam": "PHENOMENAL TARI",
+      "mgsSire": "Houston Solution 111",
+      "mgsDam": "ECR Alamo Rose",
+      "mgdSire": "COWBOY CHEX",
+      "mgdDam": "ECR HOUSTON TARI",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 75,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 72,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 69,
+          "dateDisplay": "05/13/2026",
+          "date": "2026-05-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 66.25,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 75,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "55c07abe-cb14-4b3d-afaa-aaefb56ab981",
+      "name": "HL Light My Fire 🔥",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=55c07abe-cb14-4b3d-afaa-aaefb56ab981",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/hl-light-my-fire.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC031901.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2022-06-01",
+      "dobDisplay": "6/1/2022",
+      "sire": "HL Heads Up",
+      "dam": "HL Burning Love",
+      "pgs": "401K",
+      "pgd": "HL Tuff's Stardom",
+      "mgs": "CV COWBOY CASANOVA",
+      "mgd": "LUCKY'S SAFARI SPECIAL",
+      "pgsSire": "DRAG IRON",
+      "pgsDam": "HORSESHOE J IMPORTANT",
+      "pgdSire": "COWBOY TUFF CHEX",
+      "pgdDam": "WS SUN STAR",
+      "mgsSire": "COWBOY CHEX",
+      "mgsDam": "Smoky Roan",
+      "mgdSire": "LLL LUCKY",
+      "mgdDam": "SAFARI SPECIAL FR 15/8",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 70.75,
+          "dateDisplay": "10/30/2026",
+          "date": "2026-10-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 69.5,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 69,
+          "dateDisplay": "05/08/2026",
+          "date": "2026-05-08"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 67.5,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 66.5,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 63.75,
+          "dateDisplay": "04/24/2025",
+          "date": "2025-04-24"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 61,
+          "dateDisplay": "10/23/2024",
+          "date": "2024-10-23"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 55.25,
+          "dateDisplay": "05/10/2024",
+          "date": "2024-05-10"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 43.75,
+          "dateDisplay": "10/24/2023",
+          "date": "2023-10-24"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 27,
+          "dateDisplay": "04/18/2023",
+          "date": "2023-04-18"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 70.75,
+        "dateDisplay": "10/30/2026",
+        "date": "2026-10-30"
+      }
+    },
+    {
+      "animalId": "b981f826-4b39-4e48-b741-2d7e65286c57",
+      "name": "HL Playlist",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=b981f826-4b39-4e48-b741-2d7e65286c57",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/hl-playlist.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC008050.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2021-04-17",
+      "dobDisplay": "4/17/2021",
+      "sire": "HL Heads Up",
+      "dam": "HL Playdate",
+      "pgs": "401K",
+      "pgd": "HL Tuff's Stardom",
+      "mgs": "CV COWBOY CASANOVA",
+      "mgd": "Playgirl PC354",
+      "pgsSire": "DRAG IRON",
+      "pgsDam": "HORSESHOE J IMPORTANT",
+      "pgdSire": "COWBOY TUFF CHEX",
+      "pgdDam": "WS SUN STAR",
+      "mgsSire": "COWBOY CHEX",
+      "mgsDam": "Smoky Roan",
+      "mgdSire": "HOT PLAYBOY",
+      "mgdDam": "MS GRAND JAYNIE PC76",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 85.25,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 84,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 81.2,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 78.5,
+          "dateDisplay": "04/24/2025",
+          "date": "2025-04-24"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 75.75,
+          "dateDisplay": "10/29/2024",
+          "date": "2024-10-29"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 70.125,
+          "dateDisplay": "04/20/2024",
+          "date": "2024-04-20"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 65.125,
+          "dateDisplay": "10/25/2023",
+          "date": "2023-10-25"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 53.375,
+          "dateDisplay": "04/10/2023",
+          "date": "2023-04-10"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 39.25,
+          "dateDisplay": "10/06/2022",
+          "date": "2022-10-06"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 85.25,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "e37d86dd-3f0e-4d9d-92f6-962c9f829e50",
+      "name": "HR CATCH A TAN",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=e37d86dd-3f0e-4d9d-92f6-962c9f829e50",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/hr-catch-a-tan.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC073360.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2023-05-12",
+      "dobDisplay": "5/12/2023",
+      "sire": "PACIFIC COWBOY 40",
+      "dam": "HR REBELS CATCH",
+      "pgs": "COWBOY UP CHEX",
+      "pgd": "RC PACIFIC MERMAID",
+      "mgs": "REBEL HR",
+      "mgd": "HR RESCUE ME",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "TEJAS STAR",
+      "pgdDam": "CRANBERRY WINE",
+      "mgsSire": "WF COMMANDO",
+      "mgsDam": "HR SLAM'S ROSE",
+      "mgdSire": "KC JUST RESPECT",
+      "mgdDam": "SHAMROCK MIKES ROSE",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 86.5,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 84,
+          "dateDisplay": "07/25/2026",
+          "date": "2026-07-25"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 75,
+          "dateDisplay": "04/21/2026",
+          "date": "2026-04-21"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 71.375,
+          "dateDisplay": "10/28/2025",
+          "date": "2025-10-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 59.75,
+          "dateDisplay": "04/29/2025",
+          "date": "2025-04-29"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 48.625,
+          "dateDisplay": "12/03/2024",
+          "date": "2024-12-03"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 43,
+          "dateDisplay": "09/05/2024",
+          "date": "2024-09-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 30.25,
+          "dateDisplay": "04/19/2024",
+          "date": "2024-04-19"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 86.5,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "74826e98-a3d9-4776-9d58-11709f4da70c",
+      "name": "Jaynie’s Ginger Snap TK",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=74826e98-a3d9-4776-9d58-11709f4da70c",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/jaynies-ginger-snap-tk.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/dsc07437-fa3410f2.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2024-04-10",
+      "dobDisplay": "4/10/2024",
+      "sire": "HL Higher Ground",
+      "dam": "HL Smokin’ Hot Jaynie",
+      "pgs": "WS VINDICATOR",
+      "pgd": "HORSESHOE J IMPORTANT",
+      "mgs": "FIFTY-FIFTY BCB",
+      "mgd": "Hot Jaynie PC306",
+      "pgsSire": "AUSTIN TEXA 260",
+      "pgsDam": "WS SUN STAR",
+      "pgdSire": "JP RIO GRANDE",
+      "pgdDam": "HORSESHOE J FANCY PANTS",
+      "mgsSire": "BANDERA CHEX",
+      "mgsDam": "RINGALING BCB",
+      "mgdSire": "HOT PLAYBOY",
+      "mgdDam": "MS GRAND JAYNIE PC76",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 75.75,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 73,
+          "dateDisplay": "08/19/2026",
+          "date": "2026-08-19"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 54.5,
+          "dateDisplay": "10/12/2025",
+          "date": "2025-10-12"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 64,
+          "dateDisplay": "03/19/2026",
+          "date": "2026-03-19"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 75.75,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "094dba65-5548-4acc-873a-ed5c143d4514",
+      "name": "JEST A JUNGLE CAT 🐆",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=094dba65-5548-4acc-873a-ed5c143d4514",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/jest-a-jungle-cat.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/Untitleddesign1.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2019-05-16",
+      "dobDisplay": "5/16/2019",
+      "sire": "FIFTY-FIFTY BCB",
+      "dam": "JEST DRAGGING IRON",
+      "pgs": "BANDERA CHEX",
+      "pgd": "RINGALING BCB",
+      "mgs": "DRAG IRON",
+      "mgd": "DON'T KILL THE JESTER",
+      "pgsSire": "PEACEMAKER 44",
+      "pgsDam": "POCO LADY BL",
+      "pgdSire": "WORKING MAN CHEX",
+      "pgdDam": "RINGA DINGER",
+      "mgsSire": "WS JAMAKIZM",
+      "mgsDam": "SHINING VICTORY",
+      "mgdSire": "OVER KILL",
+      "mgdDam": "JESTER",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 87,
+          "dateDisplay": "10/30/2026",
+          "date": "2026-10-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 86.5,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 85.5,
+          "dateDisplay": "05/08/2026",
+          "date": "2026-05-08"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 85.75,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 82,
+          "dateDisplay": "10/16/2024",
+          "date": "2024-10-16"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 76,
+          "dateDisplay": "05/27/2023",
+          "date": "2023-05-27"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 73.5,
+          "dateDisplay": "12/30/2022",
+          "date": "2022-12-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 72.125,
+          "dateDisplay": "10/01/2022",
+          "date": "2022-10-01"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 66.375,
+          "dateDisplay": "04/09/2022",
+          "date": "2022-04-09"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 62.75,
+          "dateDisplay": "10/12/2021",
+          "date": "2021-10-12"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 35.625,
+          "dateDisplay": "08/15/2020",
+          "date": "2020-08-15"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 31.5,
+          "dateDisplay": "07/05/2020",
+          "date": "2020-07-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 30,
+          "dateDisplay": "06/21/2020",
+          "date": "2020-06-21"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 27.25,
+          "dateDisplay": "05/24/2020",
+          "date": "2020-05-24"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 17.5,
+          "dateDisplay": "02/08/2020",
+          "date": "2020-02-08"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 87,
+        "dateDisplay": "10/30/2026",
+        "date": "2026-10-30"
+      }
+    },
+    {
+      "animalId": "11ecb24e-7ef2-4e17-abbb-81d4368abf1f",
+      "name": "Motion's Cleo",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=11ecb24e-7ef2-4e17-abbb-81d4368abf1f",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/motion-s-cleo.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC008170.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2024-05-13",
+      "dobDisplay": "5/13/2024",
+      "sire": "CUT'N DRIED",
+      "dam": "Stars In Motion",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "DRAGON PEARL",
+      "mgs": "REBEL HR",
+      "mgd": "KINETIC MOTION OF STARS-719",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "DRAG IRON",
+      "pgdDam": "Field Of Pearls",
+      "mgsSire": "WF COMMANDO",
+      "mgsDam": "HR SLAM'S ROSE",
+      "mgdSire": "STARBASE COMMANDER",
+      "mgdDam": "SEQUENTIAL STARS",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 75,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 68.5,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 65,
+          "dateDisplay": "05/08/2026",
+          "date": "2026-05-08"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 58.5,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 52.25,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 42.5,
+          "dateDisplay": "07/30/2025",
+          "date": "2025-07-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 37.125,
+          "dateDisplay": "06/13/2025",
+          "date": "2025-06-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 32.875,
+          "dateDisplay": "04/29/2025",
+          "date": "2025-04-29"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 75,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "8f9034fc-35cb-4989-b69c-d05695df7800",
+      "name": "NACC WALKING IN DAISIES 🌼",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=8f9034fc-35cb-4989-b69c-d05695df7800",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/nacc-walking-in-daisies.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01422.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2024-04-18",
+      "dobDisplay": "4/18/2024",
+      "sire": "DUNN STEP'N UP",
+      "dam": "MBC One Tuff Bloom",
+      "pgs": "WHEELS UP",
+      "pgd": "TWO STEPPING COWGIRL",
+      "mgs": "",
+      "mgd": "SCC ONE TUFF DAISY",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "DRAGON SMILE",
+      "pgdSire": "COWBOY CHEX",
+      "pgdDam": "HORSESHOE J CADENCE",
+      "mgsSire": "",
+      "mgsDam": "",
+      "mgdSire": "COWBOY TUFF CHEX",
+      "mgdDam": "SCC SUPERMARKS MOUSSE",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 65.875,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 61,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 57,
+          "dateDisplay": "05/13/2026",
+          "date": "2026-05-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 51.5,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 46.5,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 65.875,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "13362520-5e34-42ff-aa0a-bfaefd3eb0d8",
+      "name": "NEW AGE EXAMPLE",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=13362520-5e34-42ff-aa0a-bfaefd3eb0d8",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/new-age-example.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01727.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2024-07-07",
+      "dobDisplay": "7/7/2024",
+      "sire": "DUNN STEP'N UP",
+      "dam": "NACC FINAL EXAMPLE",
+      "pgs": "WHEELS UP",
+      "pgd": "TWO STEPPING COWGIRL",
+      "mgs": "DEEP STATE",
+      "mgd": "HORSESHOE J EXAMPLE",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "DRAGON SMILE",
+      "pgdSire": "COWBOY CHEX",
+      "pgdDam": "HORSESHOE J CADENCE",
+      "mgsSire": "RECKON SO",
+      "mgsDam": "DRAGON LADY",
+      "mgdSire": "BL Coach's Desperado",
+      "mgdDam": "Dixie Charlene",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 61,
+          "dateDisplay": "10/30/2026",
+          "date": "2026-10-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 57.5,
+          "dateDisplay": "07/28/2026",
+          "date": "2026-07-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 54.5,
+          "dateDisplay": "05/13/2026",
+          "date": "2026-05-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 50,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 45.5,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 43,
+          "dateDisplay": "09/23/2025",
+          "date": "2025-09-23"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 38.12,
+          "dateDisplay": "07/30/2025",
+          "date": "2025-07-30"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 61,
+        "dateDisplay": "10/30/2026",
+        "date": "2026-10-30"
+      }
+    },
+    {
+      "animalId": "aa5fc703-24f7-4d77-80e3-22df00b3fb7e",
+      "name": "RNL Wilma",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=aa5fc703-24f7-4d77-80e3-22df00b3fb7e",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/rnl-wilma.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01484.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2017-04-28",
+      "dobDisplay": "4/28/2017",
+      "sire": "PACIFIC COWBOY 40",
+      "dam": "RNL Fancy Cowgirl",
+      "pgs": "COWBOY UP CHEX",
+      "pgd": "RC PACIFIC MERMAID",
+      "mgs": "KA Cowboy Red Chex",
+      "mgd": "YO FANCY TREAT",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "TEJAS STAR",
+      "pgdDam": "CRANBERRY WINE",
+      "mgsSire": "COWBOY CHEX",
+      "mgsDam": "BL LADY IN RED 784",
+      "mgdSire": "PCC COMMANDER",
+      "mgdDam": "7-11 M&M TREATS",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 82.25,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 82,
+          "dateDisplay": "03/22/2026",
+          "date": "2026-03-22"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 78.9375,
+          "dateDisplay": "02/19/2023",
+          "date": "2023-02-19"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 78.25,
+          "dateDisplay": "12/17/2022",
+          "date": "2022-12-17"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 75.5,
+          "dateDisplay": "12/27/2021",
+          "date": "2021-12-27"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 72.5,
+          "dateDisplay": "10/30/2020",
+          "date": "2020-10-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 71.375,
+          "dateDisplay": "08/25/2020",
+          "date": "2020-08-25"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 67.25,
+          "dateDisplay": "02/13/2020",
+          "date": "2020-02-13"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 55,
+          "dateDisplay": "02/21/2019",
+          "date": "2019-02-21"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 52.75,
+          "dateDisplay": "01/14/2019",
+          "date": "2019-01-14"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 42.125,
+          "dateDisplay": "08/17/2018",
+          "date": "2018-08-17"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 24,
+          "dateDisplay": "02/11/2018",
+          "date": "2018-02-11"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 82.25,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "dca50378-76a1-48a2-89db-d13b3b76bd8c",
+      "name": "TT Jaguar Laura",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=dca50378-76a1-48a2-89db-d13b3b76bd8c",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "laura.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC06566.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2020-08-28",
+      "dobDisplay": "8/28/2020",
+      "sire": "JAGUAR CHEX",
+      "dam": "TT MARNIE",
+      "pgs": "EXPEDITE",
+      "pgd": "BL MONICA SUE 450",
+      "mgs": "🇺🇸DELTA LUCKY ACE🇺🇸",
+      "mgd": "BL CARMELLA TUFF",
+      "pgsSire": "Cowboy Catchit Chex",
+      "pgsDam": "Horseshoe J Innovate",
+      "pgdSire": "COWBOY TUFF CHEX",
+      "pgdDam": "BL LADY GRATE 982",
+      "mgsSire": "LLL LUCKY",
+      "mgsDam": "LLL Delta Dawn",
+      "mgdSire": "COWBOY TUFF CHEX",
+      "mgdDam": "BL BANDERAS BEAUTY 184",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 93.5,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 94,
+          "dateDisplay": "03/22/2026",
+          "date": "2026-03-22"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 92.8125,
+          "dateDisplay": "02/05/2025",
+          "date": "2025-02-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 91.125,
+          "dateDisplay": "12/12/2024",
+          "date": "2024-12-12"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 86,
+          "dateDisplay": "06/07/2024",
+          "date": "2024-06-07"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 84.375,
+          "dateDisplay": "02/15/2024",
+          "date": "2024-02-15"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 81.125,
+          "dateDisplay": "11/19/2023",
+          "date": "2023-11-19"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 80.1875,
+          "dateDisplay": "10/25/2023",
+          "date": "2023-10-25"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 76.3125,
+          "dateDisplay": "08/28/2023",
+          "date": "2023-08-28"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 72.1875,
+          "dateDisplay": "06/14/2023",
+          "date": "2023-06-14"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 70.25,
+          "dateDisplay": "04/05/2023",
+          "date": "2023-04-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 69.125,
+          "dateDisplay": "03/14/2023",
+          "date": "2023-03-14"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 67.625,
+          "dateDisplay": "02/11/2023",
+          "date": "2023-02-11"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 68.0625,
+          "dateDisplay": "02/20/2023",
+          "date": "2023-02-20"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 63.375,
+          "dateDisplay": "11/05/2022",
+          "date": "2022-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 57.8125,
+          "dateDisplay": "08/11/2022",
+          "date": "2022-08-11"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 49.875,
+          "dateDisplay": "04/29/2022",
+          "date": "2022-04-29"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 47.6875,
+          "dateDisplay": "04/02/2022",
+          "date": "2022-04-02"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 34.1875,
+          "dateDisplay": "11/03/2021",
+          "date": "2021-11-03"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 24.25,
+          "dateDisplay": "08/01/2021",
+          "date": "2021-08-01"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 93.5,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "ed34a54a-5c96-4c4a-b9dd-c401d21a8a50",
+      "name": "WFF Bonnet's Blue Belle",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=ed34a54a-5c96-4c4a-b9dd-c401d21a8a50",
+      "groups": [
+        "cow"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/wff-bonnet-s-blue-belle.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/youtube-yevrx65fseo-bfe0b6a7.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2022-11-12",
+      "dobDisplay": "11/12/2022",
+      "sire": "HL TOP NOTCH",
+      "dam": "SEL LINDA'S BLUEBONNET",
+      "pgs": "FIFTY-FIFTY BCB",
+      "pgd": "D/O MISS GRANDE",
+      "mgs": "RM Call Me A Cowboy",
+      "mgd": "SE LINDA IRON HOPES",
+      "pgsSire": "BANDERA CHEX",
+      "pgsDam": "RINGALING BCB",
+      "pgdSire": "J.R. GRAND SLAM",
+      "pgdDam": "D/O Miss K.C. Star",
+      "mgsSire": "COWBOY CHEX",
+      "mgsDam": "BHR BOOMERANG BEAUTY",
+      "mgdSire": "RM HIGH HOPES",
+      "mgdDam": "3S MIKE'S LEZAWE",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 76.875,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 73,
+          "dateDisplay": "05/08/2026",
+          "date": "2026-05-08"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 71,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 69.2,
+          "dateDisplay": "11/05/2025",
+          "date": "2025-11-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 66.25,
+          "dateDisplay": "07/30/2025",
+          "date": "2025-07-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 63,
+          "dateDisplay": "04/23/2025",
+          "date": "2025-04-23"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 60.75,
+          "dateDisplay": "03/05/2025",
+          "date": "2025-03-05"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 56.25,
+          "dateDisplay": "11/12/2024",
+          "date": "2024-11-12"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 49,
+          "dateDisplay": "06/26/2024",
+          "date": "2024-06-26"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 76.875,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "dfd3df65-a73e-4b00-9ce2-e94fa55b292f",
+      "name": "🔵🦆 Breezy Becca",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=dfd3df65-a73e-4b00-9ce2-e94fa55b292f",
+      "groups": [
+        "heifer",
+        "forsale"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/breezy-becca.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01455.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-11-12",
+      "dobDisplay": "11/12/2025",
+      "sire": "CV CASANOVAS MAGNUM",
+      "dam": "BRR Becca's Tuff Miss",
+      "pgs": "CV COWBOY CASANOVA",
+      "pgd": "HUBBELLS RIO TAFFY III",
+      "mgs": "BRR Brandy's Tuff Boy",
+      "mgd": "JBM Becca II",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "Smoky Roan",
+      "pgdSire": "JP RIO GRANDE",
+      "pgdDam": "LCR TORREY'S ROAN TAFFY",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "7Bar Brandys Heaven",
+      "mgdSire": "WS JAMAKIZM",
+      "mgdDam": "RRR Miss Becca 307",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 32,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 15,
+          "dateDisplay": "05/05/2026",
+          "date": "2026-05-05"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 32,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "24100bfe-f07a-4f93-8818-caa496f68fdd",
+      "name": "🔵🦆 Line of Fire 🔥",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=24100bfe-f07a-4f93-8818-caa496f68fdd",
+      "groups": [
+        "heifer",
+        "forsale"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/line-of-fire.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01435.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-08-25",
+      "dobDisplay": "8/25/2025",
+      "sire": "LINE DRIVE",
+      "dam": "HL Light My Fire 🔥",
+      "pgs": "TIME LINE 🇺🇸",
+      "pgd": "TUFF VISAGE",
+      "mgs": "HL Heads Up",
+      "mgd": "HL Burning Love",
+      "pgsSire": "JP RIO GRANDE",
+      "pgsDam": "DRAGON PEARL",
+      "pgdSire": "COWBOY TUFF CHEX",
+      "pgdDam": "DRAGON SMILE",
+      "mgsSire": "401K",
+      "mgsDam": "HL Tuff's Stardom",
+      "mgdSire": "CV COWBOY CASANOVA",
+      "mgdDam": "LUCKY'S SAFARI SPECIAL",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 41.75,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 22,
+          "dateDisplay": "05/05/2026",
+          "date": "2026-05-05"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 41.75,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "da8b2e7b-d6bb-40af-9e1d-0d743aa9bd7a",
+      "name": "🔵🦆3J Sally Rabbit",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=da8b2e7b-d6bb-40af-9e1d-0d743aa9bd7a",
+      "groups": [
+        "heifer"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/3j-sally-rabbit.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG42590.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-09-10",
+      "dobDisplay": "9/10/2025",
+      "sire": "PCC Jack Rabbit",
+      "dam": "Sally Spoke",
+      "pgs": "PCC Cactus Jack🏆🌵",
+      "pgd": "PCC Razzle Dazzle",
+      "mgs": "SPOKESMAN",
+      "mgd": "GRAND SALLY 98",
+      "pgsSire": "CR Apollo",
+      "pgsDam": "PCC Dream Catcher",
+      "pgdSire": "FIFTY-FIFTY BCB",
+      "pgdDam": "PCC DAZZLE DOLL",
+      "mgsSire": "NON STOP",
+      "mgsDam": "SHY HAND",
+      "mgdSire": "Grand Coach",
+      "mgdDam": "Sally Leigh",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 36.875,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 36.875,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "a1ee1f1e-08ff-4d4f-8b28-6ca559872554",
+      "name": "🔵🦆Sugar Rush",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=a1ee1f1e-08ff-4d4f-8b28-6ca559872554",
+      "groups": [
+        "heifer"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/sugar-rush.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC007940.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2026-01-01",
+      "dobDisplay": "1/1/2026",
+      "sire": "Hangin Treasure",
+      "dam": "Miss Sugar 61",
+      "pgs": "M.C. HANGIN' TUFF",
+      "pgd": "M.C. Treasure",
+      "mgs": "HH Never Forget",
+      "mgd": "IMPERIAL MISS-TRISS",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "M.C. ROZALYN",
+      "pgdSire": "JP RIO GRANDE",
+      "pgdDam": "M.C. T'KILA",
+      "mgsSire": "CHEROKEE aka TSA-LA-GI",
+      "mgsDam": "RM AWESOME PAT 569",
+      "mgdSire": "IMPERIAL EOT 6",
+      "mgdDam": "B.C. MISS FIELD",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 31,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 31,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "671a12d1-4793-4e58-b361-b9b15efa25a0",
+      "name": "Cut Tin",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=671a12d1-4793-4e58-b361-b9b15efa25a0",
+      "groups": [
+        "heifer"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/cut-tin.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/img0322-619c1940.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-05-15",
+      "dobDisplay": "5/15/2025",
+      "sire": "TIN CUP",
+      "dam": "Temping Cut",
+      "pgs": "SPOKESMAN",
+      "pgd": "SO ALOOF",
+      "mgs": "TEMPTER",
+      "mgd": "A CUT ABOVE",
+      "pgsSire": "NON STOP",
+      "pgsDam": "SHY HAND",
+      "pgdSire": "RECKON SO",
+      "pgdDam": "TEMPT DE'LOOF",
+      "mgsSire": "TEMPTATION'S THE ACE",
+      "mgsDam": "Field Of Pearls",
+      "mgdSire": "CUT'N DRIED",
+      "mgdDam": "RESPECTED IRON",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 48,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 34.75,
+          "dateDisplay": "06/09/2026",
+          "date": "2026-06-09"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 48,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "92b3cf9e-a231-4f28-8bfc-d8a06d026b22",
+      "name": "Jammin Rose 🌹",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=92b3cf9e-a231-4f28-8bfc-d8a06d026b22",
+      "groups": [
+        "heifer",
+        "forsale"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/jammin-rose.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC05639.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-05-24",
+      "dobDisplay": "5/24/2025",
+      "sire": "JAMMIN REX",
+      "dam": "Bella Bracewell",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "BRACEWELL",
+      "mgd": "BELLA ROSE CHEX",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "RECKON SO",
+      "mgsDam": "DRAGON LADY",
+      "mgdSire": "PONDEROSA CHEX",
+      "mgdDam": "BELLA ROSE BR3",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 49.75,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 49.75,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "fa474a72-254b-4f96-a248-42e423e1e614",
+      "name": "NACC AWESOME EXAMPLE",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=fa474a72-254b-4f96-a248-42e423e1e614",
+      "groups": [
+        "heifer"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/nacc-awesome-example.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC022740.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-05-11",
+      "dobDisplay": "5/11/2025",
+      "sire": "RJF COWBOY REB",
+      "dam": "NACC FINAL EXAMPLE",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "HR AWESOME REB",
+      "mgs": "DEEP STATE",
+      "mgd": "HORSESHOE J EXAMPLE",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "REBEL HR",
+      "pgdDam": "AWESOME STAR",
+      "mgsSire": "RECKON SO",
+      "mgsDam": "DRAGON LADY",
+      "mgdSire": "BL Coach's Desperado",
+      "mgdDam": "Dixie Charlene",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 52.25,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 34,
+          "dateDisplay": "05/05/2026",
+          "date": "2026-05-05"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 52.25,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "4cf53703-090a-43f6-a61a-1e2f67ef0038",
+      "name": "NS WHIPPORWILL",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=4cf53703-090a-43f6-a61a-1e2f67ef0038",
+      "groups": [
+        "heifer"
+      ],
+      "spotlight": true,
+      "photo": "herd/photos/ns-whipporwill.jpg",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/dsc07703-d31b7817.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2025-01-09",
+      "dobDisplay": "1/9/2025",
+      "sire": "MAIN MAN",
+      "dam": "HORSESHOE J FOOTLOOSE",
+      "pgs": "ICON OF RM",
+      "pgd": "HORSESHOE J FEAT",
+      "mgs": "BUBBA TUFF CHEX",
+      "mgd": "HORSESHOE J I’M A CUTIE",
+      "pgsSire": "SAFARI BL CHEX",
+      "pgsDam": "RM SWEETHEART PAT",
+      "pgdSire": "PEACEMAKER 44",
+      "pgdDam": "HORSESHOE J DASHING",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "BL RIO GIZZY 933",
+      "mgdSire": "Cowboy Catchit Chex",
+      "mgdDam": "HORSESHOE J FEAT",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "1615ca09-e570-43dc-978b-4a3fa3900550",
+      "name": "Flashpoint",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=1615ca09-e570-43dc-978b-4a3fa3900550",
+      "groups": [
+        "herd-sire"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/flash20.JPG",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2024-10-01",
+      "dobDisplay": "10/1/2024",
+      "sire": "DH HIRED HAND",
+      "dam": "Horseshoe J Somebody",
+      "pgs": "HL Higher Ground",
+      "pgd": "DH ROUGH START",
+      "mgs": "POWERWAGON",
+      "mgd": "HORSESHOE J TATER CHIP",
+      "pgsSire": "WS VINDICATOR",
+      "pgsDam": "HORSESHOE J IMPORTANT",
+      "pgdSire": "VOODOO COWBOY",
+      "pgdDam": "AF Open Kerri",
+      "mgsSire": "DUNN POWERBALL",
+      "mgsDam": "BL RIO LOLLY POP",
+      "mgdSire": "INVESTMENT",
+      "mgdDam": "HORSESHOE J KISS THIS",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "8d7bfff1-aec7-4cfa-98c2-3c9ef4f47f90",
+      "name": "JAMMIN REX",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=8d7bfff1-aec7-4cfa-98c2-3c9ef4f47f90",
+      "groups": [
+        "herd-sire"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/JAMMINREX0.jpeg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2021-11-23",
+      "dobDisplay": "11/23/2021",
+      "sire": "Cowboy Ruff",
+      "dam": "TTT Jammin' Jenny",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "Rex's Red Rose",
+      "mgs": "WS JAMAKIZM",
+      "mgd": "HUNTS RESPECTED JENNY",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "M.C. SUPER REX",
+      "pgdDam": "Max's Red Rose",
+      "mgsSire": "SHADOWIZM",
+      "mgsDam": "Jamoca",
+      "mgdSire": "HUNTS COMMAND RESPECT",
+      "mgdDam": "HUNTS JUPITER WHYOMING",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 85.25,
+          "dateDisplay": "09/22/2026",
+          "date": "2026-09-22"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 78,
+          "dateDisplay": "12/12/2024",
+          "date": "2024-12-12"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 85.25,
+        "dateDisplay": "09/22/2026",
+        "date": "2026-09-22"
+      }
+    },
+    {
+      "animalId": "0f035bd8-28fd-4567-ae09-5f3bbed21be1",
+      "name": "NACC BAM 💥 BAM 💥",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=0f035bd8-28fd-4567-ae09-5f3bbed21be1",
+      "groups": [
+        "herd-sire"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/image0170.jpeg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2024-04-11",
+      "dobDisplay": "4/11/2024",
+      "sire": "FORMAL ATTIRE",
+      "dam": "RNL Wilma",
+      "pgs": "TEMPTER",
+      "pgd": "HORSESHOE J EXAMPLE",
+      "mgs": "PACIFIC COWBOY 40",
+      "mgd": "RNL Fancy Cowgirl",
+      "pgsSire": "TEMPTATION'S THE ACE",
+      "pgsDam": "Field Of Pearls",
+      "pgdSire": "BL Coach's Desperado",
+      "pgdDam": "Dixie Charlene",
+      "mgsSire": "COWBOY UP CHEX",
+      "mgsDam": "RC PACIFIC MERMAID",
+      "mgdSire": "KA Cowboy Red Chex",
+      "mgdDam": "YO FANCY TREAT",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 77.5,
+          "dateDisplay": "11/30/2026",
+          "date": "2026-11-30"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 77.5,
+        "dateDisplay": "11/30/2026",
+        "date": "2026-11-30"
+      }
+    },
+    {
+      "animalId": "efbdc6bd-f8c8-4f25-a12e-d81159735b42",
+      "name": "🔵🦆Sicario (bull)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=efbdc6bd-f8c8-4f25-a12e-d81159735b42",
+      "groups": [
+        "prospect",
+        "calf"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/sicario-primary-48a63fc9.jpg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2026-03-04",
+      "dobDisplay": "3/4/2026",
+      "sire": "Cool Hand Luke 🚬Chex",
+      "dam": "🥃 DH WHISKEY GIRL",
+      "pgs": "M.C. HANGIN' TUFF",
+      "pgd": "BL Hawaiian Dancer",
+      "mgs": "WHISKEY BENT BCB",
+      "mgd": "Reds Rangerette HCL",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "M.C. ROZALYN",
+      "pgdSire": "REBEL HR",
+      "pgdDam": "BL INDIAN DANCER",
+      "mgsSire": "FIFTY-FIFTY BCB",
+      "mgsDam": "QUEEN BEE BCB",
+      "mgdSire": "BIG RED HR",
+      "mgdDam": "HL RIO'S RANGERETTE",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "eb19b7de-6a62-4f48-b3b2-d1a8f4763f8b",
+      "name": "🔵🦆 B-Rex (bull)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=eb19b7de-6a62-4f48-b3b2-d1a8f4763f8b",
+      "groups": [
+        "calf"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/img5996-195ad07c.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "2026-11-11",
+      "dobDisplay": "11/11/2026",
+      "sire": "JAMMIN REX",
+      "dam": "BRR Becca's Tuff Miss",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "BRR Brandy's Tuff Boy",
+      "mgd": "JBM Becca II",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "7Bar Brandys Heaven",
+      "mgdSire": "WS JAMAKIZM",
+      "mgdDam": "RRR Miss Becca 307",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "40e145e0-f6cc-45cd-8fbb-77dbe583d2f5",
+      "name": "🔵🦆 Jammin Ember",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=40e145e0-f6cc-45cd-8fbb-77dbe583d2f5",
+      "groups": [
+        "calf"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC031902.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2026-07-28",
+      "dobDisplay": "7/28/2026",
+      "sire": "JAMMIN REX",
+      "dam": "HL Light My Fire 🔥",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "HL Heads Up",
+      "mgd": "HL Burning Love",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "401K",
+      "mgsDam": "HL Tuff's Stardom",
+      "mgdSire": "CV COWBOY CASANOVA",
+      "mgdDam": "LUCKY'S SAFARI SPECIAL",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "c3146805-6ddc-470e-a5b0-7a5dccac621c",
+      "name": "🔵🦆 Mr. Rubble (bull)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=c3146805-6ddc-470e-a5b0-7a5dccac621c",
+      "groups": [
+        "calf"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/dsc07449-7703b175.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "2026-11-06",
+      "dobDisplay": "11/6/2026",
+      "sire": "RATTLER LM",
+      "dam": "RNL Wilma",
+      "pgs": "WS Hydro",
+      "pgd": "TCC DANI",
+      "mgs": "PACIFIC COWBOY 40",
+      "mgd": "RNL Fancy Cowgirl",
+      "pgsSire": "RIO BRAVO CHEX",
+      "pgsDam": "WS Shine Down",
+      "pgdSire": "ICON OF RM",
+      "pgdDam": "3S DANICA",
+      "mgsSire": "COWBOY UP CHEX",
+      "mgsDam": "RC PACIFIC MERMAID",
+      "mgdSire": "KA Cowboy Red Chex",
+      "mgdDam": "YO FANCY TREAT",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "1f24900e-e50e-45a8-966c-f8ce7bbf186b",
+      "name": "🔵🦆Jammin Daisy 🌼",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=1f24900e-e50e-45a8-966c-f8ce7bbf186b",
+      "groups": [
+        "calf"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG41380.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2026-08-18",
+      "dobDisplay": "8/18/2026",
+      "sire": "JAMMIN REX",
+      "dam": "NACC WALKING IN DAISIES 🌼",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "DUNN STEP'N UP",
+      "mgd": "MBC One Tuff Bloom",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "WHEELS UP",
+      "mgsDam": "TWO STEPPING COWGIRL",
+      "mgdSire": "",
+      "mgdDam": "SCC ONE TUFF DAISY",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "761d0f58-9823-4037-b1fb-14a17b284829",
+      "name": "🔵🦆Phantom’s Echo",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=761d0f58-9823-4037-b1fb-14a17b284829",
+      "groups": [
+        "calf"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01735.jpeg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2026-01-18",
+      "dobDisplay": "1/18/2026",
+      "sire": "PHANTOM",
+      "dam": "Silver Finally Made It",
+      "pgs": "HEART BREAKER",
+      "pgd": "Silver Ghost",
+      "mgs": "PCC Game Changer",
+      "mgd": "Silver Girl 82",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "M ARROW CHA-CHING TAG 355",
+      "pgdSire": "HAPPY 9",
+      "pgdDam": "Silver Joy",
+      "mgsSire": "GOLD MINE 1",
+      "mgsDam": "PCC Razzle Dazzle",
+      "mgdSire": "KC JUST RESPECT",
+      "mgdDam": "BS Miss Playboy",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 23.375,
+          "dateDisplay": "10/30/2026",
+          "date": "2026-10-30"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 23.375,
+        "dateDisplay": "10/30/2026",
+        "date": "2026-10-30"
+      }
+    },
+    {
+      "animalId": "75b852dc-d44a-4b43-8e9c-074e6275566e",
+      "name": "🔵🦆 Sparkplug (steer)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=75b852dc-d44a-4b43-8e9c-074e6275566e",
+      "groups": [
+        "forsale"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC03022.jpeg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2026-07-22",
+      "dobDisplay": "7/22/2026",
+      "sire": "JAMMIN REX",
+      "dam": "NEW AGE EXAMPLE",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "DUNN STEP'N UP",
+      "mgd": "NACC FINAL EXAMPLE",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "WHEELS UP",
+      "mgsDam": "TWO STEPPING COWGIRL",
+      "mgdSire": "DEEP STATE",
+      "mgdDam": "HORSESHOE J EXAMPLE",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "8f80be16-ec45-4e94-ba8b-28e86a531acc",
+      "name": "🔵🦆 Taco #2 (steer)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=8f80be16-ec45-4e94-ba8b-28e86a531acc",
+      "groups": [
+        "forsale"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/youtube-yevrx65fseo-11f99a51.jpg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2026-07-27",
+      "dobDisplay": "7/27/2026",
+      "sire": "JAMMIN REX",
+      "dam": "WFF Bonnet's Blue Belle",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "HL TOP NOTCH",
+      "mgd": "SEL LINDA'S BLUEBONNET",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "FIFTY-FIFTY BCB",
+      "mgsDam": "D/O MISS GRANDE",
+      "mgdSire": "RM Call Me A Cowboy",
+      "mgdDam": "SE LINDA IRON HOPES",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "d7f25253-d501-429e-8de0-9fcb22037fff",
+      "name": "🔵🦆Starship (steer)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=d7f25253-d501-429e-8de0-9fcb22037fff",
+      "groups": [
+        "forsale"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC025320.jpeg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2026-07-21",
+      "dobDisplay": "7/21/2026",
+      "sire": "JAMMIN REX",
+      "dam": "Motion's Cleo",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "CUT'N DRIED",
+      "mgd": "Stars In Motion",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "DRAGON PEARL",
+      "mgdSire": "REBEL HR",
+      "mgdDam": "KINETIC MOTION OF STARS-719",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "cff09ac8-95cf-4dd6-a9c0-4de9a29ee6bc",
+      "name": "BDF3J Lil' Dusty (steer)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=cff09ac8-95cf-4dd6-a9c0-4de9a29ee6bc",
+      "groups": [
+        "forsale"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/IMG01393.jpeg",
+      "sexLabel": "Male",
+      "predictorSex": "bull",
+      "dob": "2026-02-10",
+      "dobDisplay": "2/10/2026",
+      "sire": "ECR Outlaw Ally",
+      "dam": "ECR Outlaw Ally",
+      "pgs": "",
+      "pgd": "",
+      "mgs": "AVENGER ECR",
+      "mgd": "ECR Sure Outlaw",
+      "pgsSire": "",
+      "pgsDam": "",
+      "pgdSire": "",
+      "pgdDam": "",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "ECR HOUSTON TARI",
+      "mgdSire": "Desperado ECR",
+      "mgdDam": "ECR Phoebe Ann Moses",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "9822a54f-3c94-475e-bf43-69541e4c7035",
+      "name": "🔵🦆 Bam-Blue",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=9822a54f-3c94-475e-bf43-69541e4c7035",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-belle-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "WFF Bonnet's Blue Belle",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "HL TOP NOTCH",
+      "mgd": "SEL LINDA'S BLUEBONNET",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "FIFTY-FIFTY BCB",
+      "mgsDam": "D/O MISS GRANDE",
+      "mgdSire": "RM Call Me A Cowboy",
+      "mgdDam": "SE LINDA IRON HOPES",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "1a69cf2a-4ad9-4a19-9f0d-b9a99f6f8500",
+      "name": "🔵🦆 Blue Snap",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=1a69cf2a-4ad9-4a19-9f0d-b9a99f6f8500",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bluesmoke-ginger-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "BLUE SMOKE LJR",
+      "dam": "Jaynie’s Ginger Snap TK",
+      "pgs": "LTL BLUE STREAK",
+      "pgd": "LAZYJ'S KICK BACK",
+      "mgs": "HL Higher Ground",
+      "mgd": "HL Smokin’ Hot Jaynie",
+      "pgsSire": "HL Double Barrel",
+      "pgsDam": "DH Midnight Temptation",
+      "pgdSire": "FIFTY SHADES DARKER",
+      "pgdDam": "LAZYJ'S DOWN UNDER",
+      "mgsSire": "WS VINDICATOR",
+      "mgsDam": "HORSESHOE J IMPORTANT",
+      "mgdSire": "FIFTY-FIFTY BCB",
+      "mgdDam": "Hot Jaynie PC306",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "0c1006d6-b531-406a-847a-c30cd0579a7b",
+      "name": "🔵🦆 Cuatro Examples",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=0c1006d6-b531-406a-847a-c30cd0579a7b",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-reba-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "NEW AGE EXAMPLE",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "DUNN STEP'N UP",
+      "mgd": "NACC FINAL EXAMPLE",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "WHEELS UP",
+      "mgsDam": "TWO STEPPING COWGIRL",
+      "mgdSire": "DEEP STATE",
+      "mgdDam": "HORSESHOE J EXAMPLE",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "343673c9-d926-49e3-a6eb-2beb80e6d830",
+      "name": "🔵🦆 Cuttin’ Line",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=343673c9-d926-49e3-a6eb-2beb80e6d830",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/clayton-cuttin-flyernatural-color20480.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "CLAYTON DELANEY",
+      "dam": "Cut Tin",
+      "pgs": "LINE UP",
+      "pgd": "PACKED PUNCH",
+      "mgs": "TIN CUP",
+      "mgd": "Temping Cut",
+      "pgsSire": "TIME LINE 🇺🇸",
+      "pgsDam": "Precious Plum",
+      "pgdSire": "COWBOY TUFF CHEX",
+      "pgdDam": "JAM PACKED",
+      "mgsSire": "SPOKESMAN",
+      "mgsDam": "SO ALOOF",
+      "mgdSire": "TEMPTER",
+      "mgdDam": "A CUT ABOVE",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "8bd6762a-9951-4b34-bd1c-b41ec77696c8",
+      "name": "🔵🦆 Dark Tan",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=8bd6762a-9951-4b34-bd1c-b41ec77696c8",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/darkdust-catchatan-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "PCC Dark Dust",
+      "dam": "HR CATCH A TAN",
+      "pgs": "PCC Dark Knight",
+      "pgd": "PCC Miracles Dust",
+      "mgs": "PACIFIC COWBOY 40",
+      "mgd": "HR REBELS CATCH",
+      "pgsSire": "JH RURAL SAFARI SON",
+      "pgsDam": "PCC DAZZLE DOLL",
+      "pgdSire": "DARK DUST 607",
+      "pgdDam": "PCC FIDDLE FADDLE",
+      "mgsSire": "COWBOY UP CHEX",
+      "mgsDam": "RC PACIFIC MERMAID",
+      "mgdSire": "REBEL HR",
+      "mgdDam": "HR RESCUE ME",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "c748489a-795c-45af-9c6c-21e9ef7f858b",
+      "name": "🔵🦆 Formal Examples",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=c748489a-795c-45af-9c6c-21e9ef7f858b",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-awesome-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "NACC AWESOME EXAMPLE",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "RJF COWBOY REB",
+      "mgd": "NACC FINAL EXAMPLE",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "HR AWESOME REB",
+      "mgdSire": "DEEP STATE",
+      "mgdDam": "HORSESHOE J EXAMPLE",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "33119eb7-841c-4308-919c-cdf924d864e4",
+      "name": "🔵🦆 Formal Fire",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=33119eb7-841c-4308-919c-cdf924d864e4",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-fire-flyernatural-color20480.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "HL Light My Fire 🔥",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "HL Heads Up",
+      "mgd": "HL Burning Love",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "401K",
+      "mgsDam": "HL Tuff's Stardom",
+      "mgdSire": "CV COWBOY CASANOVA",
+      "mgdDam": "LUCKY'S SAFARI SPECIAL",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "dbe0ce3c-4bc3-43bf-9bf5-8f0ff928d227",
+      "name": "🔵🦆 Jammin G",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=dbe0ce3c-4bc3-43bf-9bf5-8f0ff928d227",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/algigi-flyernatural-color2048.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "JAMMIN REX",
+      "dam": "AL Gi Gi",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "TEXAS SILVERADO STAR",
+      "mgd": "CVL TEJAS JAQUI",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "WF FRIDAY'S CHECK",
+      "mgsDam": "KINETIC MOTION OF STARS-719",
+      "mgdSire": "TEJAS TORNE",
+      "mgdDam": "SITTIN GORGEOUS",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "a66bef19-d606-4d31-bc0e-e4a4b73359b1",
+      "name": "🔵🦆 Jammin Jack(ie)",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=a66bef19-d606-4d31-bc0e-e4a4b73359b1",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/whiskey-flyernatural-color2048.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "JAMMIN REX",
+      "dam": "🥃 DH WHISKEY GIRL",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "WHISKEY BENT BCB",
+      "mgd": "Reds Rangerette HCL",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "FIFTY-FIFTY BCB",
+      "mgsDam": "QUEEN BEE BCB",
+      "mgdSire": "BIG RED HR",
+      "mgdDam": "HL RIO'S RANGERETTE",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "6a402ba1-c844-4ec6-8ce7-6d3a0af59144",
+      "name": "🔵🦆 Jammin Jaguar",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=6a402ba1-c844-4ec6-8ce7-6d3a0af59144",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/laura-rex-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "JAMMIN REX",
+      "dam": "TT Jaguar Laura",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "JAGUAR CHEX",
+      "mgd": "TT MARNIE",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "EXPEDITE",
+      "mgsDam": "BL MONICA SUE 450",
+      "mgdSire": "🇺🇸DELTA LUCKY ACE🇺🇸",
+      "mgdDam": "BL CARMELLA TUFF",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "ca291d0e-09bb-4d74-9b42-a9a427aafa96",
+      "name": "🔵🦆 Jammin Oil",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=ca291d0e-09bb-4d74-9b42-a9a427aafa96",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/noble-oil-flyernatural-color2048.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "JAMMIN REX",
+      "dam": "DW NOBLE OIL",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "CUT'N DRIED",
+      "mgd": "NOBLE ATTEMPT",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "DRAGON PEARL",
+      "mgdSire": "Noble Knight",
+      "mgdDam": "Tempt You 116/7",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "dd20c838-0f40-44d8-a8fa-a35d2ab17a8f",
+      "name": "🔵🦆 Jammin Outlaw",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=dd20c838-0f40-44d8-a8fa-a35d2ab17a8f",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/rex-outlaw-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "JAMMIN REX",
+      "dam": "ECR Outlaw Ally",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "AVENGER ECR",
+      "mgd": "ECR Sure Outlaw",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "ECR HOUSTON TARI",
+      "mgdSire": "Desperado ECR",
+      "mgdDam": "ECR Phoebe Ann Moses",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "c1ce95f9-7319-4135-b594-33bb6cbbd358",
+      "name": "🔵🦆 Jammin Playmate",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=c1ce95f9-7319-4135-b594-33bb6cbbd358",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/playlist-rex-flyernatural-color2048.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "JAMMIN REX",
+      "dam": "HL Playlist",
+      "pgs": "Cowboy Ruff",
+      "pgd": "TTT Jammin' Jenny",
+      "mgs": "HL Heads Up",
+      "mgd": "HL Playdate",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "Rex's Red Rose",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "HUNTS RESPECTED JENNY",
+      "mgsSire": "401K",
+      "mgsDam": "HL Tuff's Stardom",
+      "mgdSire": "CV COWBOY CASANOVA",
+      "mgdDam": "Playgirl PC354",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "543894ed-f294-4da0-a810-cc8b8972d4e3",
+      "name": "🔵🦆 Noble Example",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=543894ed-f294-4da0-a810-cc8b8972d4e3",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-oil-flyernatural-color20480.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "DW NOBLE OIL",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "CUT'N DRIED",
+      "mgd": "NOBLE ATTEMPT",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "DRAGON PEARL",
+      "mgdSire": "Noble Knight",
+      "mgdDam": "Tempt You 116/7",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "aedbd5ec-7f8c-4648-b990-54798bd78f30",
+      "name": "🔵🦆 Scott-Tea",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=aedbd5ec-7f8c-4648-b990-54798bd78f30",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/scotty-sweettea-flyernatural-color2048.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "DUNN BEAM ME UP SCOTTY",
+      "dam": "2A Sweet Tea",
+      "pgs": "WHEELS UP",
+      "pgd": "DUNN LUCKY PENNY",
+      "mgs": "HL Open Range",
+      "mgd": "2A Sweet Carolina",
+      "pgsSire": "COWBOY TUFF CHEX",
+      "pgsDam": "DRAGON SMILE",
+      "pgdSire": "FIFTY-FIFTY BCB",
+      "pgdDam": "DUNN DEL RIO READY",
+      "mgsSire": "HL Heads Up",
+      "mgsDam": "HL Significant",
+      "mgdSire": "Cowboy Catchit Chex",
+      "mgdDam": "CAROLINA GIRL 6/2",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "fcfdc633-e5ae-453a-ae1a-880ff881333d",
+      "name": "🔵🦆 Tempting Daisies",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=fcfdc633-e5ae-453a-ae1a-880ff881333d",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-queso-flyernatural-color20480.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "NACC WALKING IN DAISIES 🌼",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "DUNN STEP'N UP",
+      "mgd": "MBC One Tuff Bloom",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "WHEELS UP",
+      "mgsDam": "TWO STEPPING COWGIRL",
+      "mgdSire": "",
+      "mgdDam": "SCC ONE TUFF DAISY",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "2ed3eefd-8947-4c5b-8757-49205d7a5f32",
+      "name": "🔵🦆 Tempting Stars",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=2ed3eefd-8947-4c5b-8757-49205d7a5f32",
+      "groups": [
+        "next"
+      ],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/bambam-cleo-flyernewbambam2026-10-04.jpg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "",
+      "dobDisplay": "",
+      "sire": "NACC BAM 💥 BAM 💥",
+      "dam": "Motion's Cleo",
+      "pgs": "FORMAL ATTIRE",
+      "pgd": "RNL Wilma",
+      "mgs": "CUT'N DRIED",
+      "mgd": "Stars In Motion",
+      "pgsSire": "TEMPTER",
+      "pgsDam": "HORSESHOE J EXAMPLE",
+      "pgdSire": "PACIFIC COWBOY 40",
+      "pgdDam": "RNL Fancy Cowgirl",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "DRAGON PEARL",
+      "mgdSire": "REBEL HR",
+      "mgdDam": "KINETIC MOTION OF STARS-719",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    },
+    {
+      "animalId": "e45f5167-f7ee-4352-9043-a1b339e733e3",
+      "name": "Destiny Score",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=e45f5167-f7ee-4352-9043-a1b339e733e3",
+      "groups": [],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/DSC08827.jpeg",
+      "sexLabel": "Unsexed",
+      "predictorSex": "",
+      "dob": "2019-04-25",
+      "dobDisplay": "4/25/2019",
+      "sire": "OUT FRONT",
+      "dam": "Destiny",
+      "pgs": "COWBOY TUFF CHEX",
+      "pgd": "JAM OUT!",
+      "mgs": "JET BLACK CHEX 794",
+      "mgd": "MADORA",
+      "pgsSire": "COWBOY CHEX",
+      "pgsDam": "BL RIO CATCHIT",
+      "pgdSire": "WS JAMAKIZM",
+      "pgdDam": "Watch Out!",
+      "mgsSire": "JP RIO GRANDE",
+      "mgsDam": "MIDNIGHT DARLIN' RCC",
+      "mgdSire": "FAST FRIEND",
+      "mgdDam": "JAMELLE",
+      "horns": {},
+      "measurements": [
+        {
+          "type": "Tip to Tip",
+          "inches": 118.5,
+          "dateDisplay": "10/30/2026",
+          "date": "2026-10-30"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 115.5,
+          "dateDisplay": "02/06/2026",
+          "date": "2026-02-06"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 114.5,
+          "dateDisplay": "10/15/2025",
+          "date": "2025-10-15"
+        },
+        {
+          "type": "Tip to Tip",
+          "inches": 89,
+          "dateDisplay": "12/17/2022",
+          "date": "2022-12-17"
+        }
+      ],
+      "latestTtt": {
+        "type": "Tip to Tip",
+        "inches": 118.5,
+        "dateDisplay": "10/30/2026",
+        "date": "2026-10-30"
+      }
+    },
+    {
+      "animalId": "bda1464b-1737-4782-a3dc-465bde8b47fe",
+      "name": "Temping Cut",
+      "url": "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=bda1464b-1737-4782-a3dc-465bde8b47fe",
+      "groups": [],
+      "spotlight": false,
+      "photo": "",
+      "photoUrl": "https://media.hiredhandsoftware.com/photos/26J3290.jpg",
+      "sexLabel": "Female",
+      "predictorSex": "cow",
+      "dob": "2021-04-25",
+      "dobDisplay": "4/25/2021",
+      "sire": "TEMPTER",
+      "dam": "A CUT ABOVE",
+      "pgs": "TEMPTATION'S THE ACE",
+      "pgd": "Field Of Pearls",
+      "mgs": "CUT'N DRIED",
+      "mgd": "RESPECTED IRON",
+      "pgsSire": "THE ACE",
+      "pgsDam": "LAMB'S TEMPTATION",
+      "pgdSire": "FIELDER",
+      "pgdDam": "Pearl 434/7",
+      "mgsSire": "COWBOY TUFF CHEX",
+      "mgsDam": "DRAGON PEARL",
+      "mgdSire": "DRAG IRON",
+      "mgdDam": "JEST RESPECT",
+      "horns": {},
+      "measurements": [],
+      "latestTtt": null
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  // Optional proxy so GitHub Pages can read public Hired Hand pages.
+  // From this folder: npx wrangler deploy
+  // Then put the workers.dev origin in ../hiredhand-proxy.json
+  "name": "blue-duck-hiredhand-proxy",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-12",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+    "logs": { "enabled": true, "head_sampling_rate": 1 },
+    "traces": { "enabled": true, "head_sampling_rate": 0.01 }
+  }
+}
