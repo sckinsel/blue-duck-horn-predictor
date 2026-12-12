@@ -1,20 +1,15 @@
 #!/usr/bin/env python3
-"""Refresh herd/catalog.json from the public Blue Duck Farm Hired Hand site.
+"""Refresh the share-card spotlight from blueduckfarmtx.com.
 
-Downloads each public animal page, keeps a resized photo for every cow and
-heifer (so the share card can draw them without a cross-origin canvas), and
-writes pedigree, sex, DOB, and tip-to-tip rows through hiredhand-parse.js.
-
-TT Jaguar Laura keeps the existing laura.jpg in the repo root.
+The strip rotates six named animals plus every current For Sale animal that
+is not a steer. Sale prices are copied from the animal page. Laura keeps
+laura.jpg in the repo root.
 """
 
 from __future__ import annotations
 
 import json
 import re
-import subprocess
-import time
-import unicodedata
 import urllib.request
 from io import BytesIO
 from pathlib import Path
@@ -24,142 +19,117 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 HERD = ROOT / "herd"
 PHOTO_DIR = HERD / "photos"
-TMP = Path("/tmp/hh/pages")
 SITE = "https://www.blueduckfarmtx.com"
-LAURA_ID = "dca50378-76a1-48a2-89db-d13b3b76bd8c"
 UA = "Mozilla/5.0 (compatible; BlueDuckHornPredictor/1.0; +https://www.blueduckfarmtx.com)"
 
-LISTINGS = [
-    ("Cows", "cow"),
-    ("Heifers", "heifer"),
-    ("bulls", "bull"),
-    ("Herd-Sires", "herd-sire"),
-    ("Prospects", "prospect"),
-    ("calves", "calf"),
-    ("forsale", "forsale"),
-    ("Next-Generation", "next"),
+# Exact animals Scott asked to keep in the rotation, in display order.
+SHOWCASE = [
+    ("0f035bd8-28fd-4567-ae09-5f3bbed21be1", "herd/photos/nacc-bam-bam.jpg"),
+    ("aa5fc703-24f7-4d77-80e3-22df00b3fb7e", "herd/photos/rnl-wilma.jpg"),
+    ("7ed1f1d1-0c93-4095-9519-f621d1ff7504", "herd/photos/dh-whiskey-girl.jpg"),
+    ("dca50378-76a1-48a2-89db-d13b3b76bd8c", "laura.jpg"),
+    ("094dba65-5548-4acc-873a-ed5c143d4514", "herd/photos/jest-a-jungle-cat.jpg"),
+    ("efbdc6bd-f8c8-4f25-a12e-d81159735b42", "herd/photos/sicario.jpg"),
 ]
+SALE_PHOTOS = {
+    "dfd3df65-a73e-4b00-9ce2-e94fa55b292f": "herd/photos/breezy-becca.jpg",
+    "24100bfe-f07a-4f93-8818-caa496f68fdd": "herd/photos/line-of-fire.jpg",
+    "92b3cf9e-a231-4f28-8bfc-d8a06d026b22": "herd/photos/jammin-rose.jpg",
+}
 
 
-def fetch(url: str) -> tuple[str, bytes]:
-    request = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "*/*"})
+def fetch(url: str) -> str:
+    request = urllib.request.Request(url, headers={"User-Agent": UA})
     with urllib.request.urlopen(request, timeout=40) as response:
-        return response.geturl(), response.read()
+        return response.read().decode("utf-8", "replace")
 
 
-def slug(name: str, animal_id: str) -> str:
-    text = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    text = re.sub(r"[^a-zA-Z0-9]+", "-", text).strip("-").lower()
-    if len(text) < 2:
-        text = animal_id.split("-")[0]
-    return text[:60]
+def page_name(html: str) -> str:
+    match = re.search(r'class="[^"]*PageHeadingTitle[^"]*"[^>]*>([\s\S]*?)</h2>', html)
+    text = re.sub(r"<[^>]+>", " ", match.group(1) if match else "")
+    return re.sub(r"\s+", " ", text).strip()
 
 
-def save_photo(data: bytes, dest: Path) -> None:
-    image = Image.open(BytesIO(data))
-    image = image.convert("RGB")
-    if min(image.size) < 80:
-        raise ValueError(f"image too small: {image.size}")
+def page_price(html: str) -> str:
+    match = re.search(r"Sales Price:[\s\S]{0,500}?animal-detail-comments\">\s*([^<]+)", html)
+    price = re.sub(r"\s+", " ", match.group(1)).strip() if match else ""
+    return price if re.fullmatch(r"\$[\d,]+", price) else ""
+
+
+def page_photo(html: str) -> str:
+    match = re.search(r'src="([^"]+)"[^>]*id="[^"]*AnimalDetail_imgAnimal"', html, re.S)
+    if not match:
+        match = re.search(r'id="[^"]*AnimalDetail_imgAnimal"[^>]*src="([^"]+)"', html, re.S)
+    return match.group(1) if match else ""
+
+
+def save_photo(url: str, rel: str) -> None:
+    if rel == "laura.jpg":
+        return
+    request = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(request, timeout=40) as response:
+        image = Image.open(BytesIO(response.read())).convert("RGB")
     image.thumbnail((1400, 1400), Image.Resampling.LANCZOS)
+    dest = ROOT / rel
     dest.parent.mkdir(parents=True, exist_ok=True)
     image.save(dest, "JPEG", quality=86, optimize=True)
 
 
+def for_sale_ids() -> list[tuple[str, str]]:
+    html = fetch(f"{SITE}/forsale")
+    found = []
+    for block in re.split(r'class="animal-list-item', html, flags=re.I)[1:]:
+        href = re.search(r"AnimalID=([^\"&]+)", block)
+        name = re.search(r'class="animalName"[^>]*>([\s\S]*?)</a>', block)
+        if not href or not name:
+            continue
+        label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", name.group(1))).strip()
+        if re.search(r"\(steer\)", label, re.I):
+            continue
+        price = ""
+        listed = re.search(r"For Sale\s*-\s*(\$[\d,]+)", block)
+        if listed:
+            price = listed.group(1)
+        found.append((href.group(1), price))
+    return found
+
+
 def main() -> None:
-    TMP.mkdir(parents=True, exist_ok=True)
-    PHOTO_DIR.mkdir(parents=True, exist_ok=True)
-    grouped: dict[str, dict] = {}
+    animals = []
+    seen = set()
+    sale_prices = {animal_id: price for animal_id, price in for_sale_ids()}
+    ordered = list(SHOWCASE)
+    for animal_id in sale_prices:
+        if animal_id not in {item[0] for item in ordered}:
+            ordered.append((animal_id, SALE_PHOTOS.get(animal_id, f"herd/photos/{animal_id.split('-')[0]}.jpg")))
 
-    for path, group in LISTINGS:
-        url = f"{SITE}/{path}"
-        try:
-            final, body = fetch(url)
-        except Exception as exc:
-            print(f"skip listing {path}: {exc}")
+    for animal_id, rel in ordered:
+        if animal_id in seen:
             continue
-        html = body.decode("utf-8", "replace")
-        (TMP / f"listing-{path}.html").write_text(html, encoding="utf-8")
-        for block in re.split(r'class="animal-list-item', html, flags=re.I)[1:]:
-            match = re.search(r"AnimalID=([^\"&]+)", block, re.I)
-            if not match:
-                continue
-            animal_id = match.group(1)
-            entry = grouped.setdefault(animal_id, {"id": animal_id, "groups": [], "listingUrl": final, "listingPhoto": ""})
-            if group not in entry["groups"]:
-                entry["groups"].append(group)
-            src = re.search(r'<img\b[^>]*\bsrc="([^"]+)"', block, re.I)
-            if src and not entry.get("listingPhoto"):
-                entry["listingPhoto"] = src.group(1)
-        print(f"{path}: {sum(1 for a in grouped.values() if group in a['groups'])} tagged {group}")
-
-    try:
-        _, site_map = fetch(f"{SITE}/sitemap.xml")
-        (TMP / "sitemap.xml").write_bytes(site_map)
-        for match in re.finditer(r"AnimalID=([0-9a-f-]{8,})", site_map.decode("utf-8", "replace"), re.I):
-            animal_id = match.group(1)
-            grouped.setdefault(animal_id, {"id": animal_id, "groups": [], "listingUrl": "", "listingPhoto": ""})
-    except Exception as exc:
-        print(f"sitemap: {exc}")
-
-    manifest = []
-    used_slugs: set[str] = set()
-    for index, animal_id in enumerate(sorted(grouped)):
-        page = f"{SITE}/Default.aspx?AnimalID={animal_id}"
-        try:
-            final, body = fetch(page)
-        except Exception as exc:
-            print(f"FAIL {animal_id}: {exc}")
+        seen.add(animal_id)
+        html = fetch(f"{SITE}/Default.aspx?AnimalID={animal_id}")
+        name = page_name(html)
+        if re.search(r"\(steer\)", name, re.I):
             continue
-        html = body.decode("utf-8", "replace")
-        html_path = TMP / f"{animal_id}.html"
-        html_path.write_text(html, encoding="utf-8")
-        title = re.search(r'class="[^"]*PageHeadingTitle[^"]*"[^>]*>([\s\S]*?)</h2>', html, re.I)
-        name = re.sub(r"<[^>]+>", " ", title.group(1) if title else animal_id)
-        name = re.sub(r"\s+", " ", name).strip() or animal_id
-        photo_match = re.search(r'src="([^"]+)"[^>]*id="[^"]*AnimalDetail_imgAnimal"', html, re.I | re.S)
-        if not photo_match:
-            photo_match = re.search(r'id="[^"]*AnimalDetail_imgAnimal"[^>]*src="([^"]+)"', html, re.I | re.S)
-        photo_url = photo_match.group(1) if photo_match else grouped[animal_id].get("listingPhoto", "")
-        groups = grouped[animal_id]["groups"]
-        photo_file = ""
-        spotlight = "cow" in groups or "heifer" in groups
-        if animal_id.lower() == LAURA_ID:
-            photo_file = "laura.jpg"
-        elif spotlight and photo_url:
-            file_slug = slug(name, animal_id)
-            if file_slug in used_slugs:
-                file_slug = f"{file_slug}-{animal_id.split('-')[0]}"
-            used_slugs.add(file_slug)
-            dest = PHOTO_DIR / f"{file_slug}.jpg"
-            try:
-                _, image_bytes = fetch(photo_url)
-                save_photo(image_bytes, dest)
-                photo_file = f"herd/photos/{file_slug}.jpg"
-                print(f"photo {name} -> {photo_file}")
-            except Exception as exc:
-                print(f"photo FAIL {name}: {exc}")
-                spotlight = False
-        manifest.append(
-            {
-                "id": animal_id,
-                "name": name,
-                "groups": groups,
-                "finalUrl": final,
-                "html": str(html_path),
-                "photo": photo_file,
-                "spotlight": bool(spotlight and photo_file),
-                "photoUrl": photo_url,
-            }
-        )
-        if index % 8 == 7:
-            time.sleep(0.4)
-        else:
-            time.sleep(0.15)
+        photo = page_photo(html)
+        if photo and rel != "laura.jpg":
+            save_photo(photo, rel)
+        price = page_price(html) or sale_prices.get(animal_id, "")
+        row = {"name": name, "photo": rel}
+        if animal_id in sale_prices:
+            row["forSale"] = True
+            if price:
+                row["salePrice"] = price
+        animals.append(row)
+        print(name, row.get("salePrice", ""))
 
-    manifest_path = TMP / "manifest.json"
-    manifest_path.write_text(json.dumps(manifest, indent=2), encoding="utf-8")
-    print(f"pages {len(manifest)} spotlight {sum(1 for a in manifest if a['spotlight'])}")
-    subprocess.check_call(["node", str(HERD / "build_catalog.cjs"), str(manifest_path)], cwd=ROOT)
+    catalog = {
+        "source": f"{SITE}/",
+        "retrieved": "2026-12-12",
+        "animals": animals,
+    }
+    (HERD / "catalog.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {len(animals)} spotlight animals")
 
 
 if __name__ == "__main__":

@@ -16,25 +16,6 @@
     ink: "#0e1f38",
     muted: "#6b6a66",
   };
-  var LISTINGS = [
-    ["Cows", "cow"],
-    ["Heifers", "heifer"],
-    ["bulls", "bull"],
-    ["Herd-Sires", "herd-sire"],
-    ["Prospects", "prospect"],
-    ["calves", "calf"],
-    ["forsale", "forsale"],
-  ];
-  var GROUP_LABEL = {
-    cow: "Cow",
-    heifer: "Heifer",
-    bull: "Bull",
-    "herd-sire": "Herd sire",
-    prospect: "Prospect",
-    calf: "Calf",
-    forsale: "For sale",
-  };
-
   var catalog = { animals: [] };
   var catalogReady = null;
   var proxyFromFile = "";
@@ -73,14 +54,6 @@
     return proxyBase() + "/?url=" + encodeURIComponent(target);
   }
 
-  function isBlueDuckSite(site) {
-    try {
-      return new URL(site).hostname.replace(/^www\./, "") === "blueduckfarmtx.com";
-    } catch (err) {
-      return !site;
-    }
-  }
-
   function prettyDate(iso) {
     var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
     if (!match) return iso || "";
@@ -91,14 +64,6 @@
     var number = Number(value);
     if (!isFinite(number)) return "";
     return number.toFixed(1).replace(/\.0$/, "");
-  }
-
-  function groupLabel(groups) {
-    var order = ["cow", "heifer", "bull", "herd-sire", "prospect", "calf", "forsale"];
-    var found = order.filter(function (group) {
-      return (groups || []).indexOf(group) !== -1;
-    })[0];
-    return found ? GROUP_LABEL[found] : "";
   }
 
   function loadCatalog() {
@@ -194,16 +159,6 @@
         error.cors = true;
         throw error;
       });
-  }
-
-  function findBundled(animalId) {
-    if (!animalId) return null;
-    var key = String(animalId).toLowerCase();
-    var animals = catalog.animals || [];
-    for (var i = 0; i < animals.length; i += 1) {
-      if (String(animals[i].animalId).toLowerCase() === key) return animals[i];
-    }
-    return null;
   }
 
   function animalFromBundled(row) {
@@ -314,166 +269,76 @@
   }
 
   function resolvePhoto(animal) {
-    var local = animal.photo && !/^https?:/i.test(animal.photo) ? loadImage(animal.photo, false) : Promise.reject();
-    if (proxyBase() && animal.photoUrl) {
-      return loadImage(proxied(animal.photoUrl), true)
-        .then(function (img) {
-          assertClean(img);
-          return img;
-        })
-        .catch(function () {
-          return local.catch(function () {
-            return null;
-          });
-        });
-    }
-    return local.catch(function () {
-      return null;
-    });
+    if (!(proxyBase() && animal.photoUrl)) return Promise.resolve(null);
+    return loadImage(proxied(animal.photoUrl), true)
+      .then(function (img) {
+        assertClean(img);
+        return img;
+      })
+      .catch(function () {
+        return null;
+      });
   }
 
   function applyAnimal(animal, message) {
     currentParsed = animal;
-    clearUpload();
     setPedigreeFields(animal);
-    if (animal.url) $("animalUrl").value = animal.url;
     refreshApplyButton();
+    if (uploadedUrl && subjectPhoto) {
+      setStatus(message || "");
+      return redraw();
+    }
     setStatus(message || "");
     return resolvePhoto(animal).then(function (img) {
-      subjectPhoto = img;
-      if (!img && animal.photoUrl) {
+      if (img) subjectPhoto = img;
+      else if (animal.photoUrl) {
         setStatus(
           (message ? message + " " : "") +
-            "The photo is on Hired Hand, but this page can't export it until you upload it or set the proxy."
+            "The Hired Hand photo needs the proxy, or you can drop a photo in above."
         );
       }
       return redraw();
     });
   }
 
-  function renderResults(animals) {
-    var box = $("searchResults");
-    box.replaceChildren();
-    if (!animals.length) return;
-    animals.slice(0, 12).forEach(function (animal) {
-      var button = document.createElement("button");
-      button.type = "button";
-      button.className = "share-result";
-      var strong = document.createElement("strong");
-      strong.textContent = animal.name;
-      var span = document.createElement("span");
-      var bits = [];
-      var label = groupLabel(animal.groups);
-      if (label) bits.push(label);
-      if (animal.dobDisplay) bits.push("DOB " + animal.dobDisplay);
-      span.textContent = bits.join(" · ");
-      button.append(strong, span);
-      button.addEventListener("click", function () {
-        selectAnimal(animal);
-      });
-      box.appendChild(button);
-    });
-  }
-
-  function savedMatches(query, site) {
-    if (site && !isBlueDuckSite(site)) return [];
-    return (catalog.animals || []).filter(function (animal) {
-      return parse.matchesQuery(animal.name, query);
-    });
-  }
-
-  function searchLive(site, query) {
-    var origin;
-    try {
-      origin = new URL(site).origin;
-    } catch (err) {
-      return Promise.reject(new Error("Enter a ranch site, such as https://www.blueduckfarmtx.com"));
+  function lookupUrl(raw) {
+    var url = String(raw || "").trim();
+    if (!/^https?:\/\//i.test(url)) {
+      setStatus("Paste the full Hired Hand animal page URL.");
+      return Promise.resolve();
     }
-    var jobs = [["sitemap.xml", ""]].concat(LISTINGS).map(function (entry) {
-      var path = entry[0];
-      var group = entry[1];
-      var url = origin + "/" + path;
-      return fetchText(url)
-        .then(function (text) {
-          if (!group) return parse.parseSitemapXml(text, origin);
-          var animals = parse.parseListingHtml(text, url);
-          animals.forEach(function (animal) {
-            animal.groups = [group];
-          });
-          return animals;
-        })
-        .catch(function () {
-          return [];
-        });
-    });
-    return Promise.all(jobs).then(function (lists) {
-      return parse.mergeAnimals(lists).filter(function (animal) {
-        return parse.matchesQuery(animal.name, query);
-      });
-    });
-  }
-
-  function selectAnimal(hit) {
-    setStatus("Loading " + hit.name + "…");
-    var bundled = findBundled(hit.animalId);
-    return fetchText(hit.url)
+    setStatus("Reading that Hired Hand page…");
+    return fetchText(url)
       .then(function (html) {
-        var animal = parse.parseHiredHandHtml(html, hit.url);
-        if (bundled && bundled.photo) animal.photo = bundled.photo;
-        if (!animal.name) animal.name = hit.name;
-        return applyAnimal(animal, "Loaded the live Hired Hand page.");
+        var animal = parse.parseHiredHandHtml(html, url);
+        if (!animal.name && !animal.sire) {
+          setStatus("That page did not include an animal name or pedigree.");
+          return null;
+        }
+        return applyAnimal(animal, "Filled the name and pedigree from the Hired Hand page.");
       })
       .catch(function (err) {
-        if (bundled) {
-          return applyAnimal(
-            animalFromBundled(bundled),
-            "Showing the saved Blue Duck record for " +
-              bundled.name +
-              ". A live fetch needs the proxy — GitHub Pages can't read Hired Hand directly."
-          );
-        }
-        $("cardName").value = hit.name || "";
         setStatus(err.message);
-        refreshApplyButton();
-        return redraw();
       });
   }
 
-  function lookupUrl(raw) {
-    var text = (raw || "").trim();
-    var url = text;
-    if (!/^https?:\/\//i.test(text)) {
-      if (/^[0-9a-f-]{8,}$/i.test(text) || /^\d{3,}$/.test(text)) {
-        url = FARM_URL + "/Default.aspx?AnimalID=" + encodeURIComponent(text);
-      } else {
-        setStatus("Paste a full Hired Hand animal URL, or an AnimalID.");
-        return Promise.resolve();
-      }
-    }
-    $("animalUrl").value = url;
-    var animalId = "";
-    try {
-      animalId = new URL(url).searchParams.get("AnimalID") || "";
-    } catch (err) {
-      animalId = "";
-    }
-    return selectAnimal({ name: "that animal", url: url, animalId: animalId, groups: [] });
+  var pasteTimer = 0;
+  function schedulePaste() {
+    window.clearTimeout(pasteTimer);
+    pasteTimer = window.setTimeout(interpretPaste, 280);
   }
 
-  function readPaste() {
-    var text = $("pagePaste").value;
-    if (!text.trim()) {
-      setStatus("Paste the Hired Hand page first.");
+  function interpretPaste() {
+    var text = $("pagePaste").value.trim();
+    if (!text) return;
+    if (/^https?:\/\/\S+$/i.test(text)) {
+      lookupUrl(text);
       return;
     }
-    var animal = parse.parseAny(text, value("animalUrl"));
-    if (!animal.name && !animal.sire && !(animal.measurements || []).length) {
-      setStatus("No name, pedigree, or tip-to-tip row was in that paste. You can type the six names below.");
-      return;
-    }
-    var bundled = findBundled(animal.animalId);
-    if (bundled && bundled.photo && !animal.photo) animal.photo = bundled.photo;
-    applyAnimal(animal, "Read the pasted Hired Hand page.");
+    if (text.length < 24) return;
+    var animal = parse.parseAny(text, "");
+    if (!animal.name && !animal.sire && !(animal.measurements || []).length) return;
+    applyAnimal(animal, "Filled the name and pedigree from the pasted page.");
   }
 
   function applyToPredictor() {
@@ -494,7 +359,7 @@
 
   function pickSpotlight(excludeName) {
     var animals = (catalog.animals || []).filter(function (animal) {
-      return animal.spotlight && animal.photo;
+      return animal.photo && animal.name;
     });
     var banned = {};
     banned[parse.searchKey(excludeName || "")] = true;
@@ -613,8 +478,8 @@
     }
     boxes.footer = { x: pad, y: y, w: CARD_W - pad * 2, h: 176 };
     y += 176;
-    boxes.spot = { x: 0, y: y, w: CARD_W, h: 188 };
-    y += 188;
+    boxes.spot = { x: 0, y: y, w: CARD_W, h: model.spotlightSale ? 220 : 188 };
+    y += boxes.spot.h;
     return { W: CARD_W, H: y, pad: pad, boxes: boxes };
   }
 
@@ -1000,9 +865,20 @@
       ctx.font = '700 ' + nameSize + 'px "Playfair Display", Georgia, serif';
       nameLines = wrapLines(ctx, model.spotlightName || "", nameMax);
     }
-    nameLines.slice(0, 2).forEach(function (line, index) {
-      ctx.fillText(line, textX, box.y + 66 + index * (nameSize + 4));
+    var shown = nameLines.slice(0, 2);
+    shown.forEach(function (line, index) {
+      ctx.fillText(line, textX, box.y + 62 + index * (nameSize + 4));
     });
+    if (model.spotlightSale) {
+      ctx.fillStyle = C.gold;
+      ctx.font = "700 18px Inter, sans-serif";
+      ctx.fillText(model.spotlightSale, textX, box.y + 62 + shown.length * (nameSize + 4) + 6);
+    }
+  }
+
+  function saleCaption(animal) {
+    if (!animal || !animal.forSale) return "";
+    return animal.salePrice ? "For Sale · " + animal.salePrice : "For Sale";
   }
 
   function buildModel(prediction) {
@@ -1042,6 +918,7 @@
       qr: qrImage,
       spotlightImage: spotlightImage,
       spotlightName: spotlightPick ? spotlightPick.name : "",
+      spotlightSale: saleCaption(spotlightPick),
     };
   }
 
@@ -1066,6 +943,7 @@
     });
     canvas.dataset.animal = model.name || "";
     canvas.dataset.spotlight = model.spotlightName || "";
+    canvas.dataset.sale = model.spotlightSale || "";
     canvas.dataset.mature = model.matureText;
     canvas.dataset.sire = model.animal.sire || "";
     return layout;
@@ -1299,23 +1177,15 @@
     loadProxyConfig()
       .then(loadCatalog)
       .then(function () {
-        var note = $("shareHerdNote");
-        if (note) {
-          note.textContent =
-            "Saved Blue Duck herd from blueduckfarmtx.com" +
-            (catalog.retrieved ? " · " + catalog.retrieved : "") +
-            ". Name search uses that list" +
-            (proxyBase() ? " and a live ranch lookup through the proxy." : ". Add the proxy to search other Hired Hand ranches live.");
-        }
         ensureSpotlight(value("cardName"));
         return redraw();
       })
       .catch(function () {
-        setStatus("The saved herd list didn't load. Paste a Hired Hand page or upload a photo — the card will still export.");
+        setStatus("The herd spotlight photos didn't load. The card will still export.");
         return redraw();
       })
       .then(function () {
-        $("animalSearch").focus();
+        $("cardName").focus();
       });
   }
 
@@ -1324,39 +1194,18 @@
     document.body.style.overflow = "";
   }
 
-  function onSearch() {
-    var query = value("animalSearch");
-    if (!query) {
-      setStatus("Type an animal name or paste a Hired Hand URL.");
+  function usePhotoFile(file) {
+    if (!file || file.type.indexOf("image/") !== 0) {
+      setStatus("Choose a photo file.");
       return;
     }
-    if (/^https?:\/\//i.test(query) || /^[0-9a-f-]{8,}$/i.test(query) || /^\d{4,}$/.test(query)) {
-      lookupUrl(query);
-      return;
-    }
-    var site = value("ranchSite") || FARM_URL;
-    var saved = savedMatches(query, site);
-    renderResults(saved);
-    if (!proxyBase()) {
-      setStatus(
-        saved.length
-          ? "Showing the saved Blue Duck herd. Live pages on other ranches need the proxy."
-          : "No saved Blue Duck animal matches that name. Paste the Hired Hand URL or page."
-      );
-      return;
-    }
-    setStatus("Searching " + site + "…");
-    searchLive(site, query)
-      .then(function (live) {
-        var merged = parse.mergeAnimals([saved, live]).filter(function (animal) {
-          return parse.matchesQuery(animal.name, query);
-        });
-        renderResults(merged);
-        setStatus(merged.length ? "Live Hired Hand results." : "No public Hired Hand animal matched that name on this ranch.");
-      })
-      .catch(function (err) {
-        setStatus(err.message);
-      });
+    if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
+    uploadedUrl = URL.createObjectURL(file);
+    loadImage(uploadedUrl, false).then(function (img) {
+      subjectPhoto = img;
+      setStatus("Using the photo you added.");
+      redraw();
+    });
   }
 
   function wire() {
@@ -1368,25 +1217,10 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !$("shareModal").hidden) closeShare();
     });
-    $("searchBtn").addEventListener("click", onSearch);
-    $("animalSearch").addEventListener("keydown", function (event) {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        onSearch();
-      }
+    $("pagePaste").addEventListener("input", schedulePaste);
+    $("pagePaste").addEventListener("paste", function () {
+      window.setTimeout(schedulePaste, 0);
     });
-    $("animalSearch").addEventListener("input", function () {
-      var query = value("animalSearch");
-      if (!query || /^https?:/i.test(query)) {
-        $("searchResults").replaceChildren();
-        return;
-      }
-      renderResults(savedMatches(query, value("ranchSite") || FARM_URL));
-    });
-    $("lookupUrl").addEventListener("click", function () {
-      lookupUrl(value("animalUrl"));
-    });
-    $("readPaste").addEventListener("click", readPaste);
     $("applyHerd").addEventListener("click", applyToPredictor);
     $("downloadPng").addEventListener("click", downloadPng);
     $("downloadPdf").addEventListener("click", downloadPdf);
@@ -1402,14 +1236,34 @@
     });
     $("photoFile").addEventListener("change", function () {
       var file = $("photoFile").files && $("photoFile").files[0];
-      if (!file) return;
-      if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
-      uploadedUrl = URL.createObjectURL(file);
-      loadImage(uploadedUrl, false).then(function (img) {
-        subjectPhoto = img;
-        setStatus("Using the photo you uploaded.");
-        redraw();
+      if (file) usePhotoFile(file);
+    });
+    var drop = $("photoDrop");
+    ["dragenter", "dragover"].forEach(function (name) {
+      drop.addEventListener(name, function (event) {
+        event.preventDefault();
+        drop.classList.add("dragover");
       });
+    });
+    ["dragleave", "drop"].forEach(function (name) {
+      drop.addEventListener(name, function (event) {
+        event.preventDefault();
+        drop.classList.remove("dragover");
+      });
+    });
+    drop.addEventListener("drop", function (event) {
+      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
+      if (file) usePhotoFile(file);
+    });
+    document.addEventListener("paste", function (event) {
+      if ($("shareModal").hidden) return;
+      var target = event.target;
+      if (target && (target.id === "pagePaste" || target.id === "cardName" || /^ped/.test(target.id || ""))) return;
+      var files = event.clipboardData && event.clipboardData.files;
+      if (files && files[0] && files[0].type.indexOf("image/") === 0) {
+        event.preventDefault();
+        usePhotoFile(files[0]);
+      }
     });
     $("clearPhoto").addEventListener("click", function () {
       clearUpload();
@@ -1428,7 +1282,7 @@
       } catch (err) {
         /* private mode */
       }
-      setStatus(proxyBase() ? "Proxy saved in this browser." : "Proxy cleared. Saved herd search still works.");
+      setStatus(proxyBase() ? "Proxy saved in this browser. Pasted Hired Hand URLs can load live." : "Proxy cleared. Paste the page text instead of a URL.");
     });
   }
 

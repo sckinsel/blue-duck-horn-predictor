@@ -86,23 +86,31 @@ test("name search ignores emoji, case, and spacing", () => {
   assert.equal(parse.matchesQuery("RNL Wilma", "sicario"), false);
 });
 
-test("saved Blue Duck catalog matches the public herd pages", () => {
+test("spotlight list is the named cattle plus for-sale animals that are not steers", () => {
   const catalog = JSON.parse(fs.readFileSync(path.join(__dirname, "../herd/catalog.json"), "utf8"));
-  const spots = catalog.animals.filter((animal) => animal.spotlight);
-  assert.equal(spots.length, 25);
-  for (const animal of spots) {
-    assert.equal(animal.predictorSex, "cow");
-    assert.ok(animal.photo);
+  const names = catalog.animals.map((animal) => animal.name);
+  assert.deepEqual(names, [
+    "NACC BAM 💥 BAM 💥",
+    "RNL Wilma",
+    "🥃 DH WHISKEY GIRL",
+    "TT Jaguar Laura",
+    "JEST A JUNGLE CAT 🐆",
+    "🔵🦆Sicario (bull)",
+    "🔵🦆 Breezy Becca",
+    "🔵🦆 Line of Fire 🔥",
+    "Jammin Rose 🌹",
+  ]);
+  for (const animal of catalog.animals) {
     assert.ok(fs.existsSync(path.join(__dirname, "..", animal.photo)));
-    assert.ok(animal.sire, animal.name);
-    assert.ok(animal.dam, animal.name);
+    assert.equal(JSON.stringify(animal).includes("steer"), false);
   }
-  const laura = spots.find((animal) => animal.name === "TT Jaguar Laura");
-  assert.equal(laura.photo, "laura.jpg");
-  assert.equal(laura.sire, "JAGUAR CHEX");
-  const whiskey = spots.find((animal) => animal.name === "🥃 DH WHISKEY GIRL");
-  assert.equal(whiskey.sire, "WHISKEY BENT BCB");
-  assert.equal(whiskey.dam, "Reds Rangerette HCL");
-  assert.equal(whiskey.latestTtt.inches, 85.5);
-  assert.ok(catalog.animals.length >= 50);
+  const prices = Object.fromEntries(
+    catalog.animals.filter((animal) => animal.forSale).map((animal) => [animal.name, animal.salePrice])
+  );
+  assert.deepEqual(prices, {
+    "🔵🦆 Breezy Becca": "$6,000",
+    "🔵🦆 Line of Fire 🔥": "$6,500",
+    "Jammin Rose 🌹": "$6,000",
+  });
+  assert.equal(catalog.animals.find((animal) => animal.name === "TT Jaguar Laura").photo, "laura.jpg");
 });

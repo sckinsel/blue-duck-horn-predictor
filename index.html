@@ -433,10 +433,10 @@
     .share-mini,.share-gold{border:0;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer;font-family:Inter,"Segoe UI",sans-serif}
     .share-mini{background:var(--navy);color:var(--cream)}
     .share-gold{background:linear-gradient(135deg,#d6aa4a,#b9892c);color:var(--navy);letter-spacing:.03em;text-transform:uppercase}
-    .share-results{display:flex;flex-direction:column;gap:6px;max-height:220px;overflow:auto;margin-top:8px}
-    .share-result{text-align:left;background:#fff;border:1px solid var(--gray-200);border-radius:10px;padding:8px 10px;cursor:pointer;color:var(--navy)}
-    .share-result strong{display:block}
-    .share-result span{color:var(--gray-500);font-size:.78rem}
+    .photo-drop{margin-top:8px;padding:14px;border:1.5px dashed var(--gold);border-radius:12px;background:#fff;text-align:center}
+    .photo-drop.dragover{background:rgba(200,155,60,.16)}
+    .photo-drop p{font-size:.84rem;color:var(--gray-700);margin-bottom:8px}
+    .photo-drop input[type=file]{font-size:.85rem}
     .ped-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
     .share-hint,.share-status{font-size:.82rem;color:var(--gray-700);line-height:1.45}
     .share-status{min-height:1.2em;margin-top:8px}
@@ -563,36 +563,22 @@
         <h2 id="shareTitle">Share Card</h2>
         <button type="button" class="share-x" id="shareClose" aria-label="Close">×</button>
       </div>
-      <p class="share-lead">A buyer card with this projection, the animal’s Hired Hand photo and pedigree, and a cow or heifer from the Blue Duck herd.</p>
+      <p class="share-lead">Add this animal’s name, photo, and pedigree. The card carries Blue Duck Farm branding.</p>
       <div class="share-layout">
         <div class="share-tools">
-          <h3>Name search</h3>
-          <p class="share-hint" id="shareHerdNote"></p>
-          <label for="animalSearch">Animal name or Hired Hand URL</label>
-          <div class="share-row">
-            <input id="animalSearch" type="text" placeholder="Whiskey Girl, Jammin Rose, or a page URL" autocomplete="off" />
-            <button type="button" class="share-mini" id="searchBtn">Search</button>
-          </div>
-          <label for="ranchSite">Ranch site for a live search</label>
-          <input id="ranchSite" type="url" value="https://www.blueduckfarmtx.com" />
-          <div id="searchResults" class="share-results"></div>
+          <label for="cardName">Animal name</label>
+          <input id="cardName" type="text" placeholder="Animal name" autocomplete="off" />
 
-          <h3>Hired Hand URL</h3>
-          <label for="animalUrl">Animal page</label>
+          <h3>Photo</h3>
+          <div id="photoDrop" class="photo-drop">
+            <p>Drop a photo here, or choose one from your library</p>
+            <input id="photoFile" type="file" accept="image/*" />
+          </div>
           <div class="share-row">
-            <input id="animalUrl" type="url" placeholder="https://www.blueduckfarmtx.com/Default.aspx?AnimalID=…" />
-            <button type="button" class="share-mini" id="lookupUrl">Look up</button>
+            <button type="button" class="share-mini" id="clearPhoto">Clear photo</button>
           </div>
 
-          <h3>If the browser can’t reach Hired Hand</h3>
-          <p class="share-hint">Paste the animal page (view source works best), upload a photo, or type the pedigree. The card still exports.</p>
-          <label for="pagePaste">Pasted Hired Hand page</label>
-          <textarea id="pagePaste" placeholder="Paste the animal page here"></textarea>
-          <div class="share-row">
-            <button type="button" class="share-mini" id="readPaste">Read paste</button>
-          </div>
-          <label for="cardName">Name on the card</label>
-          <input id="cardName" type="text" />
+          <h3>Pedigree</h3>
           <div class="ped-grid">
             <div><label for="pedSire">Sire</label><input id="pedSire" type="text" /></div>
             <div><label for="pedDam">Dam</label><input id="pedDam" type="text" /></div>
@@ -601,11 +587,13 @@
             <div><label for="pedMgs">MGS</label><input id="pedMgs" type="text" /></div>
             <div><label for="pedMgd">MGD</label><input id="pedMgd" type="text" /></div>
           </div>
-          <label for="photoFile">Photo</label>
-          <input id="photoFile" type="file" accept="image/*" />
+
+          <h3>Hired Hand page</h3>
+          <p class="share-hint">Paste a public animal-page URL or the page text. The name and pedigree fill in immediately. A URL can load live when the Cloudflare Worker proxy is saved.</p>
+          <label for="pagePaste">URL or page text</label>
+          <textarea id="pagePaste" placeholder="https://…/Default.aspx?AnimalID=… or paste the page"></textarea>
           <div class="share-row">
-            <button type="button" class="share-mini" id="clearPhoto">Clear photo</button>
-            <button type="button" class="share-gold" id="applyHerd" hidden>Use Hired Hand DOB, sex, and latest tip-to-tip</button>
+            <button type="button" class="share-gold" id="applyHerd" hidden>Use pasted date of birth, sex, and latest tip-to-tip</button>
           </div>
           <details class="share-proxy">
             <summary>Live lookup proxy</summary>
@@ -622,7 +610,7 @@
             <button type="button" class="share-gold" id="downloadPng">Download PNG</button>
             <button type="button" class="share-gold" id="downloadPdf">Download PDF</button>
             <button type="button" class="share-mini" id="nativeShare">Share</button>
-            <button type="button" class="share-mini" id="shuffleSpot">Another from the herd</button>
+            <button type="button" class="share-mini" id="shuffleSpot">Another herd photo</button>
           </div>
         </div>
       </div>
