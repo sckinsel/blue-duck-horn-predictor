@@ -18,7 +18,7 @@ permissions:
 jobs:
   release:
     name: Test, screenshot, and upload
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 90
     env:
       BUILD_NUMBER: "${{ inputs.build_number != '' && inputs.build_number || github.run_number }}"
@@ -32,9 +32,32 @@ jobs:
           xcodebuild -version
           sdk=$(xcrun --sdk iphonesimulator --show-sdk-version)
           echo "iOS Simulator SDK $sdk"
-          major=$(xcodebuild -version | awk '/Xcode/ { print $2 }' | cut -d. -f1)
-          if [[ "$major" -lt 16 ]]; then
-            echo "Xcode 16 or newer is required." >&2
+          # App Store Connect requires the iOS 26 SDK or later (Xcode 26+).
+          ls -d /Applications/Xcode*.app || true
+          best=""
+          best_ver=""
+          for app in /Applications/Xcode*.app; do
+            [[ -d "$app/Contents/Developer" ]] || continue
+            ver=$(DEVELOPER_DIR="$app/Contents/Developer" xcodebuild -version 2>/dev/null | awk '/^Xcode/ { print $2 }' || true)
+            [[ "$ver" =~ ^[0-9]+(\.[0-9]+)*$ ]] || continue
+            (( ${ver%%.*} >= 26 )) || continue
+            if [[ -z "$best_ver" || "$(printf '%s\n%s\n' "$ver" "$best_ver" | sort -V | tail -1)" == "$ver" ]]; then
+              best="$app"
+              best_ver="$ver"
+            fi
+          done
+          if [[ -z "$best" ]]; then
+            echo "No Xcode 26 or newer is installed; App Store Connect requires the iOS 26 SDK or later." >&2
+            exit 1
+          fi
+          echo "Selecting $best (Xcode $best_ver)"
+          sudo xcode-select -s "$best/Contents/Developer"
+          xcode-select -p
+          xcodebuild -version
+          sdk=$(xcrun --sdk iphoneos --show-sdk-version)
+          echo "iOS SDK $sdk"
+          if (( ${sdk%%.*} < 26 )); then
+            echo "iOS SDK $sdk is older than 26." >&2
             exit 1
           fi
 
@@ -123,6 +146,139 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           if [[ -n "${ASC_KEY_ID:-}" ]]; then
-            rm -f "/tmp/AuthKey_${ASC_KEY_ID}.p8"
-          fi
-          rm -f /tmp/AuthKey_*.p8 || true
+            rm -f "/tmp/AuthKey_${ASC_KEY_
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
