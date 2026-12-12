@@ -1,0 +1,378 @@
+import SwiftUI
+
+struct PredictView: View {
+    @Environment(HerdStore.self) private var store
+    @Binding var tab: AppTab
+
+    @State private var birthDate = Calendar.current.date(byAdding: .year, value: -2, to: Date()) ?? Date()
+    @State private var measurementDate = Date()
+    @State private var sex: AnimalSex = .cow
+    @State private var tipText = ""
+    @State private var showAbout = false
+    @State private var showSave = false
+    @State private var sharePayload: SharePayload?
+    @FocusState private var tipFocused: Bool
+    @Environment(\.horizontalSizeClass) private var sizeClass
+
+    private var birth: CivilDate { CivilDate(birthDate) }
+    private var measured: CivilDate { CivilDate(measurementDate) }
+
+    private var outcome: PredictOutcome {
+        let trimmed = tipText.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return .empty }
+        guard let inches = HornEngine.parseInches(trimmed) else { return .invalidNumber }
+        switch HornEngine.predict(sex: sex, birth: birth, measurement: measured, tipToTip: inches) {
+        case .success(let prediction):
+            return .success(prediction)
+        case .failure(let error):
+            return .failure(error)
+        }
+    }
+
+    private var prediction: HornPrediction? {
+        if case .success(let value) = outcome { return value }
+        return nil
+    }
+
+    var body: some View {
+        NavigationStack {
+            ZStack {
+                FarmBackground()
+                ScrollView {
+                    VStack(spacing: 18) {
+                        FarmHeader()
+                        LauraBanner()
+                        inputCard
+                        if let prediction {
+                            resultCard(prediction)
+                            curveCard(prediction)
+                            milestoneCard(prediction)
+                        }
+                        Text("Blue Duck Farm · \(HornEngine.versionLabel)")
+                            .font(.caption)
+                            .foregroundStyle(FarmTheme.brassSoft.opacity(0.85))
+                            .multilineTextAlignment(.center)
+                            .padding(.top, 4)
+                    }
+                    .padding(.horizontal, 16)
+                    .padding(.bottom, 28)
+                    .frame(maxWidth: 720)
+                    .frame(maxWidth: .infinity)
+                }
+                .scrollDismissesKeyboard(.interactively)
+            }
+            .overlay(alignment: .topTrailing) {
+                Button {
+                    showAbout = true
+                } label: {
+                    Image(systemName: "info.circle")
+                        .font(.title3)
+                        .foregroundStyle(FarmTheme.brassSoft)
+                        .padding(16)
+                }
+                .accessibilityLabel("Methodology and about")
+            }
+            .toolbar {
+                ToolbarItemGroup(placement: .keyboard) {
+                    Spacer()
+                    Button("Done") { tipFocused = false }
+                }
+            }
+            .sheet(isPresented: $showAbout) {
+                MethodologyView()
+            }
+            .sheet(isPresented: $showSave) {
+                if let prediction {
+                    SaveAnimalSheet(prediction: prediction) { name in
+                        try store.addAnimal(
+                            name: name,
+                            sex: prediction.sex,
+                            dateOfBirth: prediction.birth,
+                            measurementDate: prediction.measurementDate,
+                            tipToTip: prediction.tipToTip
+                        )
+                        showSave = false
+                        tab = .herd
+                    }
+                }
+            }
+            .sheet(item: $sharePayload) { payload in
+                ActivitySheet(image: payload.image, title: payload.title)
+                    .ignoresSafeArea()
+            }
+        }
+    }
+
+    private var inputCard: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SectionTitle(index: "1", title: "Animal Details")
+            if sizeClass == .regular {
+                HStack(alignment: .top, spacing: 12) {
+                    dateField("DATE OF BIRTH", selection: $birthDate)
+                    dateField("DATE OF MEASUREMENT", selection: $measurementDate)
+                }
+                HStack(alignment: .top, spacing: 12) {
+                    tipField
+                    sexField
+                }
+            } else {
+                dateField("DATE OF BIRTH", selection: $birthDate)
+                dateField("DATE OF MEASUREMENT", selection: $measurementDate)
+                tipField
+                sexField
+            }
+            if let message = outcome.message {
+                Text(message)
+                    .font(.footnote)
+                    .foregroundStyle(outcome.isError ? FarmTheme.warning : FarmTheme.muted)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .farmCard()
+    }
+
+    private func dateField(_ title: String, selection: Binding<Date>) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            FieldLabel(text: title)
+            DatePicker(title, selection: selection, in: CivilDate.pickerStart...CivilDate.pickerEnd, displayedComponents: .date)
+                .datePickerStyle(.compact)
+                .labelsHidden()
+                .tint(FarmTheme.brass)
+                .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    private var tipField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            FieldLabel(text: "TIP-TO-TIP (INCHES)")
+            TextField("e.g. 42.5", text: $tipText)
+                .keyboardType(.decimalPad)
+                .focused($tipFocused)
+                .font(.body.monospacedDigit())
+                .padding(12)
+                .background(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(FarmTheme.field)
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .stroke(tipFocused ? FarmTheme.brass : FarmTheme.line, lineWidth: 1.5)
+                )
+                .accessibilityLabel("Tip-to-tip in inches")
+        }
+    }
+
+    private var sexField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            FieldLabel(text: "SEX")
+            Picker("Sex", selection: $sex) {
+                ForEach(AnimalSex.allCases) { item in
+                    Text(item.label).tag(item)
+                }
+            }
+            .pickerStyle(.segmented)
+            .accessibilityLabel("Sex")
+        }
+    }
+
+    private func resultCard(_ prediction: HornPrediction) -> some View {
+        VStack(alignment: .leading, spacing: 16) {
+            SectionTitle(index: "2", title: "Prediction")
+            VStack(spacing: 4) {
+                Text("Projected Mature Tip-to-Tip")
+                    .font(.caption.weight(.semibold))
+                    .tracking(1.2)
+                    .textCase(.uppercase)
+                    .foregroundStyle(FarmTheme.muted)
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(prediction.matureLabel)
+                        .font(.system(size: 56, weight: .bold, design: .serif))
+                        .foregroundStyle(FarmTheme.navy)
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text("in")
+                        .font(.title3.weight(.semibold))
+                        .foregroundStyle(FarmTheme.muted)
+                }
+                Text(prediction.subtitle)
+                    .font(.subheadline)
+                    .foregroundStyle(FarmTheme.muted)
+                    .multilineTextAlignment(.center)
+            }
+            .frame(maxWidth: .infinity)
+            .accessibilityElement(children: .combine)
+            .accessibilityLabel("Projected mature tip-to-tip \(prediction.matureLabel) inches. \(prediction.subtitle)")
+
+            HStack(spacing: 8) {
+                StatTile(value: prediction.ageLabel, label: "Age at tape")
+                StatTile(value: prediction.percentLabel, label: "% of mature horn")
+                StatTile(value: prediction.multiplierLabel, label: "Multiplier")
+            }
+
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    Text("Growth progress")
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(FarmTheme.ink)
+                    Spacer()
+                    Text(prediction.progressLabel)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(FarmTheme.ink)
+                        .monospacedDigit()
+                }
+                GeometryReader { geo in
+                    ZStack(alignment: .leading) {
+                        Capsule().fill(FarmTheme.line)
+                        Capsule()
+                            .fill(LinearGradient(
+                                colors: [FarmTheme.navyLight, FarmTheme.brass],
+                                startPoint: .leading,
+                                endPoint: .trailing
+                            ))
+                            .frame(width: max(8, geo.size.width * prediction.progressFraction))
+                    }
+                }
+                .frame(height: 12)
+                .accessibilityLabel("Growth progress \(prediction.progressLabel)")
+            }
+
+            BrassButton(title: "Save to Herd", systemImage: "tag") {
+                showSave = true
+            }
+            OutlineButton(title: "Share Card", systemImage: "square.and.arrow.up") {
+                share(prediction, name: "Horn Prediction")
+            }
+        }
+        .farmCard()
+    }
+
+    private func curveCard(_ prediction: HornPrediction) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Growth Curve")
+                .font(.system(.title3, design: .serif).weight(.semibold))
+                .foregroundStyle(FarmTheme.navy)
+            GrowthChart(
+                sex: prediction.sex,
+                matureInches: prediction.matureInches,
+                highlightAge: prediction.ageMonths,
+                highlightInches: prediction.tipToTip
+            )
+        }
+        .farmCard()
+    }
+
+    private func milestoneCard(_ prediction: HornPrediction) -> some View {
+        VStack(alignment: .leading, spacing: 14) {
+            Text("Growth Milestone Projection")
+                .font(.system(.title3, design: .serif).weight(.semibold))
+                .foregroundStyle(FarmTheme.navy)
+            MilestoneTable(rows: prediction.milestones)
+            Text(HornEngine.dataNote)
+                .font(.caption)
+                .foregroundStyle(FarmTheme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(FarmTheme.cardFill)
+                )
+        }
+        .farmCard()
+    }
+
+    private func share(_ prediction: HornPrediction, name: String) {
+        let card = ShareCardView(
+            animalName: name,
+            sexLabel: prediction.sex.label,
+            ageLabel: prediction.ageLabel,
+            measurementDate: prediction.measurementDate.displayString(),
+            tipToTipLabel: prediction.tipToTipLabel,
+            matureLabel: prediction.matureLabel,
+            percentLabel: prediction.percentLabel,
+            multiplierLabel: prediction.multiplierLabel
+        )
+        guard let image = ShareCardRenderer.image(for: card) else { return }
+        sharePayload = SharePayload(image: image, title: "Horn prediction — \(name)")
+    }
+}
+
+private enum PredictOutcome {
+    case empty
+    case invalidNumber
+    case failure(HornPredictionError)
+    case success(HornPrediction)
+
+    var message: String? {
+        switch self {
+        case .empty:
+            return "Enter a tip-to-tip measurement to project mature horn."
+        case .invalidNumber:
+            return "Enter the tip-to-tip measurement in inches."
+        case .failure(let error):
+            return error.localizedDescription
+        case .success:
+            return nil
+        }
+    }
+
+    var isError: Bool {
+        switch self {
+        case .invalidNumber, .failure:
+            return true
+        case .empty, .success:
+            return false
+        }
+    }
+}
+
+private struct SaveAnimalSheet: View {
+    @Environment(\.dismiss) private var dismiss
+    let prediction: HornPrediction
+    let onSave: (String) throws -> Void
+    @State private var name = ""
+    @State private var errorMessage: String?
+    @FocusState private var focused: Bool
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Name or tag") {
+                    TextField("e.g. Laura or 214", text: $name)
+                        .textInputAutocapitalization(.words)
+                        .focused($focused)
+                }
+                Section("This tape") {
+                    LabeledContent("Sex", value: prediction.sex.label)
+                    LabeledContent("Born", value: prediction.birth.displayString())
+                    LabeledContent("Measured", value: prediction.measurementDate.displayString())
+                    LabeledContent("Tip-to-tip", value: "\(prediction.tipToTipLabel) in")
+                    LabeledContent("Mature projection", value: "\(prediction.matureLabel) in")
+                }
+                if let errorMessage {
+                    Text(errorMessage)
+                        .foregroundStyle(FarmTheme.warning)
+                }
+            }
+            .navigationTitle("Save to Herd")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") {
+                        do {
+                            try onSave(name)
+                        } catch {
+                            errorMessage = error.localizedDescription
+                        }
+                    }
+                    .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                }
+            }
+            .onAppear { focused = true }
+        }
+        .presentationDetents([.medium, .large])
+    }
+}

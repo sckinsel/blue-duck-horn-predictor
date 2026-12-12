@@ -1,0 +1,784 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+		06A35588DDDD6801CCB8AD51 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = BlueDuckHornPredictorApp.swift;
+			sourceTree = "<group>";
+		};
+
+		06A7FFE0AD0B73154E63C1CC /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				9A3659103A1083A929EEC18B,
+				942FC914102EF4A617ECCBBB,
+				BA7E4BC78365D534694C3E62,
+				CA7048C25BBC2F8DE7E821DF,
+				C4A08A1B23C479F5271001F8,
+				43C7DB505EE98BD15F7B706D,
+				3BC83F628B1881CD7DCEE860,
+			);
+			name = Views;
+			path = Views;
+			sourceTree = "<group>";
+		};
+
+		0A2D64552D38D861D88C7D39 /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				9656D9CB789F9E34DEB0372A,
+				D758C28285B6F0E11B26E61F,
+				5E1741738C37BEF90328A01C,
+				862C00B18F52A57B1353D4A0,
+			);
+			sourceTree = "<group>";
+		};
+
+		0DC139BC12EFE2C01B739B53 /* XCConfigurationList */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				BB560A16411F9CF25D4A9FE6 /* config */,
+				451FC96EA75411A12E5FCC18 /* config */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		116C2927D8180AFF4FFE327E /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = Info.plist;
+			sourceTree = "<group>";
+		};
+
+		2279EAEAE8D090D9B728A166 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = D5FE85CA4BF3D9A365F72F6F /* BlueDuckHornPredictor/Model/HerdRepository.swift */;
+		};
+
+		24DADFC234B81EF43BB77ED3 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 41DAF02471BF26C56D208428 /* BlueDuckHornPredictorTests/HerdChecks.swift */;
+		};
+
+		2960E397142664163425DB4C /* PBXProject */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1530;
+				LastUpgradeCheck = 1530;
+				TargetAttributes = {
+					C08E59A35A3E9269D848738B = {
+						CreatedOnToolsVersion = 15.0;
+						DevelopmentTeam = XJCQ5A95MQ;
+						ProvisioningStyle = Automatic;
+					};
+					E55E0796AB9B51F3738DE06B = {
+						CreatedOnToolsVersion = 15.0;
+						DevelopmentTeam = XJCQ5A95MQ;
+						ProvisioningStyle = Automatic;
+						TestTargetID = C08E59A35A3E9269D848738B;
+					};
+				};
+			};
+			buildConfigurationList = 917498A835116AFE30E265CC;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 0A2D64552D38D861D88C7D39;
+			productRefGroup = 862C00B18F52A57B1353D4A0;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				C08E59A35A3E9269D848738B /* BlueDuckHornPredictor */,
+				E55E0796AB9B51F3738DE06B /* BlueDuckHornPredictorTests */,
+			);
+		};
+
+		2E9285056DDAB52BB1BF1373 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = C4A08A1B23C479F5271001F8 /* BlueDuckHornPredictor/Views/PredictView.swift */;
+		};
+
+		335BBA2CD1F00A2B30261BD5 /* PBXFrameworksBuildPhase */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		3BC83F628B1881CD7DCEE860 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ShareCardView.swift;
+			sourceTree = "<group>";
+		};
+
+		3FEF2C0D13F06D3466F6F3AE /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.application;
+			includeInIndex = 0;
+			path = BlueDuckHornPredictor.app;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		40804AD15B335D0A543D8F07 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = LinuxParityMain.swift;
+			sourceTree = "<group>";
+		};
+
+		41DAF02471BF26C56D208428 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HerdChecks.swift;
+			sourceTree = "<group>";
+		};
+
+		43C7DB505EE98BD15F7B706D /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = RootView.swift;
+			sourceTree = "<group>";
+		};
+
+		451FC96EA75411A12E5FCC18 /* XCBuildConfiguration */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XJCQ5A95MQ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "BlueDuckHornPredictor/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Horn Predictor";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blueduckfarmtx.hornpredictor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+
+		4DEEF196DB4C4889464DAC18 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 2960E397142664163425DB4C;
+			proxyType = 1;
+			remoteGlobalIDString = C08E59A35A3E9269D848738B;
+			remoteInfo = BlueDuckHornPredictor;
+		};
+
+		553BA73EAAE157D36EBDADC5 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = CivilDate.swift;
+			sourceTree = "<group>";
+		};
+
+		5885687FD3D8E3D9D8452B30 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.script.python;
+			path = generate_xcodeproj.py;
+			sourceTree = "<group>";
+		};
+
+		59A11B5609B77FED4C757162 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = folder.assetcatalog;
+			path = Assets.xcassets;
+			sourceTree = "<group>";
+		};
+
+		5C7779E3E47C77D9F979AFE4 /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				955A46CB571A92B08B4D3879,
+			);
+			name = Theme;
+			path = Theme;
+			sourceTree = "<group>";
+		};
+
+		5E1741738C37BEF90328A01C /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				40804AD15B335D0A543D8F07,
+				60A4180D0FB772E3FE39ED91,
+				5885687FD3D8E3D9D8452B30,
+			);
+			name = Scripts;
+			path = Scripts;
+			sourceTree = "<group>";
+		};
+
+		5EB69384AF5CC9D8D78081FF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = C08E59A35A3E9269D848738B;
+			targetProxy = 4DEEF196DB4C4889464DAC18;
+		};
+
+		60A4180D0FB772E3FE39ED91 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.javascript;
+			path = generate_golden.mjs;
+			sourceTree = "<group>";
+		};
+
+		6AA02D44832851CEDF7C1F98 /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				D5FE85CA4BF3D9A365F72F6F,
+				6B6502E569235571B06A1E22,
+			);
+			name = Model;
+			path = Model;
+			sourceTree = "<group>";
+		};
+
+		6B6502E569235571B06A1E22 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HerdStore.swift;
+			sourceTree = "<group>";
+		};
+
+		6C60E2F3E49182CACEE4CB72 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = BA5CACB5284E78C10281FE41 /* BlueDuckHornPredictorTests/golden.json */;
+		};
+
+		6DAAB006F8F6FED30D88D447 /* PBXSourcesBuildPhase */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				829F8D62A53E2805930E77E3,
+				DD93B2972750204F35C2F6FF,
+				7B4D7187A7179EF26A3B09FB,
+				C9A1B779A9C96DDEB06FDAAB,
+				2279EAEAE8D090D9B728A166,
+				DA6169B1749EE0659FC4ABAF,
+				97D17D3DF6D8E7AE2877AEC9,
+				FDD62B1CD4B155E8B140D594,
+				A1E1A7F2C5176E39B0BDED0E,
+				AB4CB2B798B565D1CDB1AFAB,
+				C0D8254FEF3E0CBB68B4E34A,
+				2E9285056DDAB52BB1BF1373,
+				CDB156E14B2BD4FA0687EF7D,
+				EDF131BB8F1969FF20DA53AF,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		7B4D7187A7179EF26A3B09FB /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 7F9B9EDA4B50B3379FBAE8FC /* BlueDuckHornPredictor/Engine/HornEngine.swift */;
+		};
+
+		7F9B9EDA4B50B3379FBAE8FC /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HornEngine.swift;
+			sourceTree = "<group>";
+		};
+
+		829F8D62A53E2805930E77E3 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 06A35588DDDD6801CCB8AD51 /* BlueDuckHornPredictor/BlueDuckHornPredictorApp.swift */;
+		};
+
+		82FE13CF2DCFB3B1CE66150C /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			explicitFileType = wrapper.cfbundle;
+			includeInIndex = 0;
+			path = BlueDuckHornPredictorTests.xctest;
+			sourceTree = BUILT_PRODUCTS_DIR;
+		};
+
+		862C00B18F52A57B1353D4A0 /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				3FEF2C0D13F06D3466F6F3AE,
+				82FE13CF2DCFB3B1CE66150C,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+
+		8866ECEA00FEEBEE8840A905 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = BD0D8F3966CA281B9E335F2D /* BlueDuckHornPredictorTests/HerdRepositoryTests.swift */;
+		};
+
+		8F6B552C683A03E03F9E40EC /* PBXSourcesBuildPhase */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				24DADFC234B81EF43BB77ED3,
+				8866ECEA00FEEBEE8840A905,
+				E9E6EC3E440E20ED0221E597,
+				B8E1FBBA43F9C5F50804EA52,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		917498A835116AFE30E265CC /* XCConfigurationList */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				CA40F03E89FFFDF8DD02B6CF /* config */,
+				F359E80160DF0CA5C323E8E7 /* config */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+
+		942FC914102EF4A617ECCBBB /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = Components.swift;
+			sourceTree = "<group>";
+		};
+
+		955A46CB571A92B08B4D3879 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = FarmTheme.swift;
+			sourceTree = "<group>";
+		};
+
+		9656D9CB789F9E34DEB0372A /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				99CD8CF0033E399067A6B747,
+				6AA02D44832851CEDF7C1F98,
+				5C7779E3E47C77D9F979AFE4,
+				06A7FFE0AD0B73154E63C1CC,
+				59A11B5609B77FED4C757162,
+				06A35588DDDD6801CCB8AD51,
+				116C2927D8180AFF4FFE327E,
+				E324EFC8F787C30BB0552225,
+			);
+			name = BlueDuckHornPredictor;
+			path = BlueDuckHornPredictor;
+			sourceTree = "<group>";
+		};
+
+		97D17D3DF6D8E7AE2877AEC9 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 955A46CB571A92B08B4D3879 /* BlueDuckHornPredictor/Theme/FarmTheme.swift */;
+		};
+
+		99CD8CF0033E399067A6B747 /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				553BA73EAAE157D36EBDADC5,
+				7F9B9EDA4B50B3379FBAE8FC,
+				C858808F0A325CCE0105A791,
+			);
+			name = Engine;
+			path = Engine;
+			sourceTree = "<group>";
+		};
+
+		9A3659103A1083A929EEC18B /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = AnimalDetailView.swift;
+			sourceTree = "<group>";
+		};
+
+		A1E1A7F2C5176E39B0BDED0E /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 942FC914102EF4A617ECCBBB /* BlueDuckHornPredictor/Views/Components.swift */;
+		};
+
+		AB4CB2B798B565D1CDB1AFAB /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = BA7E4BC78365D534694C3E62 /* BlueDuckHornPredictor/Views/HerdView.swift */;
+		};
+
+		B8E1FBBA43F9C5F50804EA52 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = C2E5229D8E8C324DB21A653F /* BlueDuckHornPredictorTests/PredictionEngineTests.swift */;
+		};
+
+		BA5CACB5284E78C10281FE41 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.json;
+			path = golden.json;
+			sourceTree = "<group>";
+		};
+
+		BA7E4BC78365D534694C3E62 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HerdView.swift;
+			sourceTree = "<group>";
+		};
+
+		BB560A16411F9CF25D4A9FE6 /* XCBuildConfiguration */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XJCQ5A95MQ;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "BlueDuckHornPredictor/Info.plist";
+				INFOPLIST_KEY_CFBundleDisplayName = "Horn Predictor";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blueduckfarmtx.hornpredictor;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SUPPORTS_XR_DESIGNED_FOR_IPHONE_IPAD = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+
+		BD0D8F3966CA281B9E335F2D /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HerdRepositoryTests.swift;
+			sourceTree = "<group>";
+		};
+
+		BD536DDF97FFA8C621FF1F89 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = ParityRunner.swift;
+			sourceTree = "<group>";
+		};
+
+		C08E59A35A3E9269D848738B /* PBXNativeTarget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 0DC139BC12EFE2C01B739B53;
+			buildPhases = (
+				6DAAB006F8F6FED30D88D447,
+				E87991F07E139D2F43F6F752,
+				F49B4B598E9C268831E0E54E,
+			);
+			buildRules = (
+			);
+			dependencies = (
+
+			);
+			name = BlueDuckHornPredictor;
+			productName = BlueDuckHornPredictor;
+			productReference = 3FEF2C0D13F06D3466F6F3AE;
+			productType = "com.apple.product-type.application";
+		};
+
+		C0D8254FEF3E0CBB68B4E34A /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = CA7048C25BBC2F8DE7E821DF /* BlueDuckHornPredictor/Views/MethodologyView.swift */;
+		};
+
+		C2E5229D8E8C324DB21A653F /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PredictionEngineTests.swift;
+			sourceTree = "<group>";
+		};
+
+		C4A08A1B23C479F5271001F8 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = PredictView.swift;
+			sourceTree = "<group>";
+		};
+
+		C858808F0A325CCE0105A791 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = JSNumberFormat.swift;
+			sourceTree = "<group>";
+		};
+
+		C9A1B779A9C96DDEB06FDAAB /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = C858808F0A325CCE0105A791 /* BlueDuckHornPredictor/Engine/JSNumberFormat.swift */;
+		};
+
+		CA40F03E89FFFDF8DD02B6CF /* XCBuildConfiguration */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = XJCQ5A95MQ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				CLANG_CXX_LANGUAGE_STANDARD = gnu++20;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					DEBUG=1,
+					"$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+
+		CA7048C25BBC2F8DE7E821DF /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = MethodologyView.swift;
+			sourceTree = "<group>";
+		};
+
+		CDB156E14B2BD4FA0687EF7D /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 43C7DB505EE98BD15F7B706D /* BlueDuckHornPredictor/Views/RootView.swift */;
+		};
+
+		D5FE85CA4BF3D9A365F72F6F /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HerdRepository.swift;
+			sourceTree = "<group>";
+		};
+
+		D758C28285B6F0E11B26E61F /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				41DAF02471BF26C56D208428,
+				BD0D8F3966CA281B9E335F2D,
+				BD536DDF97FFA8C621FF1F89,
+				C2E5229D8E8C324DB21A653F,
+				BA5CACB5284E78C10281FE41,
+			);
+			name = BlueDuckHornPredictorTests;
+			path = BlueDuckHornPredictorTests;
+			sourceTree = "<group>";
+		};
+
+		DA6169B1749EE0659FC4ABAF /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 6B6502E569235571B06A1E22 /* BlueDuckHornPredictor/Model/HerdStore.swift */;
+		};
+
+		DD93B2972750204F35C2F6FF /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 553BA73EAAE157D36EBDADC5 /* BlueDuckHornPredictor/Engine/CivilDate.swift */;
+		};
+
+		DE2782E3D2A0DAB87D92279E /* XCBuildConfiguration */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XJCQ5A95MQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blueduckfarmtx.hornpredictor.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BlueDuckHornPredictor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BlueDuckHornPredictor";
+			};
+			name = Debug;
+		};
+
+		E08066FBE07F0EFC676A3F96 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 59A11B5609B77FED4C757162 /* BlueDuckHornPredictor/Assets.xcassets */;
+		};
+
+		E324EFC8F787C30BB0552225 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text.plist.xml;
+			path = PrivacyInfo.xcprivacy;
+			sourceTree = "<group>";
+		};
+
+		E35E04937C69003894D71323 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = E324EFC8F787C30BB0552225 /* BlueDuckHornPredictor/PrivacyInfo.xcprivacy */;
+		};
+
+		E55E0796AB9B51F3738DE06B /* PBXNativeTarget */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = FEF32BDCE3F83C1DC0A1AE81;
+			buildPhases = (
+				8F6B552C683A03E03F9E40EC,
+				335BBA2CD1F00A2B30261BD5,
+				EC0C1D52E7590FCAFB6C32C2,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5EB69384AF5CC9D8D78081FF,
+			);
+			name = BlueDuckHornPredictorTests;
+			productName = BlueDuckHornPredictorTests;
+			productReference = 82FE13CF2DCFB3B1CE66150C;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+
+		E87991F07E139D2F43F6F752 /* PBXFrameworksBuildPhase */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		E9E6EC3E440E20ED0221E597 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = BD536DDF97FFA8C621FF1F89 /* BlueDuckHornPredictorTests/ParityRunner.swift */;
+		};
+
+		EC0C1D52E7590FCAFB6C32C2 /* PBXResourcesBuildPhase */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6C60E2F3E49182CACEE4CB72,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		EDF131BB8F1969FF20DA53AF /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 3BC83F628B1881CD7DCEE860 /* BlueDuckHornPredictor/Views/ShareCardView.swift */;
+		};
+
+		EE9883A4234736EB626713CE /* XCBuildConfiguration */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = XJCQ5A95MQ;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.blueduckfarmtx.hornpredictor.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/BlueDuckHornPredictor.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/BlueDuckHornPredictor";
+			};
+			name = Release;
+		};
+
+		F359E80160DF0CA5C323E8E7 /* XCBuildConfiguration */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CODE_SIGN_STYLE = Automatic;
+				COPY_PHASE_STRIP = NO;
+				DEVELOPMENT_TEAM = XJCQ5A95MQ;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				CLANG_CXX_LANGUAGE_STANDARD = gnu++20;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				SDKROOT = iphoneos;
+				SWIFT_VERSION = 5.0;
+				DEBUG_INFORMATION_FORMAT = dwarf-with-dsym;
+				ENABLE_NS_ASSERTIONS = NO;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+
+		F49B4B598E9C268831E0E54E /* PBXResourcesBuildPhase */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E08066FBE07F0EFC676A3F96,
+				E35E04937C69003894D71323,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+
+		FDD62B1CD4B155E8B140D594 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 9A3659103A1083A929EEC18B /* BlueDuckHornPredictor/Views/AnimalDetailView.swift */;
+		};
+
+		FEF32BDCE3F83C1DC0A1AE81 /* XCConfigurationList */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DE2782E3D2A0DAB87D92279E /* config */,
+				EE9883A4234736EB626713CE /* config */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+	};
+	rootObject = 2960E397142664163425DB4C /* Project object */;
+}
