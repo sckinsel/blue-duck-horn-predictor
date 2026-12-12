@@ -1,5 +1,3 @@
-<cursor_untrusted_data_1337 source="CallDynamicTool">
-
 // !$*UTF8*$!
 {
 	archiveVersion = 1;
@@ -812,6 +810,3 @@
 	};
 	rootObject = 2960E397142664163425DB4C /* Project object */;
 }
-
-
-</cursor_untrusted_data_1337>
