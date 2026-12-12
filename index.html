@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Blue Duck Farm – Horn Prediction Tool</title>
+  <title>Blue Duck Farm – Horn Prediction Tool</title><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
   <meta name="description" content="Modern Texas Longhorn horn growth predictor for cows and bulls. Updated with contemporary elite data." />
   <style>
     :root {
@@ -383,16 +383,51 @@
       color: var(--gold-soft);
       text-decoration: none;
     }
+  
+    :root{--navy:#0e1f38;--navy-light:#1b3557;--gold:#c89b3c;--gold-soft:#e6cf94;--cream:#faf5e8;--gray-100:#f4f1ea;--gray-200:#e5dfd0;--gray-500:#6b6a66;--gray-700:#2f3a4a;--shadow:0 18px 40px -12px rgba(0,0,0,.45);}
+    body{font-family:'Inter','Segoe UI',system-ui,sans-serif;background:radial-gradient(1200px 520px at 50% -80px,#1d3a63 0%,rgba(29,58,99,0) 70%),linear-gradient(180deg,#0e1f38 0%,#0b182c 100%)}
+    header{padding:40px 0 30px}
+    .logo-img{max-width:270px;width:62%;margin:0 auto 18px;filter:none}
+    .rule{display:flex;align-items:center;justify-content:center;gap:14px;margin:0 auto 18px;max-width:260px}
+    .rule:before,.rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+    .rule:after{background:linear-gradient(90deg,var(--gold),transparent)}
+    .rule i{width:8px;height:8px;background:var(--gold);transform:rotate(45deg)}
+    h1{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:.01em;color:#fff}
+    .subtitle{color:rgba(250,245,232,.72)}
+    .card{border-radius:18px;box-shadow:inset 0 4px 0 var(--gold),var(--shadow)}
+    .card-title{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem}
+    .card-title span{font-family:'Inter',sans-serif;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold-soft);box-shadow:0 0 0 3px rgba(200,155,60,.28)}
+    label{color:var(--navy);letter-spacing:.07em}
+    input[type=date],input[type=number]{background:#fbfaf6;border-color:var(--gray-200)}
+    input:focus{box-shadow:0 0 0 3px rgba(200,155,60,.25)}
+    .predict-btn{background:linear-gradient(135deg,#d6aa4a 0%,#b9892c 100%);color:var(--navy);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.98rem}
+    .predict-btn:hover{box-shadow:0 10px 22px rgba(200,155,60,.4)}
+    .progress-fill{background:linear-gradient(90deg,var(--navy-light),var(--gold))}
+    footer{color:rgba(250,245,232,.55)}
+    footer a{color:var(--gold-soft)}
+
+    header{padding:34px 0 22px}
+    .logo-img{max-width:220px}
+    .laura-show{margin:0 0 22px;padding:0;border:1px solid rgba(200,155,60,.75);border-radius:16px;overflow:hidden;background:#0b182c;box-shadow:0 22px 46px -14px rgba(0,0,0,.6),0 0 0 4px rgba(200,155,60,.10)}
+    .laura-show img{display:block;width:100%;height:auto}
+    .laura-show .laura-cap{padding:9px 16px 10px;text-align:center;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,245,232,.62);border-top:1px solid rgba(200,155,60,.45);background:linear-gradient(180deg,#10243f,#0c1c33)}
+    .laura-show .laura-cap span{color:var(--gold-soft);font-weight:600}
+
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <img class="logo-img" src="blue-duck-farm-logo.png" alt="Blue Duck Farm" />
-      <div class="logo-mark">Blue Duck Farm</div>
+      <img class="logo-img" src="logo-cream.png" alt="Blue Duck Farm" />
+      <div class="rule"><i></i></div>
       <h1>Horn Prediction Tool</h1>
-      <p class="subtitle">Modern Texas Longhorn growth predictor for cows &amp; bulls — updated with contemporary elite data</p>
+      
     </header>
+
+    <figure class="laura-show">
+      <img src="laura.jpg" alt="TT Jaguar Laura, Blue Duck Farm" />
+      <figcaption class="laura-cap"><span>TT Jaguar Laura</span> · Blue Duck Farm</figcaption>
+    </figure>
 
     <!-- Input Card -->
     <div class="card">
@@ -479,11 +514,12 @@
       </div>
 
       <div class="data-note">
-        <strong>Note:</strong> These projections use the average of 368 Arrowhead cows (Dec 2026) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 33% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average.</div>
+        <strong>Note:</strong> These projections use 703 Arrowhead cows (Dec 2026, adjusted for post-7-year growth) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 35% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average.
+      </div>
     </div>
 
     <footer>
-      Blue Duck Farm · Horn Prediction Tool · v4 (368 cows / 100 bulls, Dec 2026)<br />
+      Blue Duck Farm · Horn Prediction Tool · v6 (703 cows / 100 bulls, Dec 2026)<br />
       <a href="https://www.blueduckfarmtx.com" target="_blank" rel="noopener">blueduckfarmtx.com</a>
     </footer>
   </div>
@@ -496,17 +532,18 @@
     // =====================================================
     const GROWTH_MODELS = {
       cow: {
-        // Average cow curve from 368 Arrowhead cows (Dec 2026).
+        // Adjusted empirical curve from 703 Arrowhead cows born 2016+ (Dec 2026,
+        // adjusted for post-84-month growth to maturity).
         milestones: [
-          { ageMonths: 6,   pct: 0.190 },
-          { ageMonths: 12,  pct: 0.333 },
-          { ageMonths: 18,  pct: 0.473 },
-          { ageMonths: 24,  pct: 0.602 },
-          { ageMonths: 36,  pct: 0.750 },
-          { ageMonths: 48,  pct: 0.844 },
-          { ageMonths: 60,  pct: 0.901 },
-          { ageMonths: 84,  pct: 0.952 },
-          { ageMonths: 120, pct: 0.969 },
+          { ageMonths: 6,   pct: 0.194 },
+          { ageMonths: 12,  pct: 0.352 },
+          { ageMonths: 18,  pct: 0.509 },
+          { ageMonths: 24,  pct: 0.621 },
+          { ageMonths: 36,  pct: 0.752 },
+          { ageMonths: 48,  pct: 0.830 },
+          { ageMonths: 60,  pct: 0.879 },
+          { ageMonths: 84,  pct: 0.934 },
+          { ageMonths: 120, pct: 0.965 },
           { ageMonths: 180, pct: 0.995 }
         ],
         label: "Cow"
