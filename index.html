@@ -479,12 +479,11 @@
       </div>
 
       <div class="data-note">
-        <strong>Note:</strong> Cow and bull projections use the v5 empirical curves based on Arrowhead Cattle Company Club 100/90/80 animals (Nov 2026): medians of percent-of-last measured tip-to-tip (mature proxy) for 100 cows and 100 bulls with ≥3 dated measurements and DOB. Age in months, 3-month bins (≥4 animals). A 12-month cow is about 33.8% of mature horn; a 12-month bull is about 42.1%. Modern genetics continue adding horn later than older tables. Individual animals vary. Models update as more histories are added.
-      </div>
+        <strong>Note:</strong> These projections use the average of 368 Arrowhead cows (Dec 2026). A 12-month cow is about 33% of mature horn; a 12-month bull is about 39%. Individual animals can exceed or fall short of the average.</div>
     </div>
 
     <footer>
-      Blue Duck Farm · Horn Prediction Tool · cows & bulls v5 (100 each, Arrowhead Club 100/90/80, Nov 2026)<br />
+      Blue Duck Farm · Horn Prediction Tool · v4 (368 cows / 88 bulls, Dec 2026)<br />
       <a href="https://www.blueduckfarmtx.com" target="_blank" rel="noopener">blueduckfarmtx.com</a>
     </footer>
   </div>
@@ -497,35 +496,34 @@
     // =====================================================
     const GROWTH_MODELS = {
       cow: {
-        // v5 empirical curve: medians of percent-of-last TTT (mature proxy)
-        // for 100 Arrowhead Club 100/90/80 cows with ≥3 dated measurements (Nov 2026).
+        // Average cow curve from 368 Arrowhead cows (Dec 2026).
         milestones: [
-          { ageMonths: 6,   pct: 0.1758 },
-          { ageMonths: 12,  pct: 0.3382 },
-          { ageMonths: 18,  pct: 0.4746 },
-          { ageMonths: 24,  pct: 0.6072 },
-          { ageMonths: 36,  pct: 0.7487 },
-          { ageMonths: 48,  pct: 0.8393 },
-          { ageMonths: 60,  pct: 0.8857 },
-          { ageMonths: 84,  pct: 0.9449 },
-          { ageMonths: 120, pct: 0.9736 },
+          { ageMonths: 6,   pct: 0.190 },
+          { ageMonths: 12,  pct: 0.333 },
+          { ageMonths: 18,  pct: 0.473 },
+          { ageMonths: 24,  pct: 0.602 },
+          { ageMonths: 36,  pct: 0.750 },
+          { ageMonths: 48,  pct: 0.844 },
+          { ageMonths: 60,  pct: 0.901 },
+          { ageMonths: 84,  pct: 0.952 },
+          { ageMonths: 120, pct: 0.969 },
           { ageMonths: 180, pct: 0.995 }
         ],
         label: "Cow"
       },
       bull: {
-        // v5 empirical curve: medians of percent-of-last TTT for
-        // 100 Arrowhead Club 100/90/80 bulls with ≥3 dated measurements (Nov 2026).
+        // Empirical curve from Arrowhead Club 80/90/100 bulls
+        // (88 animals, Oct 2026)
         milestones: [
-          { ageMonths: 6,   pct: 0.2310 },
-          { ageMonths: 12,  pct: 0.4208 },
-          { ageMonths: 18,  pct: 0.6375 },
-          { ageMonths: 24,  pct: 0.7634 },
-          { ageMonths: 36,  pct: 0.8873 },
-          { ageMonths: 48,  pct: 0.9389 },
-          { ageMonths: 60,  pct: 0.9597 },
-          { ageMonths: 84,  pct: 0.9781 },
-          { ageMonths: 120, pct: 0.9948 },
+          { ageMonths: 6,   pct: 0.204 },
+          { ageMonths: 12,  pct: 0.394 },
+          { ageMonths: 18,  pct: 0.594 },
+          { ageMonths: 24,  pct: 0.743 },
+          { ageMonths: 36,  pct: 0.896 },
+          { ageMonths: 48,  pct: 0.944 },
+          { ageMonths: 60,  pct: 0.966 },
+          { ageMonths: 84,  pct: 0.974 },
+          { ageMonths: 120, pct: 0.990 },
           { ageMonths: 180, pct: 0.995 }
         ],
         label: "Bull"
