@@ -32,6 +32,11 @@ struct HerdView: View {
             .navigationDestination(for: UUID.self) { id in
                 AnimalDetailView(animalID: id)
             }
+            .task {
+                guard ScreenshotDemo.isEnabled(), ScreenshotDemo.screen() == .herd else { return }
+                try? await Task.sleep(nanoseconds: 900_000_000)
+                ScreenshotDemo.markReady()
+            }
         }
     }
 

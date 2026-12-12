@@ -1,7 +1,7 @@
 import SwiftUI
 
 struct RootView: View {
-    @State private var tab: AppTab = .predict
+    @State private var tab: AppTab = ScreenshotDemo.initialTab()
 
     var body: some View {
         TabView(selection: $tab) {

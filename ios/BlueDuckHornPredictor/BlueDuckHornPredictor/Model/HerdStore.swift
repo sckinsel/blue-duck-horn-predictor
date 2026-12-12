@@ -10,15 +10,31 @@ final class HerdStore {
     private let fileURL: URL
     private let persists: Bool
 
-    init() {
-        let base = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
-            ?? FileManager.default.temporaryDirectory
-        let folder = base.appendingPathComponent("BlueDuckHornPredictor", isDirectory: true)
-        let url = folder.appendingPathComponent("herd.json")
+    /// `-SCREENSHOT_DEMO` keeps the sample herd in memory and does not touch `herd.json`.
+    init(arguments: [String] = ProcessInfo.processInfo.arguments) {
+        if ScreenshotDemo.isEnabled(arguments: arguments) {
+            fileURL = FileManager.default.temporaryDirectory
+                .appendingPathComponent("horn-screenshot-\(UUID().uuidString).json")
+            persists = false
+            let seeded = ScreenshotDemo.sampleAnimals()
+            repository = HerdRepository(animals: seeded)
+            animals = seeded
+            return
+        }
+
+        let url = Self.herdFileURL()
         fileURL = url
         persists = true
         repository = HerdRepository.load(from: url)
         animals = repository.animals
+    }
+
+    nonisolated static func herdFileURL(fileManager: FileManager = .default) -> URL {
+        let base = fileManager.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+            ?? fileManager.temporaryDirectory
+        return base
+            .appendingPathComponent("BlueDuckHornPredictor", isDirectory: true)
+            .appendingPathComponent("herd.json")
     }
 
     init(previewAnimals: [HerdAnimal]) {
