@@ -1,0 +1,10 @@
+{
+  "name": "blue-duck-horn-predictor",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/hiredhand.test.mjs test/share-browser.mjs"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.0"
+  }
+}
