@@ -39,15 +39,10 @@ struct ShareCardView: View {
                 BrassRule()
                     .padding(.top, 12)
             }
-            Text("HORN PREDICTOR")
-                .font(.caption.weight(.semibold))
-                .tracking(2)
-                .foregroundStyle(FarmTheme.brassSoft)
-                .padding(.top, displayName == nil ? 0 : 12)
             Text("\(sexLabel) · \(ageLabel)")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(FarmTheme.cream.opacity(0.8))
-                .padding(.top, 8)
+                .padding(.top, displayName == nil ? 0 : 12)
 
             Rectangle()
                 .fill(FarmTheme.brass)
