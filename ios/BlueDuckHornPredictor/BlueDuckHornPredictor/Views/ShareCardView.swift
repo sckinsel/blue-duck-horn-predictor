@@ -7,6 +7,11 @@ struct SharePayload: Identifiable {
     let title: String
 }
 
+enum ShareCardCopy {
+    /// Exact heading on the share card. Do not restyle this into all caps.
+    static let maturityHeading = "Blue Duck Farm Horn Prediction at Maturity:"
+}
+
 struct ShareCardView: View {
     let animalName: String
     let sexLabel: String
@@ -17,41 +22,47 @@ struct ShareCardView: View {
     let percentLabel: String
     let multiplierLabel: String
 
+    private var displayName: String? {
+        try? HerdRepository.normalizedName(animalName)
+    }
+
     var body: some View {
         VStack(spacing: 0) {
-            Image("LogoCream")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 200)
-                .accessibilityHidden(true)
-            BrassRule()
-                .padding(.top, 12)
+            if let displayName {
+                Text(displayName)
+                    .font(.system(size: 36, weight: .bold, design: .serif))
+                    .foregroundStyle(Color.white)
+                    .multilineTextAlignment(.center)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.55)
+                    .frame(maxWidth: .infinity)
+                BrassRule()
+                    .padding(.top, 12)
+            }
             Text("HORN PREDICTOR")
                 .font(.caption.weight(.semibold))
                 .tracking(2)
                 .foregroundStyle(FarmTheme.brassSoft)
-                .padding(.top, 12)
-            Text(animalName)
-                .font(.system(size: 28, weight: .bold, design: .serif))
-                .foregroundStyle(Color.white)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.6)
-                .padding(.top, 8)
+                .padding(.top, displayName == nil ? 0 : 12)
             Text("\(sexLabel) · \(ageLabel)")
                 .font(.subheadline.weight(.medium))
                 .foregroundStyle(FarmTheme.cream.opacity(0.8))
-                .padding(.top, 4)
+                .padding(.top, 8)
 
             Rectangle()
                 .fill(FarmTheme.brass)
                 .frame(width: 72, height: 1)
                 .padding(.vertical, 16)
 
-            Text("PROJECTED MATURE TIP-TO-TIP")
-                .font(.caption2.weight(.semibold))
-                .tracking(1.1)
+            Text(ShareCardCopy.maturityHeading)
+                .font(.system(size: 13, weight: .semibold))
                 .foregroundStyle(FarmTheme.brassSoft)
+                .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.8)
+                .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity)
+                .padding(.bottom, 6)
             HStack(alignment: .firstTextBaseline, spacing: 6) {
                 Text(matureLabel)
                     .font(.system(size: 64, weight: .bold, design: .serif))

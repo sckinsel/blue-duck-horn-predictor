@@ -9,11 +9,15 @@ struct PredictView: View {
         ?? Date()
     @State private var measurementDate = ScreenshotDemo.scriptedMeasurement()?.date() ?? Date()
     @State private var sex: AnimalSex = .cow
+    @State private var animalName = ""
+    @State private var hiredHandLink = ""
+    @State private var linkNote: LinkNote?
+    @State private var importingLink = false
     @State private var tipText = ScreenshotDemo.tipText()
     @State private var showAbout = ScreenshotDemo.showsMethodology()
     @State private var showSave = false
     @State private var sharePayload: SharePayload?
-    @FocusState private var tipFocused: Bool
+    @FocusState private var focusedField: FocusedField?
     @Environment(\.horizontalSizeClass) private var sizeClass
 
     private var birth: CivilDate { CivilDate(birthDate) }
@@ -34,6 +38,11 @@ struct PredictView: View {
     private var prediction: HornPrediction? {
         if case .success(let value) = outcome { return value }
         return nil
+    }
+
+    /// Name that will be stored, shown on the herd, and drawn on the share card.
+    private var shareName: String {
+        (try? HerdRepository.normalizedName(animalName)) ?? ""
     }
 
     var body: some View {
@@ -96,7 +105,7 @@ struct PredictView: View {
             .toolbar {
                 ToolbarItemGroup(placement: .keyboard) {
                     Spacer()
-                    Button("Done") { tipFocused = false }
+                    Button("Done") { focusedField = nil }
                 }
             }
             .sheet(isPresented: $showAbout) {
@@ -104,7 +113,7 @@ struct PredictView: View {
             }
             .sheet(isPresented: $showSave) {
                 if let prediction {
-                    SaveAnimalSheet(prediction: prediction) { name in
+                    SaveAnimalSheet(prediction: prediction, initialName: shareName) { name in
                         try store.addAnimal(
                             name: name,
                             sex: prediction.sex,
@@ -127,6 +136,8 @@ struct PredictView: View {
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: 16) {
             SectionTitle(index: "1", title: "Animal Details")
+            nameField
+            linkField
             if sizeClass == .regular {
                 HStack(alignment: .top, spacing: 12) {
                     dateField("DATE OF BIRTH", selection: $birthDate)
@@ -163,22 +174,98 @@ struct PredictView: View {
         }
     }
 
+    private var nameField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            FieldLabel(text: "NAME OR TAG")
+            TextField("e.g. Laura or 214", text: $animalName)
+                .textInputAutocapitalization(.words)
+                .focused($focusedField, equals: .name)
+                .padding(12)
+                .background(fieldBackground)
+                .overlay(fieldStroke(focused: focusedField == .name))
+                .accessibilityLabel("Animal name or tag")
+            Text("Shown on the herd and the share card. You can edit it before saving.")
+                .font(.caption)
+                .foregroundStyle(FarmTheme.muted)
+                .fixedSize(horizontal: false, vertical: true)
+        }
+    }
+
+    private var linkField: some View {
+        VStack(alignment: .leading, spacing: 6) {
+            FieldLabel(text: "HIRED HAND LINK")
+            HStack(alignment: .center, spacing: 8) {
+                TextField("https://…/Default.aspx?AnimalID=…", text: $hiredHandLink)
+                    .textInputAutocapitalization(.never)
+                    .autocorrectionDisabled()
+                    .keyboardType(.URL)
+                    .textContentType(.URL)
+                    .focused($focusedField, equals: .link)
+                    .padding(12)
+                    .background(fieldBackground)
+                    .overlay(fieldStroke(focused: focusedField == .link))
+                    .layoutPriority(1)
+                    .accessibilityLabel("Hired Hand animal link")
+                Button {
+                    focusedField = nil
+                    Task { await importHiredHand() }
+                } label: {
+                    Text("Load")
+                        .font(.subheadline.weight(.heavy))
+                        .textCase(.uppercase)
+                        .tracking(0.4)
+                        .foregroundStyle(FarmTheme.navy)
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 12)
+                        .background(
+                            LinearGradient(
+                                colors: [FarmTheme.brassBright, FarmTheme.brassDeep],
+                                startPoint: .topLeading,
+                                endPoint: .bottomTrailing
+                            )
+                        )
+                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                }
+                .buttonStyle(.plain)
+                .disabled(importingLink || hiredHandLink.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                .opacity(importingLink || hiredHandLink.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.45 : 1)
+                .accessibilityLabel("Load Hired Hand animal")
+            }
+            Text("Optional. Fills the name and the latest tape.")
+                .font(.caption)
+                .foregroundStyle(FarmTheme.muted)
+            if let linkNote {
+                Text(linkNote.text)
+                    .font(.footnote)
+                    .foregroundStyle(linkNote.isError ? FarmTheme.warning : FarmTheme.ink)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+    }
+
+    private var fieldBackground: some View {
+        RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .fill(FarmTheme.field)
+    }
+
+    private func fieldStroke(focused: Bool) -> some View {
+        RoundedRectangle(cornerRadius: 10, style: .continuous)
+            .stroke(focused ? FarmTheme.brass : FarmTheme.line, lineWidth: 1.5)
+    }
+
     private var tipField: some View {
         VStack(alignment: .leading, spacing: 6) {
             FieldLabel(text: "TIP-TO-TIP (INCHES)")
             TextField("e.g. 42.5", text: $tipText)
                 .keyboardType(.decimalPad)
-                .focused($tipFocused)
+                .focused($focusedField, equals: .tip)
                 .font(.body.monospacedDigit())
                 .padding(12)
                 .background(
                     RoundedRectangle(cornerRadius: 10, style: .continuous)
                         .fill(FarmTheme.field)
                 )
-                .overlay(
-                    RoundedRectangle(cornerRadius: 10, style: .continuous)
-                        .stroke(tipFocused ? FarmTheme.brass : FarmTheme.line, lineWidth: 1.5)
-                )
+                .overlay(fieldStroke(focused: focusedField == .tip))
                 .accessibilityLabel("Tip-to-tip in inches")
         }
     }
@@ -261,7 +348,7 @@ struct PredictView: View {
                 showSave = true
             }
             OutlineButton(title: "Share Card", systemImage: "square.and.arrow.up") {
-                share(prediction, name: "Horn Prediction")
+                share(prediction, name: shareName)
             }
         }
         .farmCard()
@@ -314,7 +401,61 @@ struct PredictView: View {
             multiplierLabel: prediction.multiplierLabel
         )
         guard let image = ShareCardRenderer.image(for: card) else { return }
-        sharePayload = SharePayload(image: image, title: "Horn prediction — \(name)")
+        let title = name.isEmpty ? "Horn prediction" : "Horn prediction — \(name)"
+        sharePayload = SharePayload(image: image, title: title)
+    }
+
+    private func importHiredHand() async {
+        let link = hiredHandLink
+        importingLink = true
+        linkNote = LinkNote(text: "Loading the animal…", isError: false)
+        defer { importingLink = false }
+        let keptMeasurement = prediction != nil
+        do {
+            let animal = try await HiredHandImport.load(link: link)
+            applyImported(animal, link: link, replaceMeasurement: !keptMeasurement)
+            let shown = shareName
+            let loaded = shown.isEmpty ? "Loaded the animal." : "Loaded \(shown)."
+            let detail = keptMeasurement ? " Kept the measurement you already entered." : ""
+            linkNote = LinkNote(text: loaded + detail, isError: false)
+        } catch {
+            if shareName.isEmpty, let fromLink = HiredHandImport.name(in: link) {
+                animalName = fromLink
+                linkNote = LinkNote(
+                    text: "Filled the name from the link. \(error.localizedDescription)",
+                    isError: true
+                )
+            } else {
+                linkNote = LinkNote(text: error.localizedDescription, isError: true)
+            }
+        }
+    }
+
+    private func applyImported(_ animal: HiredHandAnimal, link: String, replaceMeasurement: Bool) {
+        if let name = animal.name {
+            animalName = name
+        } else if shareName.isEmpty, let fromLink = HiredHandImport.name(in: link) {
+            animalName = fromLink
+        }
+        guard replaceMeasurement else { return }
+        if let sex = animal.sex {
+            self.sex = sex
+        }
+        if let birth = animal.birth, let date = pickerDate(birth) {
+            birthDate = date
+        }
+        if let measured = animal.measurementDate, let date = pickerDate(measured) {
+            measurementDate = date
+        }
+        if let inches = animal.tipToTip {
+            tipText = JSNumberFormat.formatInches(inches)
+        }
+    }
+
+    private func pickerDate(_ day: CivilDate) -> Date? {
+        let date = day.date()
+        guard date >= CivilDate.pickerStart, date <= CivilDate.pickerEnd else { return nil }
+        return date
     }
 }
 
@@ -347,13 +488,32 @@ private enum PredictOutcome {
     }
 }
 
+private enum FocusedField: Hashable {
+    case name
+    case link
+    case tip
+}
+
+private struct LinkNote: Equatable {
+    var text: String
+    var isError: Bool
+}
+
 private struct SaveAnimalSheet: View {
     @Environment(\.dismiss) private var dismiss
     let prediction: HornPrediction
+    let initialName: String
     let onSave: (String) throws -> Void
-    @State private var name = ""
+    @State private var name: String
     @State private var errorMessage: String?
     @FocusState private var focused: Bool
+
+    init(prediction: HornPrediction, initialName: String, onSave: @escaping (String) throws -> Void) {
+        self.prediction = prediction
+        self.initialName = initialName
+        self.onSave = onSave
+        _name = State(initialValue: initialName)
+    }
 
     var body: some View {
         NavigationStack {
@@ -392,7 +552,10 @@ private struct SaveAnimalSheet: View {
                     .disabled(name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 }
             }
-            .onAppear { focused = true }
+            .onAppear {
+                name = initialName
+                focused = true
+            }
         }
         .presentationDetents([.medium, .large])
     }

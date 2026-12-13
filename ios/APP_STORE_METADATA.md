@@ -33,9 +33,9 @@ Enter a date of birth, a measurement date, sex, and tip-to-tip in inches. The ap
 
 The cow curve is the adjusted empirical schedule from 703 Arrowhead cows born in 2016 or later (December 2026), including growth after seven years. The bull curve is the empirical schedule from 100 Arrowhead Club 100, 90, and 80 bulls (November 2026). A 12-month cow is about 35% of mature horn. A 12-month bull is about 42%.
 
-Save an animal on the device and add tapes over time. Each dated measurement keeps its own implied mature size, so you can see whether that animal is tracking the curve as the horns grow. The herd file never leaves the phone or iPad. The app calculates with no network connection.
+Name the animal when you save it to the herd, and add tapes over time. Each dated measurement keeps its own implied mature size, so you can see whether that animal is tracking the curve as the horns grow. The herd file never leaves the phone or iPad. The projection is calculated on the device. Pasting a Hired Hand link sends that address to the Blue Duck reader to fill in the name and the latest tape, and that lookup is not stored.
 
-Share a prediction card from the system share sheet when you want to send a projection.
+Share a prediction card from the system share sheet when you want to send a projection. The card shows the animal's name when one was entered.
 
 These figures are averages. An individual animal can finish above or below the curve. Tape again and compare.
 
@@ -72,13 +72,13 @@ Answer **Data Not Collected**. Tracking is off. There is no account and no analy
 | Used for tracking | No |
 | Linked to the user’s identity | No |
 
-Names, dates, and measurements the rancher types are stored only in the app’s local file. They are not transmitted, so they are not “collected” for the label. `PrivacyInfo.xcprivacy` in the app declares no tracking and no collected data types.
+Names, dates, and measurements the rancher types are stored only in the app’s local file. They are not transmitted, so they are not “collected” for the label. A Hired Hand link the rancher pastes is sent only to fill in that animal and is not stored. `PrivacyInfo.xcprivacy` in the app declares no tracking and no collected data types.
 
 Export compliance: the app does not use non-exempt encryption. `ITSAppUsesNonExemptEncryption` is false in Info.plist. Answer **No** when App Store Connect asks.
 
 ## Review notes
 
-Horn Predictor is a native ranch calculator, not a web view. Date pickers, the cow/bull control, the tip-to-tip field, Swift Charts, and the milestone table all run on device from the v6 curves. The Herd tab stores animals and repeat tapes in a local JSON file and works in airplane mode. Share renders a card with ImageRenderer and presents the system share sheet. Methodology is an in-app sheet. The only network use is when a person taps the farm site or the privacy link, which opens Safari.
+Horn Predictor is a native ranch calculator, not a web view. Date pickers, the cow/bull control, the tip-to-tip field, Swift Charts, and the milestone table all run on device from the v6 curves. The Herd tab stores animals and repeat tapes in a local JSON file and works in airplane mode. Share renders a card with ImageRenderer and presents the system share sheet. Methodology is an in-app sheet. The only network use is a Hired Hand link the person pastes and loads, plus the farm site and the privacy link, which open Safari.
 
 No login, no demo account, and no purchase. Open Predict, enter a birth date, a measurement date, Cow or Bull, and a tip-to-tip of at least 5 inches.
 
@@ -94,7 +94,7 @@ Already set, for Debug and Release, on the project and on both targets:
 - Shared scheme `BlueDuckHornPredictor` at `xcshareddata/xcschemes/BlueDuckHornPredictor.xcscheme`
 - Deployment target iOS 17.0, iPhone and iPad, portrait on iPhone
 - Display name Horn Predictor
-- Version 1.0 (1)
+- Version 1.0 (2). Build 1 is already on App Store Connect. The iOS Release workflow archives `CURRENT_PROJECT_VERSION` from this project unless the workflow input overrides it, so the next upload is build 2. Marketing version stays 1.0.
 
 Xcode Cloud: point the workflow at that project and the shared scheme `BlueDuckHornPredictor`. Archive uses the Release configuration. Signing is automatic for team `XJCQ5A95MQ`, so the workflow does not need a manual signing override. The App ID `com.blueduckfarmtx.hornpredictor` has to exist on that Apple Developer team before the first upload.
 
