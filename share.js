@@ -1,4 +1,4 @@
-/* Share card: prediction, Hired Hand photo and pedigree, Blue Duck branding.
+/* Share card: prediction, Hired Hand photo and pedigree, ranch logo, Horn Predictor footer.
    Drop the deployed worker origin here after `npx wrangler deploy` from worker/.
    No trailing slash. Example: "https://blue-duck-hiredhand-proxy.example.workers.dev" */
 var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
@@ -6,6 +6,10 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
 (function () {
   var parse = window.HiredHandParse;
   var FARM_URL = "https://www.blueduckfarmtx.com";
+  var TOOL_URL = "https://sckinsel.github.io/blue-duck-horn-predictor/";
+  var TOOL_HEADLINE = "Blue Duck Farm · Longhorn Horn Predictor";
+  var TOOL_CTA = "Predict mature tip-to-tip horn growth for your Texas Longhorns — free tool at blueduckfarmtx.com";
+  var TOOL_SCAN = "Scan to try the Horn Predictor";
   var SCALE = 2;
   var CARD_W = 1200;
   var C = {
@@ -23,14 +27,10 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   var ranchNameText = "";
   var ranchLogoUrl = "";
   var ranchLogoImage = null;
-  var catalog = { animals: [] };
-  var catalogReady = null;
   var currentParsed = null;
   var filled = {};
   var subjectPhoto = null;
   var uploadedUrl = "";
-  var spotlightPick = null;
-  var spotlightImage = null;
   var logoImage = null;
   var qrImage = null;
   var lastLinks = [];
@@ -60,6 +60,71 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     return proxyBase() + "/?url=" + encodeURIComponent(target);
   }
 
+  // Navbar alts arrive as "Ranch Name logo". The word is alt text, not the name.
+  function cleanRanchName(name) {
+    var text = String(name || "").replace(/\s+/g, " ").trim();
+    text = text.replace(/\blogo\b\s*$/i, "").replace(/[\s\-–—:|]+$/g, "").trim();
+    if (/^logo$/i.test(text)) return "";
+    return text;
+  }
+
+  function httpsImageUrl(raw) {
+    var url;
+    try {
+      url = new URL(String(raw || ""));
+    } catch (err) {
+      return "";
+    }
+    if (url.protocol !== "http:" && url.protocol !== "https:") return "";
+    if (url.username || url.password) return "";
+    if (url.protocol === "http:") url.protocol = "https:";
+    return url.toString();
+  }
+
+  // Ranch logos are loaded through the worker image route with CORS so the
+  // canvas (PNG and PDF) can read the pixels. http logo URLs are upgraded.
+  function imageProxyCandidates(raw) {
+    var base = proxyBase();
+    if (!base) return [];
+    var secure = httpsImageUrl(raw);
+    var original = "";
+    try {
+      original = new URL(String(raw || "")).toString();
+    } catch (err) {
+      original = "";
+    }
+    var urls = [];
+    function add(target, route) {
+      if (!target) return;
+      var proxiedUrl = base + route + encodeURIComponent(target);
+      if (urls.indexOf(proxiedUrl) === -1) urls.push(proxiedUrl);
+    }
+    add(secure, "/image?url=");
+    add(secure, "/?image=");
+    add(secure, "/?url=");
+    if (original && original !== secure) {
+      add(original, "/image?url=");
+      add(original, "/?url=");
+    }
+    return urls;
+  }
+
+  function loadProxiedImage(raw) {
+    var candidates = imageProxyCandidates(raw);
+    function next(index) {
+      if (index >= candidates.length) return Promise.resolve(null);
+      return loadImage(candidates[index], true)
+        .then(function (img) {
+          assertClean(img);
+          return img;
+        })
+        .catch(function () {
+          return next(index + 1);
+        });
+    }
+    return next(0);
+  }
+
   function prettyDate(iso) {
     var match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
     if (!match) return iso || "";
@@ -70,21 +135,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     var number = Number(value);
     if (!isFinite(number)) return "";
     return number.toFixed(1).replace(/\.0$/, "");
-  }
-
-  function loadCatalog() {
-    if (!catalogReady) {
-      catalogReady = fetch("herd/catalog.json")
-        .then(function (res) {
-          if (!res.ok) throw new Error("status " + res.status);
-          return res.json();
-        })
-        .then(function (data) {
-          catalog = data || { animals: [] };
-          return catalog;
-        });
-    }
-    return catalogReady;
   }
 
   function loadImage(src, cors) {
@@ -291,7 +341,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
           if (data.latestTtt != null) $("shareTtt").value = String(data.latestTtt);
           if (data.sex === "cow" || data.sex === "bull") setShareSex(data.sex, true);
         }
-        ranchNameText = data.ranchName || "";
+        ranchNameText = cleanRanchName(data.ranchName || "");
         ranchLogoUrl = data.ranchLogoUrl || "";
         ranchLogoImage = null;
         var hhInches = data.latestTtt == null ? null : Number(data.latestTtt);
@@ -308,10 +358,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
         }
         return Promise.all([
           resolvePhoto({ photoUrl: data.photoUrl || "" }),
-          ranchLogoUrl ? loadImage(proxied(ranchLogoUrl), true).then(function (img) {
-            assertClean(img);
-            return img;
-          }).catch(function () { return null; }) : Promise.resolve(null),
+          ranchLogoUrl ? loadProxiedImage(ranchLogoUrl) : Promise.resolve(null),
         ]).then(function (images) {
           if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
           uploadedUrl = "";
@@ -327,34 +374,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       .catch(function (err) {
         setStatus(err.message || "Could not load that link.");
       });
-  }
-
-  function pickSpotlight(excludeName) {
-    var animals = (catalog.animals || []).filter(function (animal) {
-      return animal.photo && animal.name;
-    });
-    var banned = {};
-    banned[parse.searchKey(excludeName || "")] = true;
-    if (spotlightPick) banned[parse.searchKey(spotlightPick.name)] = true;
-    var pool = animals.filter(function (animal) {
-      return !banned[parse.searchKey(animal.name)];
-    });
-    if (!pool.length) {
-      pool = animals.filter(function (animal) {
-        return parse.searchKey(animal.name) !== parse.searchKey(excludeName || "");
-      });
-    }
-    if (!animals.length) return spotlightPick;
-    if (!pool.length) pool = animals;
-    spotlightPick = pool[Math.floor(Math.random() * pool.length)];
-    spotlightImage = null;
-    return spotlightPick;
-  }
-
-  function ensureSpotlight(name) {
-    if (!spotlightPick || (name && parse.searchKey(spotlightPick.name) === parse.searchKey(name))) {
-      pickSpotlight(name);
-    }
   }
 
   function roundRect(ctx, x, y, w, h, r) {
@@ -416,15 +435,11 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
 
   function layoutOf(model) {
     var pad = 48;
-    var y = 32;
+    var y = 36;
     var boxes = {};
-    boxes.logo = { y: y, h: 188 };
-    y += 196;
-    boxes.powered = { y: y, h: 22 };
-    y += 28;
     if (model.ranchLogo || model.ranchName) {
-      boxes.ranch = { y: y, h: 132 };
-      y += 140;
+      boxes.ranch = { y: y, h: model.ranchLogo ? 168 : 72 };
+      y += boxes.ranch.h + 8;
     }
     boxes.kicker = { y: y, h: 48 };
     y += 56;
@@ -435,7 +450,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     boxes.heroLabel = { y: y, h: 20 };
     y += 26;
     boxes.hero = { y: y, h: 96 };
-    y += 104;
+    y += 200;
     boxes.sub = { y: y, h: 26 };
     y += 40;
     boxes.stats = { x: pad, y: y, w: CARD_W - pad * 2, h: 88 };
@@ -455,10 +470,8 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       boxes.tapes = { x: pad, y: y, w: CARD_W - pad * 2, h: 22 + model.tapes.length * 22 };
       y += boxes.tapes.h + 8;
     }
-    boxes.footer = { x: pad, y: y, w: CARD_W - pad * 2, h: 176 };
-    y += 176;
-    boxes.spot = { x: 0, y: y, w: CARD_W, h: model.spotlightSale ? 220 : 188 };
-    y += boxes.spot.h;
+    boxes.footer = { x: 0, y: y, w: CARD_W, h: 228 };
+    y += boxes.footer.h;
     return { W: CARD_W, H: y, pad: pad, boxes: boxes };
   }
 
@@ -469,26 +482,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     ctx.fillRect(0, 0, W, layout.H);
     ctx.textBaseline = "top";
 
-    if (model.logo) {
-      var maxW = 340;
-      var maxH = 200;
-      var ratio = model.logo.naturalWidth / model.logo.naturalHeight;
-      var logoW = maxW;
-      var logoH = logoW / ratio;
-      if (logoH > maxH) {
-        logoH = maxH;
-        logoW = logoH * ratio;
-      }
-      ctx.drawImage(model.logo, (W - logoW) / 2, boxes.logo.y + (boxes.logo.h - logoH) / 2, logoW, logoH);
-    }
-
-    if (boxes.powered) {
-      ctx.fillStyle = C.goldSoft;
-      ctx.font = "700 14px Inter, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillText("Powered by Blue Duck Farm", W / 2, boxes.powered.y);
-    }
     if (boxes.ranch) drawRanch(ctx, boxes.ranch, model);
 
     brassRule(ctx, W / 2, boxes.kicker.y + 8, 240);
@@ -566,7 +559,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     if (boxes.tapes) drawTapes(ctx, boxes.tapes, model.tapes);
 
     drawFooter(ctx, boxes.footer, model, links);
-    drawSpotlight(ctx, boxes.spot, model, links);
   }
 
   function brassRule(ctx, cx, y, width) {
@@ -792,76 +784,67 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   }
 
   function drawFooter(ctx, box, model, links) {
-    var qrSize = 132;
-    var qrX = box.x;
-    var qrY = box.y + 8;
+    ctx.fillStyle = C.spot;
+    ctx.fillRect(box.x, box.y, box.w, box.h);
+    ctx.fillStyle = C.gold;
+    ctx.fillRect(box.x, box.y, box.w, 3);
+
+    var qrSize = 124;
+    var qrX = 44;
+    var qrY = box.y + 28;
     roundRect(ctx, qrX, qrY, qrSize, qrSize, 10);
     ctx.fillStyle = C.cream;
     ctx.fill();
     if (model.qr) {
       ctx.drawImage(model.qr, qrX + 8, qrY + 8, qrSize - 16, qrSize - 16);
     }
-    links.push({ x: qrX, y: qrY, w: qrSize, h: qrSize });
+    links.push({ href: TOOL_URL, x: qrX, y: qrY, w: qrSize, h: qrSize });
 
-    var textX = qrX + qrSize + 22;
-    ctx.textAlign = "left";
-    ctx.textBaseline = "top";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = '700 36px "Playfair Display", Georgia, serif';
-    ctx.fillText("blueduckfarmtx.com", textX, box.y + 16);
-    var urlWidth = ctx.measureText("blueduckfarmtx.com").width;
-    links.push({ x: textX, y: box.y + 12, w: Math.min(urlWidth, box.w - qrSize - 30), h: 46 });
-    ctx.fillStyle = C.goldSoft;
-    ctx.font = "600 16px Inter, sans-serif";
-    ctx.fillText(FARM_URL, textX, box.y + 62);
-    ctx.fillStyle = "rgba(250,245,232,0.62)";
-    ctx.font = "500 14px Inter, sans-serif";
-    ctx.fillText("Horn Prediction Tool · v6 · 703 cows / 100 bulls", textX, box.y + 92);
-    var note = wrapLines(ctx, "Average curve. Individual animals can exceed or fall short of it.", box.w - qrSize - 40);
-    note.slice(0, 2).forEach(function (line, index) {
-      ctx.fillText(line, textX, box.y + 116 + index * 18);
-    });
-  }
-
-  function drawSpotlight(ctx, box, model, links) {
-    ctx.fillStyle = C.spot;
-    ctx.fillRect(box.x, box.y, box.w, box.h);
-    ctx.fillStyle = C.gold;
-    ctx.fillRect(box.x, box.y, box.w, 3);
-    var photoX = 28;
-    var photoY = box.y + 28;
-    var photoW = 230;
-    var photoH = 136;
-    if (model.spotlightImage) {
-      drawContain(ctx, model.spotlightImage, photoX, photoY, photoW, photoH, 12);
-    }
-    var textX = photoX + photoW + 24;
-    ctx.textAlign = "left";
+    ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.fillStyle = C.goldSoft;
-    ctx.font = "600 16px Inter, sans-serif";
-    var kicker = "From the Herd at Blue Duck Farm · blueduckfarmtx.com";
-    ctx.fillText(kicker, textX, box.y + 34);
-    links.push({ x: textX, y: box.y + 30, w: Math.min(ctx.measureText(kicker).width, box.w - textX - 28), h: 24 });
-    var nameMax = box.w - textX - 36;
-    var nameSize = 34;
+    ctx.font = "600 13px Inter, sans-serif";
+    var captionMax = 196;
+    var captionWidth = ctx.measureText(TOOL_SCAN).width;
+    if (captionWidth <= captionMax) {
+      ctx.fillText(TOOL_SCAN, qrX + qrSize / 2, qrY + qrSize + 12);
+    } else {
+      wrapLines(ctx, TOOL_SCAN, captionMax).slice(0, 2).forEach(function (line, index) {
+        ctx.fillText(line, qrX + qrSize / 2, qrY + qrSize + 10 + index * 16);
+      });
+    }
+
+    var textX = qrX + qrSize + 32;
+    var textW = CARD_W - textX - 44;
+    var textY = box.y + 26;
+    if (model.logo) {
+      var iw = model.logo.naturalWidth || model.logo.width;
+      var ih = model.logo.naturalHeight || model.logo.height;
+      var logoH = 72;
+      var logoW = logoH * (iw / ih);
+      if (logoW > 220) {
+        logoW = 220;
+        logoH = logoW * (ih / iw);
+      }
+      ctx.drawImage(model.logo, textX, textY, logoW, logoH);
+      textY += logoH + 14;
+    }
+    ctx.textAlign = "left";
     ctx.fillStyle = "#ffffff";
-    ctx.font = '700 ' + nameSize + 'px "Playfair Display", Georgia, serif';
-    var nameLines = wrapLines(ctx, model.spotlightName || "", nameMax);
-    while (nameLines.length > 2 && nameSize > 22) {
-      nameSize -= 2;
-      ctx.font = '700 ' + nameSize + 'px "Playfair Display", Georgia, serif';
-      nameLines = wrapLines(ctx, model.spotlightName || "", nameMax);
-    }
-    var shown = nameLines.slice(0, 2);
-    shown.forEach(function (line, index) {
-      ctx.fillText(line, textX, box.y + 62 + index * (nameSize + 4));
+    ctx.font = '700 26px "Playfair Display", Georgia, serif';
+    var headline = wrapLines(ctx, TOOL_HEADLINE, textW);
+    headline.slice(0, 2).forEach(function (line, index) {
+      ctx.fillText(line, textX, textY + index * 32);
     });
-    if (model.spotlightSale) {
-      ctx.fillStyle = C.gold;
-      ctx.font = "700 18px Inter, sans-serif";
-      ctx.fillText(model.spotlightSale, textX, box.y + 62 + shown.length * (nameSize + 4) + 6);
-    }
+    var headlineH = Math.max(32, headline.slice(0, 2).length * 32);
+    links.push({ href: TOOL_URL, x: textX, y: textY, w: textW, h: headlineH });
+    textY += headlineH + 6;
+    ctx.fillStyle = "rgba(250,245,232,0.82)";
+    ctx.font = "500 16px Inter, sans-serif";
+    var cta = wrapLines(ctx, TOOL_CTA, textW);
+    cta.slice(0, 3).forEach(function (line, index) {
+      ctx.fillText(line, textX, textY + index * 22);
+    });
   }
 
   function logoIsLight(img) {
@@ -882,37 +865,47 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   }
 
   function drawRanch(ctx, box, model) {
-    var y = box.y;
+    var name = cleanRanchName(model.ranchName);
     if (model.ranchLogo) {
       var light = logoIsLight(model.ranchLogo);
       var iw = model.ranchLogo.naturalWidth || model.ranchLogo.width;
       var ih = model.ranchLogo.naturalHeight || model.ranchLogo.height;
-      var scale = Math.min(280 / iw, 86 / ih);
+      if (!(iw > 0) || !(ih > 0)) iw = ih = 1;
+      var maxH = 120;
+      var maxW = 760;
+      var scale = Math.min(maxW / iw, maxH / ih);
       var dw = iw * scale;
       var dh = ih * scale;
       var x = (CARD_W - dw) / 2;
+      var y = box.y + Math.max(0, (box.h - dh) / 2);
       if (!light) {
-        roundRect(ctx, x - 14, y, dw + 28, dh + 16, 12);
+        var platePadX = 18;
+        var platePadY = 12;
+        y = box.y + Math.max(0, (box.h - (dh + platePadY * 2)) / 2);
+        roundRect(ctx, x - platePadX, y, dw + platePadX * 2, dh + platePadY * 2, 14);
         ctx.fillStyle = C.cream;
         ctx.fill();
-        ctx.drawImage(model.ranchLogo, x, y + 8, dw, dh);
+        ctx.drawImage(model.ranchLogo, x, y + platePadY, dw, dh);
       } else {
         ctx.drawImage(model.ranchLogo, x, y, dw, dh);
       }
-      y += dh + 10;
+      return;
     }
-    if (model.ranchName) {
-      ctx.fillStyle = C.cream;
-      ctx.font = "700 16px Inter, sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "top";
-      ctx.fillText(model.ranchName, CARD_W / 2, y);
+    if (name) {
+      drawCenterText(
+        ctx,
+        name,
+        CARD_W / 2,
+        box.y + 8,
+        CARD_W - 120,
+        36,
+        22,
+        "700",
+        '"Playfair Display", Georgia, serif',
+        "#ffffff",
+        2
+      );
     }
-  }
-
-  function saleCaption(animal) {
-    if (!animal || !animal.forSale) return "";
-    return animal.salePrice ? "For Sale · " + animal.salePrice : "For Sale";
   }
 
   function buildModel(prediction) {
@@ -951,10 +944,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       logo: logoImage,
       qr: qrImage,
       ranchLogo: ranchLogoImage,
-      ranchName: ranchNameText,
-      spotlightImage: spotlightImage,
-      spotlightName: spotlightPick ? spotlightPick.name : "",
-      spotlightSale: saleCaption(spotlightPick),
+      ranchName: cleanRanchName(ranchNameText),
     };
   }
 
@@ -970,7 +960,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     paint(ctx, layout, model, logicalLinks);
     lastLinks = logicalLinks.map(function (link) {
       return {
-        href: FARM_URL,
+        href: link.href || TOOL_URL,
         x: link.x * SCALE,
         y: link.y * SCALE,
         w: link.w * SCALE,
@@ -978,8 +968,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       };
     });
     canvas.dataset.animal = model.name || "";
-    canvas.dataset.spotlight = model.spotlightName || "";
-    canvas.dataset.sale = model.spotlightSale || "";
     canvas.dataset.mature = model.matureText;
     canvas.dataset.sire = model.animal.sire || "";
     canvas.dataset.ranch = model.ranchName || "";
@@ -1027,22 +1015,14 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     var token = ++drawToken;
     var prediction = modalPrediction();
     if (!prediction) return Promise.resolve();
-    ensureSpotlight(value("cardName"));
-    var spotPromise = spotlightPick
-      ? loadImage(spotlightPick.photo, false).catch(function () {
-          return null;
-        })
-      : Promise.resolve(null);
     return Promise.all([
       logoImage ? Promise.resolve(logoImage) : loadImage("logo-cream.png", false),
-      qrImage ? Promise.resolve(qrImage) : loadImage("herd/qr-blueduckfarmtx.png", false),
-      spotPromise,
+      qrImage ? Promise.resolve(qrImage) : loadImage("herd/qr-horn-predictor.png", false),
       document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
     ]).then(function (images) {
       if (token !== drawToken) return;
       logoImage = images[0];
       qrImage = images[1];
-      spotlightImage = images[2];
       renderShareCard($("shareCanvas"), buildModel(prediction));
     });
   }
@@ -1093,6 +1073,10 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       i += 2 + length;
     }
     throw new Error("Could not read the card image.");
+  }
+
+  function pdfEscape(value) {
+    return String(value || "").replace(/\\/g, "\\\\").replace(/\(/g, "\\(").replace(/\)/g, "\\)");
   }
 
   function buildPdf(jpegBytes, pixelW, pixelH, links) {
@@ -1160,7 +1144,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
         "<< /Type /Annot /Subtype /Link /Rect [" +
           rect +
           "] /Border [0 0 0] /F 4 /A << /Type /Action /S /URI /URI (" +
-          FARM_URL +
+          pdfEscape(link.href || TOOL_URL) +
           ") >> >>"
       );
     });
@@ -1211,7 +1195,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
         var canvas = $("shareCanvas");
         var pdf = buildPdf(jpeg, canvas.width, canvas.height, lastLinks);
         saveBlob(new Blob([pdf], { type: "application/pdf" }), filename("pdf"));
-        setStatus("PDF saved. The farm URL and QR code are clickable.");
+        setStatus("PDF saved. The Horn Predictor link and QR code are clickable.");
       })
       .catch(function (err) {
         setStatus(err.message);
@@ -1255,15 +1239,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       $("shareTtt").value = seeded.tttDisplay || String(seeded.ttt || "");
       setShareSex(seeded.sex, true);
     }
-    loadCatalog()
-      .then(function () {
-        ensureSpotlight(value("cardName"));
-        return redraw();
-      })
-      .catch(function () {
-        setStatus("The herd spotlight photos didn't load. The card will still export.");
-        return redraw();
-      });
+    redraw();
   }
 
   function closeShare() {
@@ -1331,5 +1307,4 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   } else {
     wire();
   }
-  loadCatalog().catch(function () {});
 })();

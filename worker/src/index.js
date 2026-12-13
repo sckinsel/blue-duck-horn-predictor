@@ -74,6 +74,29 @@ function isImageTarget(raw) {
   }
 }
 
+// Hired Hand pages often resolve a ranch logo as http:// even when https works.
+export function upgradeImageUrl(raw) {
+  let url;
+  try {
+    url = new URL(raw);
+  } catch {
+    return String(raw || "");
+  }
+  if (url.protocol !== "http:") return url.toString();
+  url.protocol = "https:";
+  const secure = url.toString();
+  return isImageTarget(secure) ? secure : String(raw || "");
+}
+
+// `?url=` is an animal page. `?image=` and `/image?url=` are a photo or ranch logo.
+export function resolveRequestTarget(requestUrl) {
+  const imageParam = requestUrl.searchParams.get("image");
+  const urlParam = requestUrl.searchParams.get("url");
+  const imageRoute = requestUrl.pathname === "/image" || (!urlParam && Boolean(imageParam));
+  const target = upgradeImageUrl(urlParam || imageParam || "");
+  return { target, imageRoute };
+}
+
 function isBlockedHost(host) {
   if (host === "localhost" || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal")) {
     return true;
@@ -146,8 +169,9 @@ export default {
     }
 
     const requestUrl = new URL(request.url);
-    const target = requestUrl.searchParams.get("url");
-    const imageRoute = requestUrl.pathname === "/image";
+    const resolved = resolveRequestTarget(requestUrl);
+    const target = resolved.target;
+    const imageRoute = resolved.imageRoute;
     if (!target) {
       return json(400, {
         error: "Pass a public Hired Hand url. Example: /?url=https://www.blueduckfarmtx.com/Default.aspx?AnimalID=…",
