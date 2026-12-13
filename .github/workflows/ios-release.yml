@@ -7,6 +7,10 @@ on:
         description: Archive and upload to App Store Connect when the API key secrets are set
         type: boolean
         default: true
+      capture_screenshots:
+        description: Capture App Store simulator screenshots
+        type: boolean
+        default: false
       build_number:
         description: CURRENT_PROJECT_VERSION. Leave blank to use the GitHub run number.
         type: string
@@ -77,6 +81,7 @@ jobs:
             CODE_SIGN_IDENTITY=""
 
       - name: App Store screenshots
+        if: inputs.capture_screenshots
         run: |
           shopt -s nullglob
           apps=(build/DerivedData/Build/Products/*iphonesimulator*/BlueDuckHornPredictor.app)
@@ -87,6 +92,7 @@ jobs:
           bash .github/scripts/capture_app_store_screenshots.sh "${apps[0]}" build/app-store-screenshots
 
       - name: Upload screenshot artifact
+        if: inputs.capture_screenshots
         uses: actions/upload-artifact@v4
         with:
           name: app-store-screenshots
@@ -146,139 +152,6 @@ jobs:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
         run: |
           if [[ -n "${ASC_KEY_ID:-}" ]]; then
-            rm -f "/tmp/AuthKey_${ASC_KEY_
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+            rm -f "/tmp/AuthKey_${ASC_KEY_ID}.p8"
+          fi
+          rm -f /tmp/AuthKey_*.p8 || true
