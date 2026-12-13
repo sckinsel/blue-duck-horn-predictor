@@ -430,6 +430,8 @@
     @media(max-width:860px){.share-layout{grid-template-columns:1fr}.share-preview{order:-1}}
     .share-tools h3{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;margin:14px 0 8px}
     .share-tools label{display:block;margin-top:8px}
+    label:has(.optional){white-space:nowrap}
+    label .optional{display:inline;margin-left:.4em;font-size:.85em;font-weight:500;letter-spacing:.01em;text-transform:none;color:var(--gray-500);white-space:nowrap}
     .share-dialog input[type=text],.share-dialog input[type=url],.share-dialog input[type=date],.share-dialog input[type=number]{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;height:48px;padding:0 14px;border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-size:1rem;line-height:1.2;-webkit-appearance:none;appearance:none}
     .share-dialog input[type=file]{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;font:inherit;-webkit-appearance:auto;appearance:auto}
     .share-dialog textarea{min-height:88px;resize:vertical}
@@ -573,7 +575,7 @@
       </div>
 
       <div style="margin-top: 28px;">
-        <div class="card-title" style="font-size: 0.95rem; margin-bottom: 12px;">Growth Milestone Projection</div>
+        <div class="card-title" style="font-size: 0.95rem; margin-bottom: 12px;">Milestones</div>
         <table class="milestone-table">
           <thead>
             <tr>
@@ -610,13 +612,13 @@
       <p class="share-lead">Paste the animal’s Hired Hand link. The card fills in from that page.</p>
       <div class="share-layout">
         <div class="share-tools">
-          <label for="hhLink">Hired Hand animal link</label>
+          <label for="hhLink">Hired Hand animal link <span class="optional">(optional)</span></label>
           <div class="hh-row">
             <input id="hhLink" type="url" placeholder="https://…/Default.aspx?AnimalID=…" autocomplete="off" />
             <button type="button" class="share-mini" id="hhLoad">Load</button>
           </div>
           <p class="share-status" id="shareStatus" role="status"></p>
-          <label for="cardName">Animal name</label>
+          <label for="cardName">Animal name <span class="optional">(optional)</span></label>
           <input id="cardName" type="text" autocomplete="off" />
           <div class="form-grid" style="margin-top: 12px;">
             <div class="form-group">

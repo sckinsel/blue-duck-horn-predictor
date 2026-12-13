@@ -64,35 +64,28 @@ extension View {
     }
 }
 
-struct SectionTitle: View {
-    let index: String
-    let title: String
-
-    var body: some View {
-        HStack(spacing: 10) {
-            Text(index)
-                .font(.subheadline.weight(.bold))
-                .foregroundStyle(FarmTheme.brassSoft)
-                .frame(width: 30, height: 30)
-                .background(Circle().fill(FarmTheme.navy))
-                .overlay(Circle().stroke(FarmTheme.brass.opacity(0.35), lineWidth: 3))
-            Text(title)
-                .font(.system(.title3, design: .serif).weight(.semibold))
-                .foregroundStyle(FarmTheme.navy)
-            Spacer(minLength: 0)
-        }
-    }
-}
-
 struct FieldLabel: View {
     let text: String
+    var optional: Bool = false
 
     var body: some View {
-        Text(text)
-            .font(.caption.weight(.semibold))
-            .tracking(1.1)
-            .foregroundStyle(FarmTheme.navy)
-            .frame(maxWidth: .infinity, alignment: .leading)
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(text)
+                .font(.caption.weight(.semibold))
+                .tracking(1.1)
+                .foregroundStyle(FarmTheme.navy)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+            if optional {
+                Text("(optional)")
+                    .font(.caption2.weight(.medium))
+                    .foregroundStyle(FarmTheme.muted)
+                    .lineLimit(1)
+                    .fixedSize(horizontal: true, vertical: false)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .combine)
     }
 }
 
@@ -106,9 +99,11 @@ struct FarmHeader: View {
                 .accessibilityLabel("Blue Duck Farm")
             BrassRule()
             Text("Horn Prediction Tool")
-                .font(.system(.largeTitle, design: .serif).weight(.bold))
+                .font(.custom("Rye", size: 22))
                 .foregroundStyle(Color.white)
                 .multilineTextAlignment(.center)
+                .lineLimit(2)
+                .minimumScaleFactor(0.7)
         }
         .frame(maxWidth: .infinity)
         .padding(.top, 8)
