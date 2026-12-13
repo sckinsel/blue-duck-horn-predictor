@@ -480,6 +480,23 @@
     return /logo|brand/.test(path);
   }
 
+  // Navbar alts are often "Ranch Name logo". That word is alt text, not the name.
+  function cleanRanchName(name) {
+    var text = stripTags(name).replace(/\s+/g, " ").trim();
+    text = text.replace(/\blogo\b\s*$/i, "").replace(/[\s\-–—:|]+$/g, "").trim();
+    if (/^logo$/i.test(text)) return "";
+    return text;
+  }
+
+  function secureAssetUrl(absolute) {
+    if (absolute.protocol === "http:") {
+      var copy = new URL(absolute.toString());
+      copy.protocol = "https:";
+      return copy.toString();
+    }
+    return absolute.toString();
+  }
+
   function ranchBrand(html, pageUrl) {
     var source = String(html || "");
     var base = pageUrl || FARM;
@@ -497,8 +514,8 @@
         return false;
       }
       if (!isRanchLogoPath(absolute.pathname)) return false;
-      if (!chosen) chosen = absolute.toString();
-      if (preferName && !ranchName) ranchName = attr(tag, "alt");
+      if (!chosen) chosen = secureAssetUrl(absolute);
+      if (preferName && !ranchName) ranchName = cleanRanchName(attr(tag, "alt"));
       return true;
     }
     var nav = source.match(/<a\b[^>]*class="[^"]*navbar-brand[^"]*"[^>]*>[\s\S]*?<img\b[^>]*>/i);
@@ -514,8 +531,8 @@
       }
     }
     if (!ranchName) {
-      var title = source.match(/<title>([^<|]+)/i);
-      ranchName = title ? stripTags(title[1]) : "";
+      var title = source.match(/<title>([^<|]*)/i);
+      ranchName = title ? cleanRanchName(title[1]) : "";
     }
     return { ranchName: ranchName, ranchLogoUrl: chosen };
   }

@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isAllowedTarget } from "./src/index.js";
+import { isAllowedTarget, resolveRequestTarget, upgradeImageUrl } from "./src/index.js";
 
 test("allows public Hired Hand pages and photos", () => {
   assert.equal(
@@ -23,6 +23,26 @@ test("allows public Hired Hand pages and photos", () => {
     isAllowedTarget("https://otherranch.example/PrinterFriendlyAnimalDetails.aspx?AnimalID=12345"),
     true
   );
+});
+
+test("upgrades an http ranch logo and accepts ?image=", () => {
+  const httpLogo = "http://www.3jtexaslonghorns.com/Sites/883/Skins/images/logo.png";
+  const httpsLogo = "https://www.3jtexaslonghorns.com/Sites/883/Skins/images/logo.png";
+  assert.equal(upgradeImageUrl(httpLogo), httpsLogo);
+  assert.equal(isAllowedTarget(httpsLogo), true);
+  assert.equal(isAllowedTarget(httpLogo), false);
+
+  const fromImage = resolveRequestTarget(new URL("https://proxy.example/?image=" + encodeURIComponent(httpLogo)));
+  assert.equal(fromImage.imageRoute, true);
+  assert.equal(fromImage.target, httpsLogo);
+
+  const fromImagePath = resolveRequestTarget(new URL("https://proxy.example/image?url=" + encodeURIComponent(httpLogo)));
+  assert.equal(fromImagePath.imageRoute, true);
+  assert.equal(fromImagePath.target, httpsLogo);
+
+  const page = resolveRequestTarget(new URL("https://proxy.example/?url=" + encodeURIComponent("https://www.blueduckfarmtx.com/Cows")));
+  assert.equal(page.imageRoute, false);
+  assert.equal(page.target, "https://www.blueduckfarmtx.com/Cows");
 });
 
 test("rejects open-proxy and private targets", () => {

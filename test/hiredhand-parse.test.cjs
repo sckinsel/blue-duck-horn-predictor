@@ -80,6 +80,22 @@ test("parses a Hired Hand animal page", () => {
   assert.equal(animal.latestTtt.date, "2026-11-30");
 });
 
+test("ranch logo alt text is not used as the ranch name", () => {
+  const html = `
+    <title>3J Texas Longhorns</title>
+    <a class="navbar-brand logo" href="/">
+      <img src="/Sites/883/Skins/images/logo.png" alt="3J Texas Longhorns logo" width="220" height="57">
+    </a>
+    <h2 class="PageHeadingTitle">3J Hello Foxy Roxy</h2>
+  `;
+  const page = "http://www.3jtexaslonghorns.com/Default.aspx?AnimalID=1&Name=HelloFoxyRoxy";
+  const payload = parse.animalPayload(html, page);
+  assert.equal(payload.name, "3J Hello Foxy Roxy");
+  assert.equal(payload.ranchName, "3J Texas Longhorns");
+  assert.equal(payload.ranchLogoUrl, "https://www.3jtexaslonghorns.com/Sites/883/Skins/images/logo.png");
+  assert.equal(payload.ranchName.toLowerCase().includes("logo"), false);
+});
+
 test("name search ignores emoji, case, and spacing", () => {
   assert.equal(parse.matchesQuery("🥃 DH WHISKEY GIRL", "whiskey"), true);
   assert.equal(parse.matchesQuery("TT Jaguar Laura", "jaguar laura"), true);
