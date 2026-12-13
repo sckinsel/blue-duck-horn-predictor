@@ -192,48 +192,31 @@ struct PredictView: View {
     }
 
     private var linkField: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 8) {
             FieldLabel(text: "HIRED HAND LINK")
-            HStack(alignment: .center, spacing: 8) {
-                TextField("https://…/Default.aspx?AnimalID=…", text: $hiredHandLink)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .keyboardType(.URL)
-                    .textContentType(.URL)
-                    .focused($focusedField, equals: .link)
-                    .padding(12)
-                    .background(fieldBackground)
-                    .overlay(fieldStroke(focused: focusedField == .link))
-                    .layoutPriority(1)
-                    .accessibilityLabel("Hired Hand animal link")
-                Button {
-                    focusedField = nil
-                    Task { await importHiredHand() }
-                } label: {
-                    Text("Load")
-                        .font(.subheadline.weight(.heavy))
-                        .textCase(.uppercase)
-                        .tracking(0.4)
-                        .foregroundStyle(FarmTheme.navy)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 12)
-                        .background(
-                            LinearGradient(
-                                colors: [FarmTheme.brassBright, FarmTheme.brassDeep],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            )
-                        )
-                        .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
-                }
-                .buttonStyle(.plain)
-                .disabled(importingLink || hiredHandLink.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                .opacity(importingLink || hiredHandLink.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty ? 0.45 : 1)
-                .accessibilityLabel("Load Hired Hand animal")
+            TextField("https://…/Default.aspx?AnimalID=…", text: $hiredHandLink)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .keyboardType(.URL)
+                .textContentType(.URL)
+                .focused($focusedField, equals: .link)
+                .padding(12)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .background(fieldBackground)
+                .overlay(fieldStroke(focused: focusedField == .link))
+                .accessibilityLabel("Hired Hand animal link")
+            BrassButton(title: importingLink ? "Loading…" : "Load Animal") {
+                focusedField = nil
+                Task { await importHiredHand() }
             }
-            Text("Optional. Fills the name and the latest tape.")
+            .fixedSize(horizontal: false, vertical: true)
+            .disabled(importingLink || linkIsEmpty)
+            .opacity(importingLink || linkIsEmpty ? 0.45 : 1)
+            .accessibilityLabel("Load Hired Hand animal")
+            Text("Optional. Fills the name, date of birth, and the latest tape.")
                 .font(.caption)
                 .foregroundStyle(FarmTheme.muted)
+                .fixedSize(horizontal: false, vertical: true)
             if let linkNote {
                 Text(linkNote.text)
                     .font(.footnote)
@@ -241,6 +224,10 @@ struct PredictView: View {
                     .fixedSize(horizontal: false, vertical: true)
             }
         }
+    }
+
+    private var linkIsEmpty: Bool {
+        hiredHandLink.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
     }
 
     private var fieldBackground: some View {
@@ -432,24 +419,27 @@ struct PredictView: View {
     }
 
     private func applyImported(_ animal: HiredHandAnimal, link: String, replaceMeasurement: Bool) {
-        if let name = animal.name {
-            animalName = name
-        } else if shareName.isEmpty, let fromLink = HiredHandImport.name(in: link) {
-            animalName = fromLink
-        }
-        guard replaceMeasurement else { return }
-        if let sex = animal.sex {
-            self.sex = sex
-        }
-        if let birth = animal.birth, let date = pickerDate(birth) {
+        let draft = HiredHandImport.applying(
+            animal,
+            link: link,
+            to: HiredHandDraft(
+                name: animalName,
+                sex: sex,
+                birth: birth,
+                measurementDate: measured,
+                tipText: tipText
+            ),
+            replaceMeasurement: replaceMeasurement
+        )
+        animalName = draft.name
+        sex = draft.sex
+        if let date = pickerDate(draft.birth) {
             birthDate = date
         }
-        if let measured = animal.measurementDate, let date = pickerDate(measured) {
+        if let date = pickerDate(draft.measurementDate) {
             measurementDate = date
         }
-        if let inches = animal.tipToTip {
-            tipText = JSNumberFormat.formatInches(inches)
-        }
+        tipText = draft.tipText
     }
 
     private func pickerDate(_ day: CivilDate) -> Date? {

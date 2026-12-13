@@ -94,7 +94,7 @@ Already set, for Debug and Release, on the project and on both targets:
 - Shared scheme `BlueDuckHornPredictor` at `xcshareddata/xcschemes/BlueDuckHornPredictor.xcscheme`
 - Deployment target iOS 17.0, iPhone and iPad, portrait on iPhone
 - Display name Horn Predictor
-- Version 1.0 (2). Build 1 is already on App Store Connect. The iOS Release workflow archives `CURRENT_PROJECT_VERSION` from this project unless the workflow input overrides it, so the next upload is build 2. Marketing version stays 1.0.
+- Version 1.0 (3). The iOS Release workflow archives `CURRENT_PROJECT_VERSION` from this project unless the workflow input overrides it, so the next upload is build 3. Marketing version stays 1.0.
 
 Xcode Cloud: point the workflow at that project and the shared scheme `BlueDuckHornPredictor`. Archive uses the Release configuration. Signing is automatic for team `XJCQ5A95MQ`, so the workflow does not need a manual signing override. The App ID `com.blueduckfarmtx.hornpredictor` has to exist on that Apple Developer team before the first upload.
 
