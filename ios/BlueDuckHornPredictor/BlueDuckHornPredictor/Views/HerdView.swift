@@ -42,15 +42,10 @@ struct HerdView: View {
 
     private var emptyState: some View {
         VStack(spacing: 16) {
-            Image("LogoCream")
-                .resizable()
-                .scaledToFit()
-                .frame(width: 180)
-                .accessibilityHidden(true)
             Text("No animals saved yet")
                 .font(.system(.title2, design: .serif).weight(.semibold))
                 .foregroundStyle(FarmTheme.cream)
-            Text("A saved animal keeps its sex, date of birth, and every dated tape on this device.")
+            Text("A saved animal keeps its name, sex, date of birth, and every dated tape on this device.")
                 .font(.subheadline)
                 .foregroundStyle(FarmTheme.brassSoft)
                 .multilineTextAlignment(.center)

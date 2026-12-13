@@ -117,6 +117,11 @@
 			fileRef = C4A08A1B23C479F5271001F8 /* BlueDuckHornPredictor/Views/PredictView.swift */;
 		};
 
+		329A2229EE974C15B2F70957 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = F36BA673747AA706DE47C8B9 /* BlueDuckHornPredictorTests/HiredHandImportTests.swift */;
+		};
+
 		335BBA2CD1F00A2B30261BD5 /* PBXFrameworksBuildPhase */ = {
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
@@ -168,7 +173,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -267,6 +272,7 @@
 			children = (
 				D5FE85CA4BF3D9A365F72F6F,
 				6B6502E569235571B06A1E22,
+				AAC5AAB00E400D54C3D998D8,
 				D535164982785FA5C3807546,
 			);
 			name = Model;
@@ -296,6 +302,7 @@
 				C9A1B779A9C96DDEB06FDAAB,
 				2279EAEAE8D090D9B728A166,
 				DA6169B1749EE0659FC4ABAF,
+				FFAEF76801384327F8A03EFC,
 				64324BE0E8F14BE01DD042C1,
 				97D17D3DF6D8E7AE2877AEC9,
 				FDD62B1CD4B155E8B140D594,
@@ -355,6 +362,7 @@
 			files = (
 				24DADFC234B81EF43BB77ED3,
 				8866ECEA00FEEBEE8840A905,
+				329A2229EE974C15B2F70957,
 				E9E6EC3E440E20ED0221E597,
 				B8E1FBBA43F9C5F50804EA52,
 				B7C8C069F5ACDF0CB21D4BEB,
@@ -432,6 +440,13 @@
 			fileRef = 942FC914102EF4A617ECCBBB /* BlueDuckHornPredictor/Views/Components.swift */;
 		};
 
+		AAC5AAB00E400D54C3D998D8 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HiredHandImport.swift;
+			sourceTree = "<group>";
+		};
+
 		AB4CB2B798B565D1CDB1AFAB /* PBXBuildFile */ = {
 			isa = PBXBuildFile;
 			fileRef = BA7E4BC78365D534694C3E62 /* BlueDuckHornPredictor/Views/HerdView.swift */;
@@ -467,7 +482,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -620,6 +635,7 @@
 			children = (
 				41DAF02471BF26C56D208428,
 				BD0D8F3966CA281B9E335F2D,
+				F36BA673747AA706DE47C8B9,
 				BD536DDF97FFA8C621FF1F89,
 				C2E5229D8E8C324DB21A653F,
 				25599653996EDA48E6BDBC5B,
@@ -645,7 +661,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -735,7 +751,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -783,6 +799,13 @@
 			name = Release;
 		};
 
+		F36BA673747AA706DE47C8B9 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = sourcecode.swift;
+			path = HiredHandImportTests.swift;
+			sourceTree = "<group>";
+		};
+
 		F49B4B598E9C268831E0E54E /* PBXResourcesBuildPhase */ = {
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -806,6 +829,11 @@
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
+		};
+
+		FFAEF76801384327F8A03EFC /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = AAC5AAB00E400D54C3D998D8 /* BlueDuckHornPredictor/Model/HiredHandImport.swift */;
 		};
 	};
 	rootObject = 2960E397142664163425DB4C /* Project object */;

@@ -50,7 +50,8 @@ struct MethodologyView: View {
                         }
 
                         card("On this device") {
-                            Text("The herd is saved only on this iPhone or iPad. The app does not have an account, does not use the network to calculate or store animals, and does not collect analytics. Sharing a card uses the system share sheet, and only if you tap Share.")
+                            Text("The herd is saved only on this iPhone or iPad. The projection is calculated on the device. The app does not have an account and does not collect analytics. Sharing a card uses the system share sheet, and only if you tap Share.")
+                            Text("Pasting a Hired Hand link and tapping Load sends that address to the Blue Duck reader so the name and the latest tape can fill in. That lookup is not stored. The herd file still stays on this device.")
                             Text("Deleting the app deletes the saved herd with it.")
                         }
 

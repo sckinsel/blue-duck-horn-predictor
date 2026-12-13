@@ -23,7 +23,9 @@ def xid(name: str) -> str:
 def q(value: str) -> str:
     if value == "":
         return '""'
-    if value.startswith("-") or any(ch in value for ch in ' $/,()@"'):
+    # Quote `+`, `=`, and embedded `-`. Unquoted DEBUG=1, gnu++20, and
+    # dwarf-with-dsym break Xcode's project parser.
+    if value.startswith("-") or any(ch in value for ch in ' $/,()@"+=-'):
         escaped = value.replace("\\", "\\\\").replace('"', '\\"')
         return f'"{escaped}"'
     return value
@@ -323,7 +325,7 @@ def main() -> None:
         ("ASSETCATALOG_COMPILER_APPICON_NAME", "AppIcon"),
         ("ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME", "AccentColor"),
         ("CODE_SIGN_STYLE", "Automatic"),
-        ("CURRENT_PROJECT_VERSION", "1"),
+        ("CURRENT_PROJECT_VERSION", "2"),
         ("DEVELOPMENT_TEAM", TEAM),
         ("ENABLE_PREVIEWS", "YES"),
         ("GENERATE_INFOPLIST_FILE", "NO"),
@@ -348,7 +350,7 @@ def main() -> None:
     test_common = [
         ("BUNDLE_LOADER", "$(TEST_HOST)"),
         ("CODE_SIGN_STYLE", "Automatic"),
-        ("CURRENT_PROJECT_VERSION", "1"),
+        ("CURRENT_PROJECT_VERSION", "2"),
         ("DEVELOPMENT_TEAM", TEAM),
         ("GENERATE_INFOPLIST_FILE", "YES"),
         ("IPHONEOS_DEPLOYMENT_TARGET", "17.0"),
