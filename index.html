@@ -116,20 +116,22 @@
     /* Form */
     .form-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       gap: 16px;
     }
 
     @media (max-width: 560px) {
       .form-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
-    .form-group {
+    .form-group,
+    .field {
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .form-group.full {
@@ -146,12 +148,21 @@
 
     input[type="date"],
     input[type="number"] {
-      padding: 12px 14px;
+      box-sizing: border-box;
+      display: block;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      height: 48px;
+      padding: 0 14px;
       border: 1.5px solid var(--gray-200);
       border-radius: 10px;
       font-size: 1rem;
+      line-height: 1.2;
       color: var(--navy);
       background: var(--gray-100);
+      -webkit-appearance: none;
+      appearance: none;
       transition: border-color 0.2s, background 0.2s;
     }
 
@@ -398,9 +409,10 @@
     .card-title{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem}
     .card-title span{font-family:'Inter',sans-serif;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold-soft);box-shadow:0 0 0 3px rgba(200,155,60,.28)}
     label{color:var(--navy);letter-spacing:.07em}
-    input[type=date],input[type=number],input[type=text],input[type=url]{background:#fbfaf6;border-color:var(--gray-200);width:100%;padding:12px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:1rem;color:var(--navy)}
+    input[type=date],input[type=number],input[type=text],input[type=url]{box-sizing:border-box;display:block;background:#fbfaf6;border-color:var(--gray-200);width:100%;max-width:100%;min-width:0;height:48px;padding:0 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:1rem;line-height:1.2;color:var(--navy);-webkit-appearance:none;appearance:none}
     .hh-row{display:flex;gap:8px;margin:8px 0 4px}
-    .hh-row input{flex:1}
+    .hh-row > *,.share-row > *{min-width:0}
+    .hh-row input{flex:1;min-width:0;max-width:100%}
     .hh-row .share-mini{white-space:nowrap}
     .ped-grid{margin-top:16px}
     .quiet-file{display:block;margin-top:14px;font-size:.82rem;color:var(--gray-500);font-weight:600}
@@ -432,10 +444,11 @@
     @media(max-width:860px){.share-layout{grid-template-columns:1fr}.share-preview{order:-1}}
     .share-tools h3{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;margin:14px 0 8px}
     .share-tools label{display:block;margin-top:8px}
-    .share-dialog input[type=text],.share-dialog input[type=url],.share-dialog input[type=date],.share-dialog input[type=number],.share-dialog input[type=file]{width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;color:var(--navy);font:inherit}
+    .share-dialog input[type=text],.share-dialog input[type=url],.share-dialog input[type=date],.share-dialog input[type=number]{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;height:48px;padding:0 14px;border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;color:var(--navy);font:inherit;font-size:1rem;line-height:1.2;-webkit-appearance:none;appearance:none}
+    .share-dialog input[type=file]{box-sizing:border-box;display:block;width:100%;max-width:100%;min-width:0;font:inherit;-webkit-appearance:auto;appearance:auto}
     .share-dialog textarea{min-height:88px;resize:vertical}
     .share-row{display:flex;gap:8px;margin-top:8px}
-    .share-row input{flex:1}
+    .share-row input{flex:1;min-width:0;max-width:100%}
     .share-mini,.share-gold{border:0;border-radius:10px;padding:10px 12px;font-weight:800;cursor:pointer;font-family:Inter,"Segoe UI",sans-serif}
     .share-mini{background:var(--navy);color:var(--cream)}
     .share-gold{background:linear-gradient(135deg,#d6aa4a,#b9892c);color:var(--navy);letter-spacing:.03em;text-transform:uppercase}
@@ -443,7 +456,8 @@
     .photo-drop.dragover{background:rgba(200,155,60,.16)}
     .photo-drop p{font-size:.84rem;color:var(--gray-700);margin-bottom:8px}
     .photo-drop input[type=file]{font-size:.85rem}
-    .ped-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .ped-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+    .ped-grid > *{min-width:0}
     .share-hint,.share-status{font-size:.82rem;color:var(--gray-700);line-height:1.45}
     .share-status{min-height:1.2em;margin-top:8px}
     .share-proxy{margin-top:12px;background:#fff;border-radius:12px;padding:8px 12px}
@@ -452,6 +466,46 @@
     .share-actions button{flex:1;min-width:120px}
     #shareCanvas{width:100%;height:auto;border-radius:14px;background:#0e1f38;box-shadow:0 16px 30px rgba(14,31,56,.25)}
     #applyHerd[hidden],#nativeShare[hidden]{display:none}
+
+    /* Safari / iOS date controls use a large intrinsic min-width and ignore
+       the grid track unless the track and the control can both shrink. */
+    .form-grid > *,
+    .field {
+      min-width: 0;
+    }
+
+    .form-grid input,
+    .field input,
+    .share-dialog input[type="date"] {
+      box-sizing: border-box;
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      display: block;
+      height: 48px;
+      padding: 0 14px;
+      font-size: 1rem;
+      line-height: 1.2;
+      -webkit-appearance: none;
+      appearance: none;
+    }
+
+    .form-grid input[type="date"]::-webkit-datetime-edit,
+    .field input[type="date"]::-webkit-datetime-edit,
+    .share-dialog input[type="date"]::-webkit-datetime-edit {
+      display: inline-flex;
+      align-items: center;
+      padding: 0;
+      line-height: 1.2;
+      color: inherit;
+    }
+
+    .form-grid input[type="date"]::-webkit-date-and-time-value,
+    .field input[type="date"]::-webkit-date-and-time-value,
+    .share-dialog input[type="date"]::-webkit-date-and-time-value {
+      text-align: left;
+      min-height: 1.2em;
+    }
 
   </style>
 </head>
@@ -687,6 +741,15 @@
       return `${y} yr ${m} mo`;
     }
 
+    // Local calendar day. toISOString() is UTC and is already the next day
+    // in the evening across the US.
+    function localISODate(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return y + "-" + m + "-" + day;
+    }
+
     // Linear interpolation between milestones
     function getPercentAtAge(sex, ageMonths) {
       const ms = GROWTH_MODELS[sex].milestones;
@@ -721,9 +784,8 @@
       document.getElementById("btnCow").classList.remove("active");
     });
 
-    // Default dates for convenience
-    const today = new Date().toISOString().slice(0, 10);
-    document.getElementById("measDate").value = today;
+    // Default the measurement date to the user's local calendar day.
+    document.getElementById("measDate").value = localISODate(new Date());
 
     // -------------------------------------------------
     // Predict
