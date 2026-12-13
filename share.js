@@ -1,7 +1,7 @@
 /* Share card: prediction, Hired Hand photo and pedigree, Blue Duck branding.
    Drop the deployed worker origin here after `npx wrangler deploy` from worker/.
    No trailing slash. Example: "https://blue-duck-hiredhand-proxy.example.workers.dev" */
-var DEFAULT_PROXY_URL = "";
+var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
 
 (function () {
   var parse = window.HiredHandParse;
@@ -19,6 +19,10 @@ var DEFAULT_PROXY_URL = "";
     ink: "#0e1f38",
     muted: "#6b6a66",
   };
+  var shareSex = "cow";
+  var ranchNameText = "";
+  var ranchLogoUrl = "";
+  var ranchLogoImage = null;
   var catalog = { animals: [] };
   var catalogReady = null;
   var currentParsed = null;
@@ -178,7 +182,7 @@ var DEFAULT_PROXY_URL = "";
     return {
       name: value("cardName") || parsed.name || "",
       sexLabel: parsed.sexLabel || "",
-      dobDisplay: parsed.dobDisplay || "",
+      dobDisplay: prettyDate(value("shareDob")) || parsed.dobDisplay || "",
       sire: value("pedSire"),
       dam: value("pedDam"),
       pgs: value("pedPgs"),
@@ -279,29 +283,44 @@ var DEFAULT_PROXY_URL = "";
           }],
           showGreats: false,
         };
-        if (data.dob) $("dob").value = data.dob;
-        if (data.sex === "cow" || data.sex === "bull") {
-          $(data.sex === "bull" ? "btnBull" : "btnCow").click();
+        var ran = window.BlueDuckPrediction;
+        var hasRun = Boolean(ran && ran.dob && ran.measDate && Number(ran.ttt) >= 5);
+        if (!hasRun) {
+          if (data.dob) $("shareDob").value = data.dob;
+          if (data.latestTttDate) $("shareMeas").value = data.latestTttDate;
+          if (data.latestTtt != null) $("shareTtt").value = String(data.latestTtt);
+          if (data.sex === "cow" || data.sex === "bull") setShareSex(data.sex, true);
         }
-        var tape = data.latestTtt == null ? null : Number(data.latestTtt);
-        var canPredict = Boolean(data.dob && data.latestTttDate && tape >= 5);
-        if (canPredict) {
-          $("measDate").value = data.latestTttDate;
-          $("ttt").value = String(tape);
-          $("predictBtn").click();
+        ranchNameText = data.ranchName || "";
+        ranchLogoUrl = data.ranchLogoUrl || "";
+        ranchLogoImage = null;
+        var hhInches = data.latestTtt == null ? null : Number(data.latestTtt);
+        var apply = $("applyTape");
+        if (apply) {
+          if (hasRun && hhInches >= 5 && data.latestTttDate) {
+            apply.hidden = false;
+            apply.textContent = "Use Hired Hand tape: " + inches(hhInches) + "″ on " + prettyDate(data.latestTttDate);
+            apply.dataset.inches = String(hhInches);
+            apply.dataset.date = data.latestTttDate;
+          } else {
+            apply.hidden = true;
+          }
         }
-        return resolvePhoto({ photoUrl: data.photoUrl || "" }).then(function (img) {
+        return Promise.all([
+          resolvePhoto({ photoUrl: data.photoUrl || "" }),
+          ranchLogoUrl ? loadImage(proxied(ranchLogoUrl), true).then(function (img) {
+            assertClean(img);
+            return img;
+          }).catch(function () { return null; }) : Promise.resolve(null),
+        ]).then(function (images) {
           if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
           uploadedUrl = "";
           if ($("photoFile")) $("photoFile").value = "";
-          subjectPhoto = img;
-          if (!canPredict) {
-            setStatus("Loaded the animal. Enter a tip-to-tip of at least 5 inches, then predict.");
-          } else if (!img) {
-            setStatus("Loaded the last measurement and pedigree. You can replace the photo or edit any field.");
-          } else {
-            setStatus("Loaded the last measurement. Edit it if you want, then predict again.");
-          }
+          subjectPhoto = images[0];
+          ranchLogoImage = images[1];
+          setStatus(hasRun
+            ? "Loaded the animal. The card keeps the measurement you just ran."
+            : "Loaded the animal.");
           return redraw();
         });
       })
@@ -399,8 +418,14 @@ var DEFAULT_PROXY_URL = "";
     var pad = 48;
     var y = 32;
     var boxes = {};
-    boxes.logo = { y: y, h: 210 };
-    y += 218;
+    boxes.logo = { y: y, h: 188 };
+    y += 196;
+    boxes.powered = { y: y, h: 22 };
+    y += 28;
+    if (model.ranchLogo || model.ranchName) {
+      boxes.ranch = { y: y, h: 132 };
+      y += 140;
+    }
     boxes.kicker = { y: y, h: 48 };
     y += 56;
     boxes.name = { y: y, h: 104 };
@@ -456,6 +481,15 @@ var DEFAULT_PROXY_URL = "";
       }
       ctx.drawImage(model.logo, (W - logoW) / 2, boxes.logo.y + (boxes.logo.h - logoH) / 2, logoW, logoH);
     }
+
+    if (boxes.powered) {
+      ctx.fillStyle = C.goldSoft;
+      ctx.font = "700 14px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText("Powered by Blue Duck Farm", W / 2, boxes.powered.y);
+    }
+    if (boxes.ranch) drawRanch(ctx, boxes.ranch, model);
 
     brassRule(ctx, W / 2, boxes.kicker.y + 8, 240);
     ctx.fillStyle = C.goldSoft;
@@ -830,6 +864,52 @@ var DEFAULT_PROXY_URL = "";
     }
   }
 
+  function logoIsLight(img) {
+    var sample = document.createElement("canvas");
+    sample.width = 16;
+    sample.height = 16;
+    var g = sample.getContext("2d", { willReadFrequently: true });
+    g.drawImage(img, 0, 0, 16, 16);
+    var data = g.getImageData(0, 0, 16, 16).data;
+    var light = 0;
+    var opaque = 0;
+    for (var i = 0; i < data.length; i += 4) {
+      if (data[i + 3] < 20) continue;
+      opaque += 1;
+      if ((data[i] + data[i + 1] + data[i + 2]) / 3 > 180) light += 1;
+    }
+    return opaque > 0 && light / opaque > 0.6;
+  }
+
+  function drawRanch(ctx, box, model) {
+    var y = box.y;
+    if (model.ranchLogo) {
+      var light = logoIsLight(model.ranchLogo);
+      var iw = model.ranchLogo.naturalWidth || model.ranchLogo.width;
+      var ih = model.ranchLogo.naturalHeight || model.ranchLogo.height;
+      var scale = Math.min(280 / iw, 86 / ih);
+      var dw = iw * scale;
+      var dh = ih * scale;
+      var x = (CARD_W - dw) / 2;
+      if (!light) {
+        roundRect(ctx, x - 14, y, dw + 28, dh + 16, 12);
+        ctx.fillStyle = C.cream;
+        ctx.fill();
+        ctx.drawImage(model.ranchLogo, x, y + 8, dw, dh);
+      } else {
+        ctx.drawImage(model.ranchLogo, x, y, dw, dh);
+      }
+      y += dh + 10;
+    }
+    if (model.ranchName) {
+      ctx.fillStyle = C.cream;
+      ctx.font = "700 16px Inter, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillText(model.ranchName, CARD_W / 2, y);
+    }
+  }
+
   function saleCaption(animal) {
     if (!animal || !animal.forSale) return "";
     return animal.salePrice ? "For Sale · " + animal.salePrice : "For Sale";
@@ -870,6 +950,8 @@ var DEFAULT_PROXY_URL = "";
       tapes: tapes,
       logo: logoImage,
       qr: qrImage,
+      ranchLogo: ranchLogoImage,
+      ranchName: ranchNameText,
       spotlightImage: spotlightImage,
       spotlightName: spotlightPick ? spotlightPick.name : "",
       spotlightSale: saleCaption(spotlightPick),
@@ -900,12 +982,50 @@ var DEFAULT_PROXY_URL = "";
     canvas.dataset.sale = model.spotlightSale || "";
     canvas.dataset.mature = model.matureText;
     canvas.dataset.sire = model.animal.sire || "";
+    canvas.dataset.ranch = model.ranchName || "";
     return layout;
+  }
+
+  function setShareSex(sex, silent) {
+    shareSex = sex === "bull" ? "bull" : "cow";
+    var cow = $("shareBtnCow");
+    var bull = $("shareBtnBull");
+    if (cow) cow.classList.toggle("active", shareSex === "cow");
+    if (bull) bull.classList.toggle("active", shareSex === "bull");
+    if (!silent) redraw();
+  }
+
+  function modalPrediction() {
+    var horn = window.BlueDuckHorn;
+    var dobStr = value("shareDob");
+    var measStr = value("shareMeas");
+    var tttRaw = value("shareTtt");
+    var ttt = parseFloat(tttRaw);
+    var dob = new Date(dobStr + "T12:00:00");
+    var meas = new Date(measStr + "T12:00:00");
+    if (!(ttt >= 5) || !dobStr || !measStr || isNaN(dob.getTime()) || isNaN(meas.getTime()) || meas < dob) {
+      return window.BlueDuckPrediction;
+    }
+    var ageMo = horn.monthsBetween(dob, meas);
+    var pct = horn.getPercentAtAge(shareSex, ageMo);
+    return {
+      sex: shareSex,
+      sexLabel: horn.GROWTH_MODELS[shareSex].label,
+      dob: dobStr,
+      measDate: measStr,
+      ageMonths: ageMo,
+      ageLabel: horn.formatAge(ageMo),
+      ttt: ttt,
+      tttDisplay: tttRaw,
+      pct: pct,
+      multiplier: 1 / pct,
+      mature: ttt / pct,
+    };
   }
 
   function redraw() {
     var token = ++drawToken;
-    var prediction = window.BlueDuckPrediction;
+    var prediction = modalPrediction();
     if (!prediction) return Promise.resolve();
     ensureSpotlight(value("cardName"));
     var spotPromise = spotlightPick
@@ -1128,6 +1248,13 @@ var DEFAULT_PROXY_URL = "";
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     $("nativeShare").hidden = !navigator.share;
+    if (!value("cardName") && window.BlueDuckPrediction) {
+      var seeded = window.BlueDuckPrediction;
+      $("shareDob").value = seeded.dob || "";
+      $("shareMeas").value = seeded.measDate || "";
+      $("shareTtt").value = seeded.tttDisplay || String(seeded.ttt || "");
+      setShareSex(seeded.sex, true);
+    }
     loadCatalog()
       .then(function () {
         ensureSpotlight(value("cardName"));
@@ -1167,6 +1294,15 @@ var DEFAULT_PROXY_URL = "";
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !$("shareModal").hidden) closeShare();
     });
+    var applyTape = $("applyTape");
+    if (applyTape) {
+      applyTape.addEventListener("click", function () {
+        if (applyTape.dataset.date) $("shareMeas").value = applyTape.dataset.date;
+        if (applyTape.dataset.inches) $("shareTtt").value = applyTape.dataset.inches;
+        setStatus("Using the Hired Hand tape. The card updated.");
+        redraw();
+      });
+    }
     $("hhLoad").addEventListener("click", loadHiredHand);
     $("hhLink").addEventListener("keydown", function (event) {
       if (event.key === "Enter") {
@@ -1177,11 +1313,13 @@ var DEFAULT_PROXY_URL = "";
     $("downloadPng").addEventListener("click", downloadPng);
     $("downloadPdf").addEventListener("click", downloadPdf);
     $("nativeShare").addEventListener("click", nativeShare);
-    ["cardName", "pedSire", "pedDam", "pedPgs", "pedPgd", "pedMgs", "pedMgd"].forEach(function (id) {
+    ["cardName", "pedSire", "pedDam", "pedPgs", "pedPgd", "pedMgs", "pedMgd", "shareDob", "shareMeas", "shareTtt"].forEach(function (id) {
       $(id).addEventListener("input", function () {
         redraw();
       });
     });
+    $("shareBtnCow").addEventListener("click", function () { setShareSex("cow"); });
+    $("shareBtnBull").addEventListener("click", function () { setShareSex("bull"); });
     $("photoFile").addEventListener("change", function () {
       var file = $("photoFile").files && $("photoFile").files[0];
       if (file) usePhotoFile(file);

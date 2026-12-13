@@ -14,6 +14,12 @@ test("allows public Hired Hand pages and photos", () => {
     true
   );
   assert.equal(
+    isAllowedTarget("https://www.blueduckfarmtx.com/Sites/1104/Skins/images/logo.png"),
+    true
+  );
+  assert.equal(isAllowedTarget("https://ranch.example/Sites/12/images/brand.jpg"), true);
+  assert.equal(isAllowedTarget("https://ranch.example/apple-touch-icon.png"), true);
+  assert.equal(
     isAllowedTarget("https://otherranch.example/PrinterFriendlyAnimalDetails.aspx?AnimalID=12345"),
     true
   );
@@ -26,6 +32,7 @@ test("rejects open-proxy and private targets", () => {
   assert.equal(isAllowedTarget("https://localhost/Cows"), false);
   assert.equal(isAllowedTarget("https://evil.example/phish?AnimalID=1"), false);
   assert.equal(isAllowedTarget("https://www.blueduckfarmtx.com/"), false);
+  assert.equal(isAllowedTarget("https://www.blueduckfarmtx.com/secret.png"), false);
   assert.equal(isAllowedTarget("https://media.hiredhandsoftware.com/photos/../secret.txt"), false);
   assert.equal(isAllowedTarget("https://media.hiredhandsoftware.com/other/pic.jpg"), false);
   assert.equal(isAllowedTarget("not a url"), false);

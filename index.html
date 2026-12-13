@@ -432,7 +432,7 @@
     @media(max-width:860px){.share-layout{grid-template-columns:1fr}.share-preview{order:-1}}
     .share-tools h3{font-family:"Playfair Display",Georgia,serif;font-size:1.05rem;margin:14px 0 8px}
     .share-tools label{display:block;margin-top:8px}
-    .share-dialog input[type=text],.share-dialog input[type=url],.share-dialog textarea,.share-dialog input[type=file]{width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;color:var(--navy);font:inherit}
+    .share-dialog input[type=text],.share-dialog input[type=url],.share-dialog input[type=date],.share-dialog input[type=number],.share-dialog input[type=file]{width:100%;padding:10px 12px;border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;color:var(--navy);font:inherit}
     .share-dialog textarea{min-height:88px;resize:vertical}
     .share-row{display:flex;gap:8px;margin-top:8px}
     .share-row input{flex:1}
@@ -471,18 +471,6 @@
 
     <!-- Input Card -->
     <div class="card">
-      <label for="hhLink">Hired Hand animal link</label>
-      <div class="hh-row">
-        <input id="hhLink" type="url" placeholder="https://…/Default.aspx?AnimalID=…" autocomplete="off" />
-        <button type="button" class="share-mini" id="hhLoad">Load</button>
-      </div>
-      <p class="share-status" id="hhStatus" role="status"></p>
-
-      <div class="form-group" style="margin-bottom: 16px;">
-        <label for="cardName">Animal name</label>
-        <input id="cardName" type="text" autocomplete="off" />
-      </div>
-
       <div class="form-grid">
         <div class="form-group">
           <label for="dob">Date of Birth</label>
@@ -507,17 +495,6 @@
           </div>
         </div>
       </div>
-
-      <div class="ped-grid">
-        <div class="form-group"><label for="pedSire">Sire</label><input id="pedSire" type="text" /></div>
-        <div class="form-group"><label for="pedDam">Dam</label><input id="pedDam" type="text" /></div>
-        <div class="form-group"><label for="pedPgs">PGS</label><input id="pedPgs" type="text" /></div>
-        <div class="form-group"><label for="pedPgd">PGD</label><input id="pedPgd" type="text" /></div>
-        <div class="form-group"><label for="pedMgs">MGS</label><input id="pedMgs" type="text" /></div>
-        <div class="form-group"><label for="pedMgd">MGD</label><input id="pedMgd" type="text" /></div>
-      </div>
-
-      <label class="quiet-file" for="photoFile">Replace photo <input id="photoFile" type="file" accept="image/*" /></label>
 
       <button type="button" class="predict-btn" id="predictBtn">Predict Horn Growth</button>
     </div>
@@ -592,13 +569,59 @@
         <h2 id="shareTitle">Share Card</h2>
         <button type="button" class="share-x" id="shareClose" aria-label="Close">×</button>
       </div>
-      <p class="share-lead">Blue Duck Farm card for this animal.</p>
-      <canvas id="shareCanvas" width="1200" height="1600"></canvas>
-      <p class="share-status" id="shareStatus" role="status"></p>
-      <div class="share-actions">
-        <button type="button" class="share-gold" id="downloadPng">Download PNG</button>
-        <button type="button" class="share-gold" id="downloadPdf">Download PDF</button>
-        <button type="button" class="share-mini" id="nativeShare">Share</button>
+      <p class="share-lead">Paste the animal’s Hired Hand link. The card fills in from that page.</p>
+      <div class="share-layout">
+        <div class="share-tools">
+          <label for="hhLink">Hired Hand animal link</label>
+          <div class="hh-row">
+            <input id="hhLink" type="url" placeholder="https://…/Default.aspx?AnimalID=…" autocomplete="off" />
+            <button type="button" class="share-mini" id="hhLoad">Load</button>
+          </div>
+          <p class="share-status" id="shareStatus" role="status"></p>
+          <label for="cardName">Animal name</label>
+          <input id="cardName" type="text" autocomplete="off" />
+          <div class="form-grid" style="margin-top: 12px;">
+            <div class="form-group">
+              <label for="shareDob">Date of birth</label>
+              <input id="shareDob" type="date" />
+            </div>
+            <div class="form-group">
+              <label for="shareMeas">Measurement date</label>
+              <input id="shareMeas" type="date" />
+            </div>
+            <div class="form-group">
+              <label for="shareTtt">Tip-to-tip (inches)</label>
+              <input id="shareTtt" type="number" min="5" max="150" step="0.125" />
+            </div>
+            <div class="form-group" style="grid-column: 1 / -1;">
+              <button type="button" class="share-mini" id="applyTape" hidden>Use Hired Hand tape</button>
+            </div>
+            <div class="form-group">
+              <label>Sex</label>
+              <div class="sex-toggle">
+                <button type="button" class="sex-btn active" id="shareBtnCow">Cow</button>
+                <button type="button" class="sex-btn" id="shareBtnBull">Bull</button>
+              </div>
+            </div>
+          </div>
+          <div class="ped-grid">
+            <div><label for="pedSire">Sire</label><input id="pedSire" type="text" /></div>
+            <div><label for="pedDam">Dam</label><input id="pedDam" type="text" /></div>
+            <div><label for="pedPgs">PGS</label><input id="pedPgs" type="text" /></div>
+            <div><label for="pedPgd">PGD</label><input id="pedPgd" type="text" /></div>
+            <div><label for="pedMgs">MGS</label><input id="pedMgs" type="text" /></div>
+            <div><label for="pedMgd">MGD</label><input id="pedMgd" type="text" /></div>
+          </div>
+          <label class="quiet-file" for="photoFile">Replace photo <input id="photoFile" type="file" accept="image/*" /></label>
+        </div>
+        <div class="share-preview">
+          <canvas id="shareCanvas" width="1200" height="1600"></canvas>
+          <div class="share-actions">
+            <button type="button" class="share-gold" id="downloadPng">Download PNG</button>
+            <button type="button" class="share-gold" id="downloadPdf">Download PDF</button>
+            <button type="button" class="share-mini" id="nativeShare">Share</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>

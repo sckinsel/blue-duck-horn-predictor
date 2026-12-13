@@ -37,6 +37,7 @@ export function isAllowedTarget(raw) {
   if (host === "media.hiredhandsoftware.com" && path.startsWith("/photos/")) {
     return /\.(jpe?g|png|webp|gif)$/.test(path);
   }
+  if (isRanchLogoPath(path)) return true;
 
   if (path === "/sitemap.xml") return true;
 
@@ -51,6 +52,26 @@ export function isAllowedTarget(raw) {
   const segments = path.split("/").filter(Boolean);
   if (segments.length === 1 && LISTINGS.has(segments[0])) return true;
   return false;
+}
+
+function isRanchLogoPath(path) {
+  const value = String(path || "").toLowerCase();
+  if (value.includes("apple-touch-icon")) return true;
+  if (!value.includes("/sites/") || !value.includes("/images/")) return false;
+  return /logo|brand/.test(value);
+}
+
+function isImageTarget(raw) {
+  try {
+    const url = new URL(raw);
+    const path = url.pathname.toLowerCase();
+    if (url.hostname.toLowerCase() === "media.hiredhandsoftware.com" && path.startsWith("/photos/")) {
+      return /\.(jpe?g|png|webp|gif)$/.test(path);
+    }
+    return isRanchLogoPath(path);
+  } catch {
+    return false;
+  }
 }
 
 function isBlockedHost(host) {
@@ -124,15 +145,19 @@ export default {
       return json(405, { error: "This proxy only accepts GET." });
     }
 
-    const target = new URL(request.url).searchParams.get("url");
+    const requestUrl = new URL(request.url);
+    const target = requestUrl.searchParams.get("url");
+    const imageRoute = requestUrl.pathname === "/image";
     if (!target) {
       return json(400, {
         error: "Pass a public Hired Hand url. Example: /?url=https://www.blueduckfarmtx.com/Default.aspx?AnimalID=…",
       });
     }
-    if (!isAllowedTarget(target)) {
+    if (!isAllowedTarget(target) || (imageRoute && !isImageTarget(target))) {
       return json(403, {
-        error: "That URL is not a public Hired Hand animal page, herd listing, sitemap, or photo this proxy will fetch.",
+        error: imageRoute
+          ? "That URL is not a Hired Hand animal photo or ranch logo this proxy will fetch."
+          : "That URL is not a public Hired Hand animal page, herd listing, sitemap, or photo this proxy will fetch.",
       });
     }
 

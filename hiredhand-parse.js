@@ -467,9 +467,63 @@
     return Array.from(byId.values());
   }
 
+  function attr(tag, name) {
+    var match = String(tag || "").match(new RegExp("\\b" + name + "\\s*=\\s*\"([^\"]*)\"", "i"));
+    if (!match) match = String(tag || "").match(new RegExp("\\b" + name + "\\s*=\\s*'([^']*)'", "i"));
+    return match ? decodeEntities(match[1]) : "";
+  }
+
+  function isRanchLogoPath(pathname) {
+    var path = String(pathname || "").toLowerCase();
+    if (path.indexOf("apple-touch-icon") !== -1) return true;
+    if (path.indexOf("/sites/") === -1 || path.indexOf("/images/") === -1) return false;
+    return /logo|brand/.test(path);
+  }
+
+  function ranchBrand(html, pageUrl) {
+    var source = String(html || "");
+    var base = pageUrl || FARM;
+    var tags = source.match(/<img\b[^>]*>/gi) || [];
+    var icons = source.match(/<link\b[^>]*apple-touch-icon[^>]*>/gi) || [];
+    var chosen = "";
+    var ranchName = "";
+    function consider(tag, preferName) {
+      var src = attr(tag, "href") || attr(tag, "src");
+      if (!src) return false;
+      var absolute;
+      try {
+        absolute = new URL(src, base);
+      } catch (err) {
+        return false;
+      }
+      if (!isRanchLogoPath(absolute.pathname)) return false;
+      if (!chosen) chosen = absolute.toString();
+      if (preferName && !ranchName) ranchName = attr(tag, "alt");
+      return true;
+    }
+    var nav = source.match(/<a\b[^>]*class="[^"]*navbar-brand[^"]*"[^>]*>[\s\S]*?<img\b[^>]*>/i);
+    if (nav) consider((nav[0].match(/<img\b[^>]*>/i) || [""])[0], true);
+    if (!chosen) {
+      for (var i = 0; i < tags.length; i += 1) {
+        if (consider(tags[i], true)) break;
+      }
+    }
+    if (!chosen) {
+      for (var j = 0; j < icons.length; j += 1) {
+        if (consider(icons[j], false)) break;
+      }
+    }
+    if (!ranchName) {
+      var title = source.match(/<title>([^<|]+)/i);
+      ranchName = title ? stripTags(title[1]) : "";
+    }
+    return { ranchName: ranchName, ranchLogoUrl: chosen };
+  }
+
   function animalPayload(html, pageUrl) {
     var animal = parseHiredHandHtml(html, pageUrl);
     var tip = animal.latestTtt;
+    var brand = ranchBrand(html, pageUrl);
     return {
       name: animal.name || "",
       dob: animal.dob || "",
@@ -477,6 +531,8 @@
       latestTtt: tip ? tip.inches : null,
       latestTttDate: tip && tip.date ? tip.date : "",
       photoUrl: animal.photoUrl || "",
+      ranchName: brand.ranchName || "",
+      ranchLogoUrl: brand.ranchLogoUrl || "",
       pedigree: {
         sire: animal.sire || "",
         dam: animal.dam || "",
