@@ -467,6 +467,27 @@
     return Array.from(byId.values());
   }
 
+  function animalPayload(html, pageUrl) {
+    var animal = parseHiredHandHtml(html, pageUrl);
+    var tip = animal.latestTtt;
+    return {
+      name: animal.name || "",
+      dob: animal.dob || "",
+      sex: animal.predictorSex || "",
+      latestTtt: tip ? tip.inches : null,
+      latestTttDate: tip && tip.date ? tip.date : "",
+      photoUrl: animal.photoUrl || "",
+      pedigree: {
+        sire: animal.sire || "",
+        dam: animal.dam || "",
+        pgs: animal.pgs || "",
+        pgd: animal.pgd || "",
+        mgs: animal.mgs || "",
+        mgd: animal.mgd || "",
+      },
+    };
+  }
+
   return {
     FARM: FARM,
     searchKey: searchKey,
@@ -479,5 +500,6 @@
     parseSitemapXml: parseSitemapXml,
     parseListingHtml: parseListingHtml,
     mergeAnimals: mergeAnimals,
+    animalPayload: animalPayload,
   };
 });

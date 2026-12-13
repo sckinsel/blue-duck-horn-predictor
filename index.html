@@ -398,7 +398,13 @@
     .card-title{font-family:'Playfair Display',Georgia,serif;font-size:1.2rem}
     .card-title span{font-family:'Inter',sans-serif;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold-soft);box-shadow:0 0 0 3px rgba(200,155,60,.28)}
     label{color:var(--navy);letter-spacing:.07em}
-    input[type=date],input[type=number]{background:#fbfaf6;border-color:var(--gray-200)}
+    input[type=date],input[type=number],input[type=text],input[type=url]{background:#fbfaf6;border-color:var(--gray-200);width:100%;padding:12px 14px;border:1.5px solid var(--gray-200);border-radius:10px;font-size:1rem;color:var(--navy)}
+    .hh-row{display:flex;gap:8px;margin:8px 0 4px}
+    .hh-row input{flex:1}
+    .hh-row .share-mini{white-space:nowrap}
+    .ped-grid{margin-top:16px}
+    .quiet-file{display:block;margin-top:14px;font-size:.82rem;color:var(--gray-500);font-weight:600}
+    .quiet-file input{display:block;margin-top:6px;font-weight:500}
     input:focus{box-shadow:0 0 0 3px rgba(200,155,60,.25)}
     .predict-btn{background:linear-gradient(135deg,#d6aa4a 0%,#b9892c 100%);color:var(--navy);font-weight:800;letter-spacing:.04em;text-transform:uppercase;font-size:.98rem}
     .predict-btn:hover{box-shadow:0 10px 22px rgba(200,155,60,.4)}
@@ -465,6 +471,18 @@
 
     <!-- Input Card -->
     <div class="card">
+      <label for="hhLink">Hired Hand animal link</label>
+      <div class="hh-row">
+        <input id="hhLink" type="url" placeholder="https://…/Default.aspx?AnimalID=…" autocomplete="off" />
+        <button type="button" class="share-mini" id="hhLoad">Load</button>
+      </div>
+      <p class="share-status" id="hhStatus" role="status"></p>
+
+      <div class="form-group" style="margin-bottom: 16px;">
+        <label for="cardName">Animal name</label>
+        <input id="cardName" type="text" autocomplete="off" />
+      </div>
+
       <div class="form-grid">
         <div class="form-group">
           <label for="dob">Date of Birth</label>
@@ -489,6 +507,17 @@
           </div>
         </div>
       </div>
+
+      <div class="ped-grid">
+        <div class="form-group"><label for="pedSire">Sire</label><input id="pedSire" type="text" /></div>
+        <div class="form-group"><label for="pedDam">Dam</label><input id="pedDam" type="text" /></div>
+        <div class="form-group"><label for="pedPgs">PGS</label><input id="pedPgs" type="text" /></div>
+        <div class="form-group"><label for="pedPgd">PGD</label><input id="pedPgd" type="text" /></div>
+        <div class="form-group"><label for="pedMgs">MGS</label><input id="pedMgs" type="text" /></div>
+        <div class="form-group"><label for="pedMgd">MGD</label><input id="pedMgd" type="text" /></div>
+      </div>
+
+      <label class="quiet-file" for="photoFile">Replace photo <input id="photoFile" type="file" accept="image/*" /></label>
 
       <button type="button" class="predict-btn" id="predictBtn">Predict Horn Growth</button>
     </div>
@@ -563,56 +592,13 @@
         <h2 id="shareTitle">Share Card</h2>
         <button type="button" class="share-x" id="shareClose" aria-label="Close">×</button>
       </div>
-      <p class="share-lead">Add this animal’s name, photo, and pedigree. The card carries Blue Duck Farm branding.</p>
-      <div class="share-layout">
-        <div class="share-tools">
-          <label for="cardName">Animal name</label>
-          <input id="cardName" type="text" placeholder="Animal name" autocomplete="off" />
-
-          <h3>Photo</h3>
-          <div id="photoDrop" class="photo-drop">
-            <p>Drop a photo here, or choose one from your library</p>
-            <input id="photoFile" type="file" accept="image/*" />
-          </div>
-          <div class="share-row">
-            <button type="button" class="share-mini" id="clearPhoto">Clear photo</button>
-          </div>
-
-          <h3>Pedigree</h3>
-          <div class="ped-grid">
-            <div><label for="pedSire">Sire</label><input id="pedSire" type="text" /></div>
-            <div><label for="pedDam">Dam</label><input id="pedDam" type="text" /></div>
-            <div><label for="pedPgs">PGS</label><input id="pedPgs" type="text" /></div>
-            <div><label for="pedPgd">PGD</label><input id="pedPgd" type="text" /></div>
-            <div><label for="pedMgs">MGS</label><input id="pedMgs" type="text" /></div>
-            <div><label for="pedMgd">MGD</label><input id="pedMgd" type="text" /></div>
-          </div>
-
-          <h3>Hired Hand page</h3>
-          <p class="share-hint">Paste a public animal-page URL or the page text. The name and pedigree fill in immediately. A URL can load live when the Cloudflare Worker proxy is saved.</p>
-          <label for="pagePaste">URL or page text</label>
-          <textarea id="pagePaste" placeholder="https://…/Default.aspx?AnimalID=… or paste the page"></textarea>
-          <div class="share-row">
-            <button type="button" class="share-gold" id="applyHerd" hidden>Use pasted date of birth, sex, and latest tip-to-tip</button>
-          </div>
-          <details class="share-proxy">
-            <summary>Live lookup proxy</summary>
-            <p class="share-hint">GitHub Pages cannot read Hired Hand animal pages or photos. They don’t send Access-Control-Allow-Origin, and a photo drawn from there would block the PNG export. Deploy <code>worker/</code> (<code>npx wrangler deploy</code>), then paste the worker origin here.</p>
-            <label for="proxyEndpoint">Worker URL</label>
-            <input id="proxyEndpoint" type="url" placeholder="https://blue-duck-hiredhand-proxy.example.workers.dev" />
-            <div class="share-row"><button type="button" class="share-mini" id="saveProxy">Save proxy</button></div>
-          </details>
-          <p class="share-status" id="shareStatus" role="status"></p>
-        </div>
-        <div class="share-preview">
-          <canvas id="shareCanvas" width="1200" height="1600"></canvas>
-          <div class="share-actions">
-            <button type="button" class="share-gold" id="downloadPng">Download PNG</button>
-            <button type="button" class="share-gold" id="downloadPdf">Download PDF</button>
-            <button type="button" class="share-mini" id="nativeShare">Share</button>
-            <button type="button" class="share-mini" id="shuffleSpot">Another herd photo</button>
-          </div>
-        </div>
+      <p class="share-lead">Blue Duck Farm card for this animal.</p>
+      <canvas id="shareCanvas" width="1200" height="1600"></canvas>
+      <p class="share-status" id="shareStatus" role="status"></p>
+      <div class="share-actions">
+        <button type="button" class="share-gold" id="downloadPng">Download PNG</button>
+        <button type="button" class="share-gold" id="downloadPdf">Download PDF</button>
+        <button type="button" class="share-mini" id="nativeShare">Share</button>
       </div>
     </div>
   </div>

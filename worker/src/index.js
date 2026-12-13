@@ -1,6 +1,10 @@
-// Locked-down GET proxy for public Hired Hand animal pages, herd listings,
-// sitemaps, and media.hiredhandsoftware.com photos. It adds CORS headers so a
-// static GitHub Pages origin can read them and draw photos onto a canvas.
+// Hired Hand reader for the horn predictor.
+// Animal pages come back as JSON. Photos are proxied with CORS so a canvas can export them.
+import parse from "../../hiredhand-parse.js";
+
+export function animalPayload(html, pageUrl) {
+  return parse.animalPayload(html, pageUrl);
+}
 
 const LISTINGS = new Set([
   "cows",
@@ -203,23 +207,20 @@ export default {
       if (!looksLikeHiredHand(text)) {
         return json(422, { error: "That page did not look like a Hired Hand animal site." });
       }
+      const payload = animalPayload(text, finalUrl.toString());
+      if (!payload.name && !payload.pedigree.sire && payload.latestTtt == null) {
+        return json(422, { error: "That page did not include an animal name, pedigree, or tip-to-tip." });
+      }
       console.log(JSON.stringify({
-        message: "proxy",
+        message: "animal",
         host: finalUrl.hostname,
         path: finalUrl.pathname,
         status: upstream.status,
-        bytes: bytes.byteLength,
+        hasPhoto: Boolean(payload.photoUrl),
+        hasTape: payload.latestTtt != null,
         ms: Date.now() - started,
       }));
-      return new Response(text, {
-        status: 200,
-        headers: corsHeaders({
-          "Content-Type": contentType.toLowerCase().includes("xml")
-            ? "application/xml; charset=utf-8"
-            : "text/html; charset=utf-8",
-          "Cache-Control": "public, max-age=120",
-        }),
-      });
+      return json(200, payload);
     } catch (error) {
       const tooLarge = error instanceof Error && error.message === "too large";
       console.error(JSON.stringify({

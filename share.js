@@ -1,10 +1,13 @@
-/* Share card: prediction, Hired Hand photo and pedigree, Blue Duck branding. */
+/* Share card: prediction, Hired Hand photo and pedigree, Blue Duck branding.
+   Drop the deployed worker origin here after `npx wrangler deploy` from worker/.
+   No trailing slash. Example: "https://blue-duck-hiredhand-proxy.example.workers.dev" */
+var DEFAULT_PROXY_URL = "";
+
 (function () {
   var parse = window.HiredHandParse;
   var FARM_URL = "https://www.blueduckfarmtx.com";
   var SCALE = 2;
   var CARD_W = 1200;
-  var PROXY_KEY = "bdf-hiredhand-proxy";
   var C = {
     navy: "#0e1f38",
     navyDeep: "#0b182c",
@@ -18,7 +21,6 @@
   };
   var catalog = { animals: [] };
   var catalogReady = null;
-  var proxyFromFile = "";
   var currentParsed = null;
   var filled = {};
   var subjectPhoto = null;
@@ -41,13 +43,13 @@
   }
 
   function setStatus(message) {
-    var el = $("shareStatus");
+    var modal = $("shareModal");
+    var el = $(modal && !modal.hidden ? "shareStatus" : "hhStatus");
     if (el) el.textContent = message || "";
   }
 
   function proxyBase() {
-    var field = $("proxyEndpoint");
-    return (field && field.value ? field.value : proxyFromFile || "").trim().replace(/\/$/, "");
+    return String(DEFAULT_PROXY_URL || "").trim().replace(/\/$/, "");
   }
 
   function proxied(target) {
@@ -81,27 +83,6 @@
     return catalogReady;
   }
 
-  function loadProxyConfig() {
-    var saved = "";
-    try {
-      saved = localStorage.getItem(PROXY_KEY) || "";
-    } catch (err) {
-      saved = "";
-    }
-    return fetch("hiredhand-proxy.json")
-      .then(function (res) {
-        return res.ok ? res.json() : {};
-      })
-      .catch(function () {
-        return {};
-      })
-      .then(function (data) {
-        proxyFromFile = (data.endpoint || "").trim();
-        var field = $("proxyEndpoint");
-        if (field && !field.value) field.value = saved || proxyFromFile;
-      });
-  }
-
   function loadImage(src, cors) {
     var key = (cors ? "c:" : "s:") + src;
     if (imageCache.has(key)) return imageCache.get(key);
@@ -130,35 +111,6 @@
     var ctx = canvas.getContext("2d", { willReadFrequently: true });
     ctx.drawImage(img, 0, 0, 8, 8);
     ctx.getImageData(0, 0, 1, 1);
-  }
-
-  function fetchText(target) {
-    if (proxyBase()) {
-      return fetch(proxied(target), { mode: "cors" }).then(function (res) {
-        var type = res.headers.get("content-type") || "";
-        if (!res.ok) {
-          if (type.indexOf("json") !== -1) {
-            return res.json().then(function (body) {
-              throw new Error((body && body.error) || "Proxy returned " + res.status);
-            });
-          }
-          throw new Error("Proxy returned " + res.status);
-        }
-        return res.text();
-      });
-    }
-    return fetch(target, { mode: "cors" })
-      .then(function (res) {
-        if (!res.ok) throw new Error("Hired Hand returned " + res.status);
-        return res.text();
-      })
-      .catch(function () {
-        var error = new Error(
-          "This browser can't read Hired Hand from here. The ranch site does not send Access-Control-Allow-Origin, so a direct fetch can't supply a photo the card is allowed to export. Paste the page, upload a photo, or save the Cloudflare Worker proxy URL."
-        );
-        error.cors = true;
-        throw error;
-      });
   }
 
   function animalFromBundled(row) {
@@ -253,13 +205,6 @@
     });
   }
 
-  function refreshApplyButton() {
-    var button = $("applyHerd");
-    var parsed = currentParsed;
-    var ready = parsed && (parsed.dob || (parsed.latestTtt && parsed.latestTtt.date));
-    button.hidden = !ready;
-  }
-
   function clearUpload() {
     subjectPhoto = null;
     if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
@@ -280,81 +225,89 @@
       });
   }
 
-  function applyAnimal(animal, message) {
-    currentParsed = animal;
-    setPedigreeFields(animal);
-    refreshApplyButton();
-    if (uploadedUrl && subjectPhoto) {
-      setStatus(message || "");
-      return redraw();
-    }
-    setStatus(message || "");
-    return resolvePhoto(animal).then(function (img) {
-      if (img) subjectPhoto = img;
-      else if (animal.photoUrl) {
-        setStatus(
-          (message ? message + " " : "") +
-            "The Hired Hand photo needs the proxy, or you can drop a photo in above."
-        );
-      }
-      return redraw();
-    });
-  }
-
-  function lookupUrl(raw) {
-    var url = String(raw || "").trim();
-    if (!/^https?:\/\//i.test(url)) {
-      setStatus("Paste the full Hired Hand animal page URL.");
+  function loadHiredHand() {
+    var url = value("hhLink");
+    if (!/^https?:\/\/\S+$/i.test(url)) {
+      setStatus("Paste a Hired Hand animal link.");
       return Promise.resolve();
     }
-    setStatus("Reading that Hired Hand page…");
-    return fetchText(url)
-      .then(function (html) {
-        var animal = parse.parseHiredHandHtml(html, url);
-        if (!animal.name && !animal.sire) {
-          setStatus("That page did not include an animal name or pedigree.");
-          return null;
+    if (!proxyBase()) {
+      setStatus("Hired Hand links are not connected yet.");
+      return Promise.resolve();
+    }
+    setStatus("Loading the animal…");
+    return fetch(proxyBase() + "/?url=" + encodeURIComponent(url), { mode: "cors" })
+      .then(function (res) {
+        return res.json().then(function (body) {
+          if (!res.ok) throw new Error((body && body.error) || "Could not read that page.");
+          return body;
+        });
+      })
+      .then(function (data) {
+        var ped = data.pedigree || {};
+        $("cardName").value = data.name || "";
+        $("pedSire").value = ped.sire || "";
+        $("pedDam").value = ped.dam || "";
+        $("pedPgs").value = ped.pgs || "";
+        $("pedPgd").value = ped.pgd || "";
+        $("pedMgs").value = ped.mgs || "";
+        $("pedMgd").value = ped.mgd || "";
+        filled = {
+          sire: ped.sire || "",
+          dam: ped.dam || "",
+          pgs: ped.pgs || "",
+          pgd: ped.pgd || "",
+          mgs: ped.mgs || "",
+          mgd: ped.mgd || "",
+        };
+        currentParsed = {
+          name: data.name || "",
+          sexLabel: data.sex === "bull" ? "Bull" : data.sex === "cow" ? "Cow" : "",
+          dobDisplay: prettyDate(data.dob),
+          sire: ped.sire || "",
+          dam: ped.dam || "",
+          pgs: ped.pgs || "",
+          pgd: ped.pgd || "",
+          mgs: ped.mgs || "",
+          mgd: ped.mgd || "",
+          horns: {},
+          measurements: data.latestTtt == null ? [] : [{
+            type: "Tip to Tip",
+            inches: Number(data.latestTtt),
+            date: data.latestTttDate || "",
+            dateDisplay: prettyDate(data.latestTttDate),
+          }],
+          showGreats: false,
+        };
+        if (data.dob) $("dob").value = data.dob;
+        if (data.sex === "cow" || data.sex === "bull") {
+          $(data.sex === "bull" ? "btnBull" : "btnCow").click();
         }
-        return applyAnimal(animal, "Filled the name and pedigree from the Hired Hand page.");
+        var tape = data.latestTtt == null ? null : Number(data.latestTtt);
+        var canPredict = Boolean(data.dob && data.latestTttDate && tape >= 5);
+        if (canPredict) {
+          $("measDate").value = data.latestTttDate;
+          $("ttt").value = String(tape);
+          $("predictBtn").click();
+        }
+        return resolvePhoto({ photoUrl: data.photoUrl || "" }).then(function (img) {
+          if (uploadedUrl) URL.revokeObjectURL(uploadedUrl);
+          uploadedUrl = "";
+          if ($("photoFile")) $("photoFile").value = "";
+          subjectPhoto = img;
+          if (!canPredict) {
+            setStatus("Loaded the animal. Enter a tip-to-tip of at least 5 inches, then predict.");
+          } else if (!img) {
+            setStatus("Loaded the last measurement and pedigree. You can replace the photo or edit any field.");
+          } else {
+            setStatus("Loaded the last measurement. Edit it if you want, then predict again.");
+          }
+          return redraw();
+        });
       })
       .catch(function (err) {
-        setStatus(err.message);
+        setStatus(err.message || "Could not load that link.");
       });
-  }
-
-  var pasteTimer = 0;
-  function schedulePaste() {
-    window.clearTimeout(pasteTimer);
-    pasteTimer = window.setTimeout(interpretPaste, 280);
-  }
-
-  function interpretPaste() {
-    var text = $("pagePaste").value.trim();
-    if (!text) return;
-    if (/^https?:\/\/\S+$/i.test(text)) {
-      lookupUrl(text);
-      return;
-    }
-    if (text.length < 24) return;
-    var animal = parse.parseAny(text, "");
-    if (!animal.name && !animal.sire && !(animal.measurements || []).length) return;
-    applyAnimal(animal, "Filled the name and pedigree from the pasted page.");
-  }
-
-  function applyToPredictor() {
-    var animal = currentParsed;
-    if (!animal) return;
-    if (animal.dob) $("dob").value = animal.dob;
-    if (animal.latestTtt && animal.latestTtt.date) {
-      $("measDate").value = animal.latestTtt.date;
-      $("ttt").value = String(animal.latestTtt.inches);
-    }
-    if (animal.predictorSex === "cow" || animal.predictorSex === "bull") {
-      $(animal.predictorSex === "bull" ? "btnBull" : "btnCow").click();
-    }
-    $("predictBtn").click();
-    setStatus("Predictor updated from the Hired Hand date of birth, sex, and latest tip-to-tip.");
-    redraw();
   }
 
   function pickSpotlight(excludeName) {
@@ -372,8 +325,9 @@
         return parse.searchKey(animal.name) !== parse.searchKey(excludeName || "");
       });
     }
+    if (!animals.length) return spotlightPick;
     if (!pool.length) pool = animals;
-    spotlightPick = pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+    spotlightPick = pool[Math.floor(Math.random() * pool.length)];
     spotlightImage = null;
     return spotlightPick;
   }
@@ -1174,8 +1128,7 @@
     modal.hidden = false;
     document.body.style.overflow = "hidden";
     $("nativeShare").hidden = !navigator.share;
-    loadProxyConfig()
-      .then(loadCatalog)
+    loadCatalog()
       .then(function () {
         ensureSpotlight(value("cardName"));
         return redraw();
@@ -1183,9 +1136,6 @@
       .catch(function () {
         setStatus("The herd spotlight photos didn't load. The card will still export.");
         return redraw();
-      })
-      .then(function () {
-        $("cardName").focus();
       });
   }
 
@@ -1217,18 +1167,16 @@
     document.addEventListener("keydown", function (event) {
       if (event.key === "Escape" && !$("shareModal").hidden) closeShare();
     });
-    $("pagePaste").addEventListener("input", schedulePaste);
-    $("pagePaste").addEventListener("paste", function () {
-      window.setTimeout(schedulePaste, 0);
+    $("hhLoad").addEventListener("click", loadHiredHand);
+    $("hhLink").addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        loadHiredHand();
+      }
     });
-    $("applyHerd").addEventListener("click", applyToPredictor);
     $("downloadPng").addEventListener("click", downloadPng);
     $("downloadPdf").addEventListener("click", downloadPdf);
     $("nativeShare").addEventListener("click", nativeShare);
-    $("shuffleSpot").addEventListener("click", function () {
-      pickSpotlight(value("cardName"));
-      redraw();
-    });
     ["cardName", "pedSire", "pedDam", "pedPgs", "pedPgd", "pedMgs", "pedMgd"].forEach(function (id) {
       $(id).addEventListener("input", function () {
         redraw();
@@ -1238,52 +1186,6 @@
       var file = $("photoFile").files && $("photoFile").files[0];
       if (file) usePhotoFile(file);
     });
-    var drop = $("photoDrop");
-    ["dragenter", "dragover"].forEach(function (name) {
-      drop.addEventListener(name, function (event) {
-        event.preventDefault();
-        drop.classList.add("dragover");
-      });
-    });
-    ["dragleave", "drop"].forEach(function (name) {
-      drop.addEventListener(name, function (event) {
-        event.preventDefault();
-        drop.classList.remove("dragover");
-      });
-    });
-    drop.addEventListener("drop", function (event) {
-      var file = event.dataTransfer && event.dataTransfer.files && event.dataTransfer.files[0];
-      if (file) usePhotoFile(file);
-    });
-    document.addEventListener("paste", function (event) {
-      if ($("shareModal").hidden) return;
-      var target = event.target;
-      if (target && (target.id === "pagePaste" || target.id === "cardName" || /^ped/.test(target.id || ""))) return;
-      var files = event.clipboardData && event.clipboardData.files;
-      if (files && files[0] && files[0].type.indexOf("image/") === 0) {
-        event.preventDefault();
-        usePhotoFile(files[0]);
-      }
-    });
-    $("clearPhoto").addEventListener("click", function () {
-      clearUpload();
-      if (currentParsed) {
-        resolvePhoto(currentParsed).then(function (img) {
-          subjectPhoto = img;
-          redraw();
-        });
-      } else {
-        redraw();
-      }
-    });
-    $("saveProxy").addEventListener("click", function () {
-      try {
-        localStorage.setItem(PROXY_KEY, proxyBase());
-      } catch (err) {
-        /* private mode */
-      }
-      setStatus(proxyBase() ? "Proxy saved in this browser. Pasted Hired Hand URLs can load live." : "Proxy cleared. Paste the page text instead of a URL.");
-    });
   }
 
   if (document.readyState === "loading") {
@@ -1291,4 +1193,5 @@
   } else {
     wire();
   }
+  loadCatalog().catch(function () {});
 })();
