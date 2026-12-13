@@ -250,6 +250,8 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       mgdSire: dirty ? "" : parsed.mgdSire || "",
       mgdDam: dirty ? "" : parsed.mgdDam || "",
       horns: dirty ? {} : parsed.horns || {},
+      sireTtt: dirty ? null : parsed.sireTtt == null ? null : parsed.sireTtt,
+      damTtt: dirty ? null : parsed.damTtt == null ? null : parsed.damTtt,
       measurements: parsed.measurements || [],
       showGreats: !dirty,
     };
@@ -327,6 +329,8 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
           mgs: ped.mgs || "",
           mgd: ped.mgd || "",
           horns: {},
+          sireTtt: ped.sireTtt == null || ped.sireTtt === "" ? null : ped.sireTtt,
+          damTtt: ped.damTtt == null || ped.damTtt === "" ? null : ped.damTtt,
           measurements: data.latestTtt == null ? [] : [{
             type: "Tip to Tip",
             inches: Number(data.latestTtt),
@@ -433,6 +437,12 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   function hornText(animal, key) {
     var horn = animal.horns && animal.horns[key];
     return horn ? "  " + horn + "″" : "";
+  }
+
+  function parentMeasure(animal, key) {
+    if (!animal || (key !== "sire" && key !== "dam") || !parse.formatParentTtt) return "";
+    var raw = key === "sire" ? animal.sireTtt : animal.damTtt;
+    return parse.formatParentTtt(raw);
   }
 
   function ranchLogoMetrics(img) {
@@ -716,29 +726,98 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     ctx.stroke();
   }
 
-  function drawAncestor(ctx, x, y, width, label, name, horn, great) {
+  function ancestorLine(ctx, label, name, horn, measure, width) {
+    var labelFont = "700 12px Inter, sans-serif";
+    var nameFont = "600 16px Inter, sans-serif";
+    var nameStr = name || "—";
+    var measureText = measure ? "  ·  " + measure : "";
+    var hornSuffix = measure ? "" : horn || "";
+    var labelW = 42;
+    var gap = 8;
+    ctx.font = nameFont;
+    var trailing = measureText || hornSuffix;
+    var trailingW = trailing ? ctx.measureText(trailing).width : 0;
+    var nameBudget = Math.max(72, width - labelW - gap - trailingW);
+    var nameLines = wrapLines(ctx, nameStr, nameBudget).slice(0, 2);
+    if (!nameLines.length) nameLines = [nameStr];
+    var firstW = ctx.measureText(nameLines[0]).width;
+    var trailingOnFirst = !trailing || firstW + trailingW <= width - labelW - gap + 0.5;
+    return {
+      label: label,
+      labelFont: labelFont,
+      nameFont: nameFont,
+      nameLines: nameLines,
+      nameX: labelW + gap,
+      trailing: trailing,
+      trailingW: trailingW,
+      measureText: measureText,
+      firstW: firstW,
+      trailingOnFirst: trailingOnFirst,
+      rowW: Math.min(width, labelW + gap + firstW + (trailingOnFirst ? trailingW : 0)),
+    };
+  }
+
+  function paintAncestor(ctx, x, y, width, row, great) {
     ctx.textAlign = "left";
     ctx.textBaseline = "top";
     ctx.fillStyle = C.goldSoft;
-    ctx.font = "700 12px Inter, sans-serif";
-    ctx.fillText(label, x, y);
+    ctx.font = row.labelFont;
+    ctx.fillText(row.label, x, y + 3);
+    ctx.font = row.nameFont;
     ctx.fillStyle = "#ffffff";
-    ctx.font = "600 16px Inter, sans-serif";
-    var lines = wrapLines(ctx, (name || "—") + (horn || ""), width);
-    lines.slice(0, 2).forEach(function (line, index) {
-      ctx.fillText(line, x + 42, y + index * 18);
-    });
-    var used = Math.max(20, lines.slice(0, 2).length * 18);
+    ctx.fillText(row.nameLines[0], x + row.nameX, y);
+    if (row.trailingOnFirst && row.trailing) {
+      ctx.fillStyle = row.measureText ? C.goldSoft : "#ffffff";
+      ctx.fillText(row.trailing, x + row.nameX + row.firstW, y);
+    }
+    var used = 20;
+    var lineShift = 0;
+    if (!row.trailingOnFirst && row.trailing) {
+      ctx.fillStyle = row.measureText ? C.goldSoft : "#ffffff";
+      ctx.font = row.nameFont;
+      ctx.fillText(row.trailing, x + row.nameX, y + 18);
+      used = 38;
+      lineShift = 1;
+    }
+    for (var i = 1; i < row.nameLines.length; i += 1) {
+      ctx.fillStyle = "#ffffff";
+      ctx.font = row.nameFont;
+      ctx.fillText(row.nameLines[i], x + row.nameX, y + (i + lineShift) * 18);
+      used = (i + lineShift + 1) * 18;
+    }
     if (great) {
       ctx.fillStyle = "rgba(250,245,232,0.62)";
       ctx.font = "500 13px Inter, sans-serif";
-      var greatLines = wrapLines(ctx, great, width - 42);
-      greatLines.slice(0, 2).forEach(function (line, index) {
-        ctx.fillText(line, x + 42, y + used + index * 16);
+      var greatBudget = Math.max(80, width - row.nameX);
+      var greatLines = wrapLines(ctx, great, greatBudget).slice(0, 2);
+      greatLines.forEach(function (line, index) {
+        ctx.fillText(line, x + row.nameX, y + used + 2 + index * 16);
       });
-      used += greatLines.slice(0, 2).length * 16;
+      used += 2 + greatLines.length * 16;
     }
-    return y + used + 8;
+    return y + Math.max(used, 20) + 10;
+  }
+
+  function drawAncestorColumn(ctx, x, y, width, entries) {
+    function rowsFor(budget) {
+      return entries.map(function (entry) {
+        return ancestorLine(ctx, entry.label, entry.name, entry.horn, entry.measure, budget);
+      });
+    }
+    function widest(rows) {
+      return rows.reduce(function (max, row) {
+        return Math.max(max, row.rowW);
+      }, 0);
+    }
+    var natural = rowsFor(width);
+    var inset = Math.max(0, (width - widest(natural)) / 2);
+    var rows = inset ? rowsFor(width - inset) : natural;
+    var start = x + Math.max(0, (width - widest(rows)) / 2);
+    var cursor = y;
+    rows.forEach(function (row, index) {
+      cursor = paintAncestor(ctx, start, cursor, x + width - start, row, entries[index].great);
+    });
+    return cursor;
   }
 
   function cross(left, right) {
@@ -746,23 +825,55 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   }
 
   function drawPedigree(ctx, box, animal) {
+    var center = box.x + box.w / 2;
     ctx.fillStyle = C.goldSoft;
     ctx.font = "700 13px Inter, sans-serif";
-    ctx.textAlign = "left";
+    ctx.textAlign = "center";
     ctx.textBaseline = "top";
-    ctx.fillText("PEDIGREE", box.x, box.y);
-    var y = box.y + 24;
-    var colW = (box.w - 24) / 2;
-    var leftGreat = animal.showGreats ? cross(animal.pgsSire, animal.pgsDam) : "";
-    var leftGreat2 = animal.showGreats ? cross(animal.pgdSire, animal.pgdDam) : "";
-    var rightGreat = animal.showGreats ? cross(animal.mgsSire, animal.mgsDam) : "";
-    var rightGreat2 = animal.showGreats ? cross(animal.mgdSire, animal.mgdDam) : "";
-    var yLeft = drawAncestor(ctx, box.x, y, colW, "SIRE", animal.sire, hornText(animal, "sire"), "");
-    yLeft = drawAncestor(ctx, box.x, yLeft, colW, "PGS", animal.pgs, hornText(animal, "pgs"), leftGreat);
-    drawAncestor(ctx, box.x, yLeft, colW, "PGD", animal.pgd, hornText(animal, "pgd"), leftGreat2);
-    var yRight = drawAncestor(ctx, box.x + colW + 24, y, colW, "DAM", animal.dam, hornText(animal, "dam"), "");
-    yRight = drawAncestor(ctx, box.x + colW + 24, yRight, colW, "MGS", animal.mgs, hornText(animal, "mgs"), rightGreat);
-    drawAncestor(ctx, box.x + colW + 24, yRight, colW, "MGD", animal.mgd, hornText(animal, "mgd"), rightGreat2);
+    ctx.fillText("PEDIGREE", center, box.y);
+    ctx.textAlign = "left";
+
+    var y = box.y + 28;
+    var gap = 80;
+    var colW = Math.min(400, (box.w - gap) / 2);
+    var leftX = center - (colW * 2 + gap) / 2;
+    var rightX = leftX + colW + gap;
+    var sireMeasure = parentMeasure(animal, "sire");
+    var damMeasure = parentMeasure(animal, "dam");
+    drawAncestorColumn(ctx, leftX, y, colW, [
+      { label: "SIRE", name: animal.sire, horn: hornText(animal, "sire"), measure: sireMeasure, great: "" },
+      {
+        label: "PGS",
+        name: animal.pgs,
+        horn: hornText(animal, "pgs"),
+        measure: "",
+        great: animal.showGreats ? cross(animal.pgsSire, animal.pgsDam) : "",
+      },
+      {
+        label: "PGD",
+        name: animal.pgd,
+        horn: hornText(animal, "pgd"),
+        measure: "",
+        great: animal.showGreats ? cross(animal.pgdSire, animal.pgdDam) : "",
+      },
+    ]);
+    drawAncestorColumn(ctx, rightX, y, colW, [
+      { label: "DAM", name: animal.dam, horn: hornText(animal, "dam"), measure: damMeasure, great: "" },
+      {
+        label: "MGS",
+        name: animal.mgs,
+        horn: hornText(animal, "mgs"),
+        measure: "",
+        great: animal.showGreats ? cross(animal.mgsSire, animal.mgsDam) : "",
+      },
+      {
+        label: "MGD",
+        name: animal.mgd,
+        horn: hornText(animal, "mgd"),
+        measure: "",
+        great: animal.showGreats ? cross(animal.mgdSire, animal.mgdDam) : "",
+      },
+    ]);
   }
 
   function drawTapes(ctx, box, tapes) {
@@ -778,6 +889,39 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     });
   }
 
+  function footerLogoSize(img) {
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    if (!(iw > 0) || !(ih > 0)) return { logoW: 0, logoH: 0 };
+    var logoH = 72;
+    var logoW = logoH * (iw / ih);
+    if (logoW > 220) {
+      logoW = 220;
+      logoH = logoW * (ih / iw);
+    }
+    return { logoW: logoW, logoH: logoH };
+  }
+
+  // Center the logo and lines on the card when they clear the QR.
+  // Otherwise center them in the open space to the right of the QR.
+  function footerColumn(ctx, box, qrRight, logoW) {
+    var clearance = 40;
+    var sidePad = 48;
+    var fullCenter = box.x + box.w / 2;
+    ctx.font = '700 26px "Playfair Display", Georgia, serif';
+    var headlineW = ctx.measureText(TOOL_HEADLINE).width;
+    var leftLimit = qrRight + clearance;
+    var rightLimit = box.x + box.w - sidePad;
+    var fullHalf = Math.min(fullCenter - leftLimit, rightLimit - fullCenter);
+    var fullTextW = Math.max(280, fullHalf * 2);
+    var markW = Math.max(logoW, headlineW);
+    if (markW <= fullTextW && fullHalf > 0) {
+      return { centerX: fullCenter, maxTextW: fullTextW };
+    }
+    var centerX = (leftLimit + rightLimit) / 2;
+    return { centerX: centerX, maxTextW: Math.max(280, rightLimit - leftLimit) };
+  }
+
   function drawFooter(ctx, box, model, links) {
     ctx.fillStyle = C.spot;
     ctx.fillRect(box.x, box.y, box.w, box.h);
@@ -785,7 +929,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     ctx.fillRect(box.x, box.y, box.w, 3);
 
     var qrSize = 124;
-    var qrX = 44;
+    var qrX = box.x + 44;
     var qrY = box.y + 3 + (box.h - 3 - qrSize) / 2;
     roundRect(ctx, qrX, qrY, qrSize, qrSize, 10);
     ctx.fillStyle = C.cream;
@@ -795,38 +939,46 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     }
     links.push({ href: TOOL_URL, x: qrX, y: qrY, w: qrSize, h: qrSize });
 
-    var textX = qrX + qrSize + 32;
-    var textW = CARD_W - textX - 44;
-    var textY = box.y + 26;
-    if (model.logo) {
-      var iw = model.logo.naturalWidth || model.logo.width;
-      var ih = model.logo.naturalHeight || model.logo.height;
-      var logoH = 72;
-      var logoW = logoH * (iw / ih);
-      if (logoW > 220) {
-        logoW = 220;
-        logoH = logoW * (ih / iw);
-      }
-      ctx.drawImage(model.logo, textX, textY, logoW, logoH);
-      textY += logoH + 14;
+    var logo = model.logo ? footerLogoSize(model.logo) : { logoW: 0, logoH: 0 };
+    var column = footerColumn(ctx, box, qrX + qrSize, logo.logoW);
+    ctx.font = '700 26px "Playfair Display", Georgia, serif';
+    var headline = wrapLines(ctx, TOOL_HEADLINE, column.maxTextW).slice(0, 2);
+    var headlineH = Math.max(32, headline.length * 32);
+    ctx.font = "500 16px Inter, sans-serif";
+    var cta = wrapLines(ctx, TOOL_CTA, column.maxTextW).slice(0, 3);
+    var ctaH = cta.length * 22;
+    var logoGap = logo.logoH ? 14 : 0;
+    var stackH = logo.logoH + logoGap + headlineH + 6 + ctaH;
+    var textY = box.y + 3 + Math.max(12, (box.h - 3 - stackH) / 2);
+
+    if (model.logo && logo.logoW) {
+      ctx.drawImage(model.logo, column.centerX - logo.logoW / 2, textY, logo.logoW, logo.logoH);
+      textY += logo.logoH + logoGap;
     }
-    ctx.textAlign = "left";
+
+    ctx.textAlign = "center";
     ctx.textBaseline = "top";
     ctx.fillStyle = "#ffffff";
     ctx.font = '700 26px "Playfair Display", Georgia, serif';
-    var headline = wrapLines(ctx, TOOL_HEADLINE, textW);
-    headline.slice(0, 2).forEach(function (line, index) {
-      ctx.fillText(line, textX, textY + index * 32);
+    var headlineW = 0;
+    headline.forEach(function (line, index) {
+      headlineW = Math.max(headlineW, ctx.measureText(line).width);
+      ctx.fillText(line, column.centerX, textY + index * 32);
     });
-    var headlineH = Math.max(32, headline.slice(0, 2).length * 32);
-    links.push({ href: TOOL_URL, x: textX, y: textY, w: textW, h: headlineH });
+    links.push({
+      href: TOOL_URL,
+      x: column.centerX - headlineW / 2,
+      y: textY,
+      w: headlineW,
+      h: headlineH,
+    });
     textY += headlineH + 6;
     ctx.fillStyle = "rgba(250,245,232,0.82)";
     ctx.font = "500 16px Inter, sans-serif";
-    var cta = wrapLines(ctx, TOOL_CTA, textW);
-    cta.slice(0, 3).forEach(function (line, index) {
-      ctx.fillText(line, textX, textY + index * 22);
+    cta.forEach(function (line, index) {
+      ctx.fillText(line, column.centerX, textY + index * 22);
     });
+    ctx.textAlign = "left";
   }
 
   function logoIsLight(img) {

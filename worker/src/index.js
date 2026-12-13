@@ -19,6 +19,7 @@ const LISTINGS = new Set([
 
 const MAX_HTML_BYTES = 1_500_000;
 const MAX_IMAGE_BYTES = 8_000_000;
+const PARENT_FETCH_TIMEOUT_MS = 3500;
 
 export function isAllowedTarget(raw) {
   let url;
@@ -158,6 +159,87 @@ function looksLikeHiredHand(text) {
   return /hiredhandsoftware|pagemodule_AnimalDetail|AnimalID=|amsweb/i.test(text);
 }
 
+function upgradePageUrl(raw) {
+  let url;
+  try {
+    url = new URL(String(raw || ""));
+  } catch {
+    return "";
+  }
+  if (url.protocol === "http:") url.protocol = "https:";
+  if (url.protocol !== "https:") return "";
+  return url.toString();
+}
+
+async function fetchParentHtml(url) {
+  let upstream;
+  try {
+    upstream = await fetch(url, {
+      method: "GET",
+      redirect: "follow",
+      headers: {
+        Accept: "text/html,application/xhtml+xml",
+        "User-Agent": "BlueDuckHornPredictor/1.0 (+https://www.blueduckfarmtx.com)",
+      },
+      signal: AbortSignal.timeout(PARENT_FETCH_TIMEOUT_MS),
+    });
+  } catch {
+    return null;
+  }
+  if (!upstream.ok) return null;
+  let finalUrl;
+  try {
+    finalUrl = new URL(upstream.url);
+  } catch {
+    return null;
+  }
+  if (!isAllowedTarget(finalUrl.toString())) return null;
+  const contentType = (upstream.headers.get("content-type") || "").toLowerCase();
+  if (contentType.startsWith("image/")) return null;
+  try {
+    const bytes = await readCapped(upstream, MAX_HTML_BYTES);
+    const text = new TextDecoder("utf-8").decode(bytes);
+    return looksLikeHiredHand(text) ? text : null;
+  } catch {
+    return null;
+  }
+}
+
+export function parentTipFromHtml(html, pageUrl, inline) {
+  let pageTip = null;
+  if (html && looksLikeHiredHand(html)) {
+    pageTip = parse.tipRecord(parse.parseHiredHandHtml(html, pageUrl || "").measurements);
+  }
+  return parse.combineParentTtt(pageTip, inline);
+}
+
+async function resolveParentTtt(source, loadHtml) {
+  const inline = source && source.inline ? source.inline : null;
+  const target = upgradePageUrl(source && source.url);
+  if (!target || !isAllowedTarget(target)) return parse.combineParentTtt(null, inline);
+  try {
+    const html = await loadHtml(target);
+    return parentTipFromHtml(html, target, inline);
+  } catch {
+    return parse.combineParentTtt(null, inline);
+  }
+}
+
+// Fills pedigree.sireTtt and pedigree.damTtt from the sire and dam pages.
+// A failed or slow parent fetch falls back to an inline pedigree-cell tape, or null.
+export async function attachParentTips(payload, html, pageUrl, loadHtml) {
+  const pedigree = payload.pedigree || (payload.pedigree = {});
+  const sources = parse.parentSources(html, pageUrl);
+  const load = loadHtml || fetchParentHtml;
+  const [sireTtt, damTtt] = await Promise.all([
+    resolveParentTtt(sources.sire, load),
+    resolveParentTtt(sources.dam, load),
+  ]);
+  pedigree.sireTtt = sireTtt;
+  pedigree.damTtt = damTtt;
+  return payload;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const started = Date.now();
@@ -260,6 +342,17 @@ export default {
       if (!payload.name && !payload.pedigree.sire && payload.latestTtt == null) {
         return json(422, { error: "That page did not include an animal name, pedigree, or tip-to-tip." });
       }
+      try {
+        await attachParentTips(payload, text, finalUrl.toString());
+      } catch (error) {
+        payload.pedigree.sireTtt = null;
+        payload.pedigree.damTtt = null;
+        console.error(JSON.stringify({
+          message: "parent tip failed",
+          host: finalUrl.hostname,
+          error: error instanceof Error ? error.message : String(error),
+        }));
+      }
       console.log(JSON.stringify({
         message: "animal",
         host: finalUrl.hostname,
@@ -267,6 +360,8 @@ export default {
         status: upstream.status,
         hasPhoto: Boolean(payload.photoUrl),
         hasTape: payload.latestTtt != null,
+        hasSireTtt: payload.pedigree.sireTtt != null,
+        hasDamTtt: payload.pedigree.damTtt != null,
         ms: Date.now() - started,
       }));
       return json(200, payload);

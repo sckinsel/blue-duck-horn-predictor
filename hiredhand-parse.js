@@ -271,6 +271,173 @@
     if (parts.horn) horns[key] = parts.horn;
   }
 
+  function roundInches(value) {
+    var n = Number(value);
+    if (!isFinite(n)) return null;
+    return Math.round(n * 10000) / 10000;
+  }
+
+  function tableRichGrid(tableHtml) {
+    var rows = [];
+    var trMatch = tableHtml.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) || [];
+    var pending = [];
+    trMatch.forEach(function (tr) {
+      var cells = [];
+      var tds = tr.match(/<td\b[^>]*>[\s\S]*?<\/td>/gi) || [];
+      var col = 0;
+      function occupy() {
+        while (pending[col] && pending[col].left > 0) {
+          cells[col] = { text: pending[col].text, html: pending[col].html };
+          pending[col].left -= 1;
+          col += 1;
+        }
+      }
+      tds.forEach(function (td) {
+        occupy();
+        var attrs = (td.match(/^<td\b([^>]*)>/i) || ["", ""])[1];
+        var rowspan = Number((attrs.match(/rowspan\s*=\s*"?(\d+)/i) || [])[1] || 1);
+        var inner = td.replace(/^<td\b[^>]*>/i, "").replace(/<\/td>$/i, "");
+        var text = stripTags(inner);
+        cells[col] = { text: text, html: inner };
+        if (rowspan > 1) pending[col] = { text: text, html: inner, left: rowspan - 1 };
+        col += 1;
+      });
+      occupy();
+      rows.push(cells);
+    });
+    return rows;
+  }
+
+  function animalHref(inner, base) {
+    var re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+    var fallback = "";
+    var match;
+    while ((match = re.exec(String(inner || "")))) {
+      var href = attr(match[1], "href");
+      if (!href || !/animalid=/i.test(href)) continue;
+      var absolute;
+      try {
+        absolute = new URL(href, base || FARM).toString();
+      } catch (err) {
+        continue;
+      }
+      if (!fallback) fallback = absolute;
+      if (stripTags(match[2])) return absolute;
+    }
+    return fallback;
+  }
+
+  function inlineTip(text) {
+    var parts = splitHorn(text);
+    if (!parts.horn) return null;
+    var n = roundInches(parts.horn);
+    if (n == null || n <= 0) return null;
+    return { ttt: n, date: null };
+  }
+
+  function parentLinkPair(html, pageUrl) {
+    var block = String(html || "").match(/id="[^"]*tcolSireDam"[^>]*>([\s\S]*?)<\/div>/i);
+    var urls = [];
+    if (!block) return { sireUrl: "", damUrl: "" };
+    var re = /<a\b([^>]*)>([\s\S]*?)<\/a>/gi;
+    var match;
+    while ((match = re.exec(block[1]))) {
+      var href = attr(match[1], "href");
+      if (!href || !/animalid=/i.test(href)) continue;
+      try {
+        urls.push(new URL(href, pageUrl || FARM).toString());
+      } catch (err) {
+        continue;
+      }
+    }
+    return { sireUrl: urls[0] || "", damUrl: urls[1] || "" };
+  }
+
+  // Sire and dam page links, plus a tip-to-tip written in the pedigree cell.
+  function parentSources(html, pageUrl) {
+    var result = {
+      sire: { url: "", inline: null },
+      dam: { url: "", inline: null },
+    };
+    var source = String(html || "");
+    var table = source.match(/<table\b[^>]*\bid=["']pedigree["'][^>]*>[\s\S]*?<\/table>/i);
+    if (table) {
+      var grid = tableRichGrid(table[0]);
+      var texts = grid.map(function (row) {
+        return row.map(function (cell) {
+          return cell ? cell.text : "";
+        });
+      });
+      var cols = nameColumns(texts);
+      var parentCol = cols[1];
+      var mid = Math.floor(grid.length / 2);
+      function read(cell) {
+        if (!cell) return { url: "", inline: null };
+        return {
+          url: animalHref(cell.html, pageUrl),
+          inline: inlineTip(cell.text),
+        };
+      }
+      if (parentCol != null) {
+        result.sire = read(grid[0] && grid[0][parentCol]);
+        result.dam = read(grid[mid] && grid[mid][parentCol]);
+      }
+    }
+    if (!result.sire.url || !result.dam.url) {
+      var linked = parentLinkPair(source, pageUrl);
+      if (!result.sire.url) result.sire.url = linked.sireUrl;
+      if (!result.dam.url) result.dam.url = linked.damUrl;
+    }
+    return result;
+  }
+
+  // Latest dated tip-to-tip, then the larger tape when dates tie or are missing.
+  function tipRecord(measurements) {
+    var tips = (measurements || []).filter(function (row) {
+      return row && /tip\s*to\s*tip/i.test(row.type || "") && isFinite(row.inches) && row.inches > 0;
+    });
+    if (!tips.length) return null;
+    tips.sort(function (a, b) {
+      var dateCmp = String(b.date || "").localeCompare(String(a.date || ""));
+      if (dateCmp) return dateCmp;
+      return b.inches - a.inches;
+    });
+    var best = tips[0];
+    return { ttt: roundInches(best.inches), date: best.date || null };
+  }
+
+  function parseTttNumber(value) {
+    if (typeof value === "number") return isFinite(value) ? roundInches(value) : null;
+    if (value == null) return null;
+    var match = String(value).trim().match(/(\d{1,3}(?:\.\d+)?)/);
+    if (!match) return null;
+    return roundInches(match[1]);
+  }
+
+  function validTip(tip) {
+    if (tip == null || tip === "") return null;
+    var n = parseTttNumber(typeof tip === "object" ? tip.ttt : tip);
+    if (n == null || n <= 0 || n > 200) return null;
+    var date = tip && typeof tip === "object" && tip.date ? String(tip.date) : null;
+    return { ttt: n, date: date };
+  }
+
+  // Page tape when it is the larger (or only) measurement; otherwise the pedigree-cell tape.
+  function combineParentTtt(pageTip, inlineTip) {
+    var page = validTip(pageTip);
+    var inline = validTip(inlineTip);
+    if (!page) return inline;
+    if (!inline) return page;
+    if (inline.ttt > page.ttt) return { ttt: inline.ttt, date: inline.date };
+    return { ttt: page.ttt, date: page.date };
+  }
+
+  // Share card accepts a number, a string such as 88.5", or { ttt, date }.
+  function formatParentTtt(value) {
+    var tip = validTip(value);
+    return tip ? String(tip.ttt) + '"' : "";
+  }
+
   function parseHiredHandHtml(html, pageUrl) {
     var source = String(html || "");
     var pedigree = pedigreeFromTable(source);
@@ -569,6 +736,10 @@
     predictorSex: predictorSex,
     parseHiredHandHtml: parseHiredHandHtml,
     parsePlainHiredHand: parsePlainHiredHand,
+    parentSources: parentSources,
+    tipRecord: tipRecord,
+    combineParentTtt: combineParentTtt,
+    formatParentTtt: formatParentTtt,
     parseAny: parseAny,
     parseSitemapXml: parseSitemapXml,
     parseListingHtml: parseListingHtml,
