@@ -1,0 +1,48 @@
+{
+  "source": "https://www.blueduckfarmtx.com/",
+  "retrieved": "2026-12-12",
+  "animals": [
+    {
+      "name": "NACC BAM 💥 BAM 💥",
+      "photo": "herd/photos/nacc-bam-bam.jpg"
+    },
+    {
+      "name": "RNL Wilma",
+      "photo": "herd/photos/rnl-wilma.jpg"
+    },
+    {
+      "name": "🥃 DH WHISKEY GIRL",
+      "photo": "herd/photos/dh-whiskey-girl.jpg"
+    },
+    {
+      "name": "TT Jaguar Laura",
+      "photo": "laura.jpg"
+    },
+    {
+      "name": "JEST A JUNGLE CAT 🐆",
+      "photo": "herd/photos/jest-a-jungle-cat.jpg"
+    },
+    {
+      "name": "🔵🦆Sicario (bull)",
+      "photo": "herd/photos/sicario.jpg"
+    },
+    {
+      "name": "🔵🦆 Breezy Becca",
+      "photo": "herd/photos/breezy-becca.jpg",
+      "forSale": true,
+      "salePrice": "$6,000"
+    },
+    {
+      "name": "🔵🦆 Line of Fire 🔥",
+      "photo": "herd/photos/line-of-fire.jpg",
+      "forSale": true,
+      "salePrice": "$6,500"
+    },
+    {
+      "name": "Jammin Rose 🌹",
+      "photo": "herd/photos/jammin-rose.jpg",
+      "forSale": true,
+      "salePrice": "$6,000"
+    }
+  ]
+}
