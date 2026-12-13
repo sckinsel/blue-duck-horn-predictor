@@ -178,7 +178,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -376,6 +376,20 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 
+		90718A5FFA18C118337FF02F /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = text;
+			path = OFL.txt;
+			sourceTree = "<group>";
+		};
+
+		90AB8B925AF880D05661D703 /* PBXFileReference */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = file;
+			path = "Rye-Regular.ttf";
+			sourceTree = "<group>";
+		};
+
 		917498A835116AFE30E265CC /* XCConfigurationList */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
@@ -404,6 +418,7 @@
 			isa = PBXGroup;
 			children = (
 				99CD8CF0033E399067A6B747,
+				B94E409EA74847DE26159D4C,
 				6AA02D44832851CEDF7C1F98,
 				5C7779E3E47C77D9F979AFE4,
 				06A7FFE0AD0B73154E63C1CC,
@@ -458,6 +473,11 @@
 			fileRef = BA7E4BC78365D534694C3E62 /* BlueDuckHornPredictor/Views/HerdView.swift */;
 		};
 
+		B77BACF7BDB57E760F855689 /* PBXBuildFile */ = {
+			isa = PBXBuildFile;
+			fileRef = 90AB8B925AF880D05661D703 /* BlueDuckHornPredictor/Fonts/Rye-Regular.ttf */;
+		};
+
 		B7C8C069F5ACDF0CB21D4BEB /* PBXBuildFile */ = {
 			isa = PBXBuildFile;
 			fileRef = 25599653996EDA48E6BDBC5B /* BlueDuckHornPredictorTests/ScreenshotDemoTests.swift */;
@@ -466,6 +486,17 @@
 		B8E1FBBA43F9C5F50804EA52 /* PBXBuildFile */ = {
 			isa = PBXBuildFile;
 			fileRef = C2E5229D8E8C324DB21A653F /* BlueDuckHornPredictorTests/PredictionEngineTests.swift */;
+		};
+
+		B94E409EA74847DE26159D4C /* PBXGroup */ = {
+			isa = PBXGroup;
+			children = (
+				90718A5FFA18C118337FF02F,
+				90AB8B925AF880D05661D703,
+			);
+			name = Fonts;
+			path = Fonts;
+			sourceTree = "<group>";
 		};
 
 		BA5CACB5284E78C10281FE41 /* PBXFileReference */ = {
@@ -488,7 +519,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = NO;
@@ -675,7 +706,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -765,7 +796,7 @@
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 4;
+				CURRENT_PROJECT_VERSION = 5;
 				DEVELOPMENT_TEAM = XJCQ5A95MQ;
 				GENERATE_INFOPLIST_FILE = YES;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
@@ -825,6 +856,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				E08066FBE07F0EFC676A3F96,
+				B77BACF7BDB57E760F855689,
 				E35E04937C69003894D71323,
 			);
 			runOnlyForDeploymentPostprocessing = 0;

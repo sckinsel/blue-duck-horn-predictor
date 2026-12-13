@@ -135,7 +135,6 @@ struct PredictView: View {
 
     private var inputCard: some View {
         VStack(alignment: .leading, spacing: 16) {
-            SectionTitle(index: "1", title: "Animal Details")
             nameField
             linkField
             if sizeClass == .regular {
@@ -176,7 +175,7 @@ struct PredictView: View {
 
     private var nameField: some View {
         VStack(alignment: .leading, spacing: 6) {
-            FieldLabel(text: "NAME OR TAG")
+            FieldLabel(text: "NAME OR TAG", optional: true)
             TextField("e.g. Laura or 214", text: $animalName)
                 .textInputAutocapitalization(.words)
                 .focused($focusedField, equals: .name)
@@ -193,7 +192,7 @@ struct PredictView: View {
 
     private var linkField: some View {
         VStack(alignment: .leading, spacing: 8) {
-            FieldLabel(text: "HIRED HAND LINK")
+            FieldLabel(text: "HIRED HAND LINK", optional: true)
             TextField("https://…/Default.aspx?AnimalID=…", text: $hiredHandLink)
                 .textInputAutocapitalization(.never)
                 .autocorrectionDisabled()
@@ -213,7 +212,7 @@ struct PredictView: View {
             .disabled(importingLink || linkIsEmpty)
             .opacity(importingLink || linkIsEmpty ? 0.45 : 1)
             .accessibilityLabel("Load Hired Hand animal")
-            Text("Optional. Fills the name, date of birth, and the latest tape.")
+            Text("Fills the name, date of birth, and the latest tape.")
                 .font(.caption)
                 .foregroundStyle(FarmTheme.muted)
                 .fixedSize(horizontal: false, vertical: true)
@@ -272,7 +271,6 @@ struct PredictView: View {
 
     private func resultCard(_ prediction: HornPrediction) -> some View {
         VStack(alignment: .leading, spacing: 16) {
-            SectionTitle(index: "2", title: "Prediction")
             VStack(spacing: 4) {
                 Text("Projected Mature Tip-to-Tip")
                     .font(.caption.weight(.semibold))
@@ -358,7 +356,7 @@ struct PredictView: View {
 
     private func milestoneCard(_ prediction: HornPrediction) -> some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text("Growth Milestone Projection")
+            Text("Milestones")
                 .font(.system(.title3, design: .serif).weight(.semibold))
                 .foregroundStyle(FarmTheme.navy)
             MilestoneTable(rows: prediction.milestones)

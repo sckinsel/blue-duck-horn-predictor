@@ -40,6 +40,10 @@
 	</dict>
 	<key>UIRequiresFullScreen</key>
 	<false/>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Rye-Regular.ttf</string>
+	</array>
 	<key>UIStatusBarStyle</key>
 	<string>UIStatusBarStyleLightContent</string>
 	<key>UISupportedInterfaceOrientations</key>

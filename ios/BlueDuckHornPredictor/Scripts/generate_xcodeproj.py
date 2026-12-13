@@ -59,6 +59,8 @@ def file_type(path: Path) -> str:
         return "folder.assetcatalog"
     if name.endswith(".py"):
         return "text.script.python"
+    if name.endswith((".ttf", ".otf")):
+        return "file"
     return "text"
 
 
@@ -262,7 +264,9 @@ def main() -> None:
     app_sources = phase_files(app_files, lambda path: path.suffix == ".swift")
     app_resources = phase_files(
         app_files,
-        lambda path: path.name == "Assets.xcassets" or path.name == "PrivacyInfo.xcprivacy",
+        lambda path: path.name == "Assets.xcassets"
+        or path.name == "PrivacyInfo.xcprivacy"
+        or path.suffix.lower() in {".ttf", ".otf"},
     )
     test_sources = phase_files(test_files, lambda path: path.suffix == ".swift")
     test_resources = phase_files(test_files, lambda path: path.name == "golden.json")
@@ -325,7 +329,7 @@ def main() -> None:
         ("ASSETCATALOG_COMPILER_APPICON_NAME", "AppIcon"),
         ("ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME", "AccentColor"),
         ("CODE_SIGN_STYLE", "Automatic"),
-        ("CURRENT_PROJECT_VERSION", "4"),
+        ("CURRENT_PROJECT_VERSION", "5"),
         ("DEVELOPMENT_TEAM", TEAM),
         ("ENABLE_PREVIEWS", "YES"),
         ("GENERATE_INFOPLIST_FILE", "NO"),
@@ -350,7 +354,7 @@ def main() -> None:
     test_common = [
         ("BUNDLE_LOADER", "$(TEST_HOST)"),
         ("CODE_SIGN_STYLE", "Automatic"),
-        ("CURRENT_PROJECT_VERSION", "4"),
+        ("CURRENT_PROJECT_VERSION", "5"),
         ("DEVELOPMENT_TEAM", TEAM),
         ("GENERATE_INFOPLIST_FILE", "YES"),
         ("IPHONEOS_DEPLOYMENT_TARGET", "17.0"),
