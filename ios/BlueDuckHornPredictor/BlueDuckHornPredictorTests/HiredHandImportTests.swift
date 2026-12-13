@@ -70,6 +70,11 @@ final class HiredHandImportTests: XCTestCase {
         XCTAssertNil(empty.tipToTip)
     }
 
+    func testDateOfBirthParsingAndFormFill() {
+        let failures = HiredHandImportChecks.run()
+        XCTAssertTrue(failures.isEmpty, failures.joined(separator: "\n"))
+    }
+
     func testShareCardMaturityHeadingIsExact() {
         XCTAssertEqual(
             ShareCardCopy.maturityHeading,

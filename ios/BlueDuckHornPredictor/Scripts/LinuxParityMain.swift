@@ -9,7 +9,7 @@ struct LinuxParityMain {
                 exit(2)
             }
             let data = try Data(contentsOf: URL(fileURLWithPath: CommandLine.arguments[1]))
-            let failures = ParityRunner.check(data: data) + EngineExtras.run() + HerdChecks.run()
+            let failures = ParityRunner.check(data: data) + EngineExtras.run() + HerdChecks.run() + HiredHandImportChecks.run()
             if failures.isEmpty {
                 print("All parity and herd checks passed.")
             } else {
