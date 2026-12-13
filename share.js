@@ -7,11 +7,13 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   var parse = window.HiredHandParse;
   var FARM_URL = "https://www.blueduckfarmtx.com";
   var TOOL_URL = "https://sckinsel.github.io/blue-duck-horn-predictor/";
-  var TOOL_HEADLINE = "Blue Duck Farm · Longhorn Horn Predictor";
+  var TOOL_HEADLINE = "Longhorn Horn Predictor";
   var TOOL_CTA = "Predict mature tip-to-tip horn growth for your Texas Longhorns — free tool at blueduckfarmtx.com";
-  var TOOL_SCAN = "Scan to try the Horn Predictor";
   var SCALE = 2;
   var CARD_W = 1200;
+  // Top ranch mark: tall enough to lead the card, wide enough to stay uncropped.
+  var RANCH_LOGO_MAX_H = 204;
+  var RANCH_LOGO_MAX_W = Math.round(CARD_W * 0.62);
   var C = {
     navy: "#0e1f38",
     navyDeep: "#0b182c",
@@ -433,16 +435,33 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     return horn ? "  " + horn + "″" : "";
   }
 
+  function ranchLogoMetrics(img) {
+    var iw = img.naturalWidth || img.width;
+    var ih = img.naturalHeight || img.height;
+    if (!(iw > 0) || !(ih > 0)) iw = ih = 1;
+    var scale = Math.min(RANCH_LOGO_MAX_W / iw, RANCH_LOGO_MAX_H / ih);
+    var dw = iw * scale;
+    var dh = ih * scale;
+    var light = logoIsLight(img);
+    var platePadY = light ? 0 : 12;
+    return {
+      dw: dw,
+      dh: dh,
+      light: light,
+      platePadY: platePadY,
+      bandH: dh + platePadY * 2,
+    };
+  }
+
   function layoutOf(model) {
     var pad = 48;
     var y = 36;
     var boxes = {};
     if (model.ranchLogo || model.ranchName) {
-      boxes.ranch = { y: y, h: model.ranchLogo ? 168 : 72 };
-      y += boxes.ranch.h + 8;
+      var ranchH = model.ranchLogo ? ranchLogoMetrics(model.ranchLogo).bandH : 64;
+      boxes.ranch = { y: y, h: ranchH };
+      y += ranchH + 18;
     }
-    boxes.kicker = { y: y, h: 48 };
-    y += 56;
     boxes.name = { y: y, h: 104 };
     y += 112;
     boxes.meta = { y: y, h: 26 };
@@ -483,13 +502,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     ctx.textBaseline = "top";
 
     if (boxes.ranch) drawRanch(ctx, boxes.ranch, model);
-
-    brassRule(ctx, W / 2, boxes.kicker.y + 8, 240);
-    ctx.fillStyle = C.goldSoft;
-    ctx.font = "700 15px Inter, sans-serif";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    ctx.fillText("HORN PREDICTION", W / 2, boxes.kicker.y + 22);
 
     drawCenterText(
       ctx,
@@ -559,23 +571,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
     if (boxes.tapes) drawTapes(ctx, boxes.tapes, model.tapes);
 
     drawFooter(ctx, boxes.footer, model, links);
-  }
-
-  function brassRule(ctx, cx, y, width) {
-    ctx.strokeStyle = C.gold;
-    ctx.lineWidth = 1;
-    ctx.beginPath();
-    ctx.moveTo(cx - width / 2, y);
-    ctx.lineTo(cx - 12, y);
-    ctx.moveTo(cx + 12, y);
-    ctx.lineTo(cx + width / 2, y);
-    ctx.stroke();
-    ctx.save();
-    ctx.translate(cx, y);
-    ctx.rotate(Math.PI / 4);
-    ctx.fillStyle = C.gold;
-    ctx.fillRect(-4, -4, 8, 8);
-    ctx.restore();
   }
 
   function drawChart(ctx, box, model) {
@@ -791,7 +786,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
 
     var qrSize = 124;
     var qrX = 44;
-    var qrY = box.y + 28;
+    var qrY = box.y + 3 + (box.h - 3 - qrSize) / 2;
     roundRect(ctx, qrX, qrY, qrSize, qrSize, 10);
     ctx.fillStyle = C.cream;
     ctx.fill();
@@ -799,20 +794,6 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       ctx.drawImage(model.qr, qrX + 8, qrY + 8, qrSize - 16, qrSize - 16);
     }
     links.push({ href: TOOL_URL, x: qrX, y: qrY, w: qrSize, h: qrSize });
-
-    ctx.textAlign = "center";
-    ctx.textBaseline = "top";
-    ctx.fillStyle = C.goldSoft;
-    ctx.font = "600 13px Inter, sans-serif";
-    var captionMax = 196;
-    var captionWidth = ctx.measureText(TOOL_SCAN).width;
-    if (captionWidth <= captionMax) {
-      ctx.fillText(TOOL_SCAN, qrX + qrSize / 2, qrY + qrSize + 12);
-    } else {
-      wrapLines(ctx, TOOL_SCAN, captionMax).slice(0, 2).forEach(function (line, index) {
-        ctx.fillText(line, qrX + qrSize / 2, qrY + qrSize + 10 + index * 16);
-      });
-    }
 
     var textX = qrX + qrSize + 32;
     var textW = CARD_W - textX - 44;
@@ -830,6 +811,7 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
       textY += logoH + 14;
     }
     ctx.textAlign = "left";
+    ctx.textBaseline = "top";
     ctx.fillStyle = "#ffffff";
     ctx.font = '700 26px "Playfair Display", Georgia, serif';
     var headline = wrapLines(ctx, TOOL_HEADLINE, textW);
@@ -867,27 +849,17 @@ var DEFAULT_PROXY_URL = "https://blue-duck-hiredhand-proxy.skinsel.workers.dev";
   function drawRanch(ctx, box, model) {
     var name = cleanRanchName(model.ranchName);
     if (model.ranchLogo) {
-      var light = logoIsLight(model.ranchLogo);
-      var iw = model.ranchLogo.naturalWidth || model.ranchLogo.width;
-      var ih = model.ranchLogo.naturalHeight || model.ranchLogo.height;
-      if (!(iw > 0) || !(ih > 0)) iw = ih = 1;
-      var maxH = 120;
-      var maxW = 760;
-      var scale = Math.min(maxW / iw, maxH / ih);
-      var dw = iw * scale;
-      var dh = ih * scale;
-      var x = (CARD_W - dw) / 2;
-      var y = box.y + Math.max(0, (box.h - dh) / 2);
-      if (!light) {
+      var metrics = ranchLogoMetrics(model.ranchLogo);
+      var x = (CARD_W - metrics.dw) / 2;
+      var y = box.y + Math.max(0, (box.h - metrics.bandH) / 2);
+      if (!metrics.light) {
         var platePadX = 18;
-        var platePadY = 12;
-        y = box.y + Math.max(0, (box.h - (dh + platePadY * 2)) / 2);
-        roundRect(ctx, x - platePadX, y, dw + platePadX * 2, dh + platePadY * 2, 14);
+        roundRect(ctx, x - platePadX, y, metrics.dw + platePadX * 2, metrics.bandH, 14);
         ctx.fillStyle = C.cream;
         ctx.fill();
-        ctx.drawImage(model.ranchLogo, x, y + platePadY, dw, dh);
+        ctx.drawImage(model.ranchLogo, x, y + metrics.platePadY, metrics.dw, metrics.dh);
       } else {
-        ctx.drawImage(model.ranchLogo, x, y, dw, dh);
+        ctx.drawImage(model.ranchLogo, x, y, metrics.dw, metrics.dh);
       }
       return;
     }
