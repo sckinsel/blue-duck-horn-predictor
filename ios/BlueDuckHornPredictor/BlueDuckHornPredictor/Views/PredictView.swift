@@ -168,6 +168,7 @@ struct PredictView: View {
             DatePicker(title, selection: selection, in: CivilDate.pickerStart...CivilDate.pickerEnd, displayedComponents: .date)
                 .datePickerStyle(.compact)
                 .labelsHidden()
+                .foregroundStyle(FarmTheme.navy)
                 .tint(FarmTheme.brass)
                 .frame(maxWidth: .infinity, alignment: .leading)
         }
@@ -176,8 +177,10 @@ struct PredictView: View {
     private var nameField: some View {
         VStack(alignment: .leading, spacing: 6) {
             FieldLabel(text: "NAME OR TAG", optional: true)
-            TextField("e.g. Laura or 214", text: $animalName)
+            TextField(text: $animalName, prompt: Text("e.g. Laura or 214").foregroundStyle(FarmTheme.muted))
                 .textInputAutocapitalization(.words)
+                .foregroundStyle(FarmTheme.navy)
+                .tint(FarmTheme.navy)
                 .focused($focusedField, equals: .name)
                 .padding(12)
                 .background(fieldBackground)
@@ -193,8 +196,10 @@ struct PredictView: View {
     private var linkField: some View {
         VStack(alignment: .leading, spacing: 8) {
             FieldLabel(text: "HIRED HAND LINK", optional: true)
-            TextField("https://…/Default.aspx?AnimalID=…", text: $hiredHandLink)
+            TextField(text: $hiredHandLink, prompt: Text("https://…/Default.aspx?AnimalID=…").foregroundStyle(FarmTheme.muted))
                 .textInputAutocapitalization(.never)
+                .foregroundStyle(FarmTheme.navy)
+                .tint(FarmTheme.navy)
                 .autocorrectionDisabled()
                 .keyboardType(.URL)
                 .textContentType(.URL)
@@ -242,8 +247,10 @@ struct PredictView: View {
     private var tipField: some View {
         VStack(alignment: .leading, spacing: 6) {
             FieldLabel(text: "TIP-TO-TIP (INCHES)")
-            TextField("e.g. 42.5", text: $tipText)
+            TextField(text: $tipText, prompt: Text("e.g. 42.5").foregroundStyle(FarmTheme.muted))
                 .keyboardType(.decimalPad)
+                .foregroundStyle(FarmTheme.navy)
+                .tint(FarmTheme.navy)
                 .focused($focusedField, equals: .tip)
                 .font(.body.monospacedDigit())
                 .padding(12)
@@ -265,6 +272,7 @@ struct PredictView: View {
                 }
             }
             .pickerStyle(.segmented)
+            .tint(FarmTheme.navy)
             .accessibilityLabel("Sex")
         }
     }
@@ -507,8 +515,10 @@ private struct SaveAnimalSheet: View {
         NavigationStack {
             Form {
                 Section("Name or tag") {
-                    TextField("e.g. Laura or 214", text: $name)
+                    TextField(text: $name, prompt: Text("e.g. Laura or 214").foregroundStyle(FarmTheme.muted))
                         .textInputAutocapitalization(.words)
+                        .foregroundStyle(FarmTheme.navy)
+                        .tint(FarmTheme.navy)
                         .focused($focused)
                 }
                 Section("This tape") {

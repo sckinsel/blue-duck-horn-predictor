@@ -313,19 +313,25 @@ private struct EditAnimalSheet: View {
         NavigationStack {
             Form {
                 Section("Animal") {
-                    TextField("Name or tag", text: $name)
+                    TextField(text: $name, prompt: Text("Name or tag").foregroundStyle(FarmTheme.muted))
                         .textInputAutocapitalization(.words)
+                        .foregroundStyle(FarmTheme.navy)
+                        .tint(FarmTheme.navy)
                     Picker("Sex", selection: $sex) {
                         ForEach(AnimalSex.allCases) { item in
                             Text(item.label).tag(item)
                         }
                     }
+                    .foregroundStyle(FarmTheme.navy)
+                    .tint(FarmTheme.navy)
                     DatePicker(
                         "Date of birth",
                         selection: $birthDate,
                         in: CivilDate.pickerStart...CivilDate.pickerEnd,
                         displayedComponents: .date
                     )
+                    .foregroundStyle(FarmTheme.navy)
+                    .tint(FarmTheme.navy)
                 }
                 if animal.measurements.contains(where: { $0.date < CivilDate(birthDate) }) {
                     Text("One or more tapes fall before this date of birth. They stay saved and are marked on the animal until you remove them.")
@@ -382,8 +388,12 @@ private struct AddTapeSheet: View {
                         in: animal.dateOfBirth.date()...CivilDate.pickerEnd,
                         displayedComponents: .date
                     )
-                    TextField("Tip-to-tip inches", text: $tipText)
+                    .foregroundStyle(FarmTheme.navy)
+                    .tint(FarmTheme.navy)
+                    TextField(text: $tipText, prompt: Text("Tip-to-tip inches").foregroundStyle(FarmTheme.muted))
                         .keyboardType(.decimalPad)
+                        .foregroundStyle(FarmTheme.navy)
+                        .tint(FarmTheme.navy)
                         .focused($focused)
                 }
                 if replacesExisting {

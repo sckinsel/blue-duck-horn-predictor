@@ -13,6 +13,7 @@ struct BlueDuckHornPredictorApp: App {
         WindowGroup {
             RootView()
                 .environment(store)
+                .preferredColorScheme(.light)
         }
     }
 }
