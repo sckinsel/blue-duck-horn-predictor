@@ -96,6 +96,91 @@ test("ranch logo alt text is not used as the ranch name", () => {
   assert.equal(payload.ranchName.toLowerCase().includes("logo"), false);
 });
 
+const PARENT_PAGE = "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=child";
+
+const LINKED_PEDIGREE = `
+<table id="pedigree">
+  <tr>
+    <td rowspan="4">JEST A JUNGLE CAT</td>
+    <td rowspan="4"><div class="line"></div></td>
+    <td rowspan="2">
+      <div class="pedigreeLink">
+        <span><a href='Default.aspx?AnimalID=sire-id&amp;Name=JESTIRON'>JEST IRON 88.5″</a></span>
+      </div>
+    </td>
+    <td rowspan="2"><div class="line"></div></td>
+    <td>IRON MAN</td>
+  </tr>
+  <tr><td>JEST BELLE</td></tr>
+  <tr>
+    <td rowspan="2">
+      <div class="pedigreeLink">
+        <span><a href="Default.aspx?AnimalID=dam-id&amp;Name=JUNGLEQUEEN">JUNGLE QUEEN</a></span>
+      </div>
+    </td>
+    <td rowspan="2"><div class="line"></div></td>
+    <td>JUNGLE KING</td>
+  </tr>
+  <tr><td>QUEEN BEE</td></tr>
+</table>
+<div id="amsweb_pagemodule_AnimalDetail_tcolSireDam">
+  <a href="/Default.aspx?AnimalID=sire-id">JEST IRON</a>
+  x
+  <a href="/Default.aspx?AnimalID=dam-id">JUNGLE QUEEN</a>
+</div>
+`;
+
+test("sire and dam links and an inline tip come from the pedigree table", () => {
+  const animal = parse.parseHiredHandHtml(LINKED_PEDIGREE, PARENT_PAGE);
+  assert.equal(animal.sire, "JEST IRON");
+  assert.equal(animal.dam, "JUNGLE QUEEN");
+  assert.equal(animal.horns.sire, "88.5");
+  assert.equal(animal.pgs, "IRON MAN");
+  assert.equal(animal.mgd, "QUEEN BEE");
+
+  const sources = parse.parentSources(LINKED_PEDIGREE, PARENT_PAGE);
+  assert.equal(
+    sources.sire.url,
+    "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=sire-id&Name=JESTIRON"
+  );
+  assert.deepEqual(sources.sire.inline, { ttt: 88.5, date: null });
+  assert.equal(sources.dam.url, "https://www.blueduckfarmtx.com/Default.aspx?AnimalID=dam-id&Name=JUNGLEQUEEN");
+  assert.equal(sources.dam.inline, null);
+});
+
+test("parent tip prefers the latest page tape, then the larger inline tape", () => {
+  const latest = parse.tipRecord([
+    { type: "Total Horn", inches: 120, date: "2024-11-02" },
+    { type: "Tip to Tip", inches: 80, date: "2020-01-01" },
+    { type: "Tip to Tip", inches: 70, date: "2024-11-02" },
+    { type: "Tip to Tip", inches: 88.5, date: "2024-11-02" },
+  ]);
+  assert.deepEqual(latest, { ttt: 88.5, date: "2024-11-02" });
+
+  assert.deepEqual(
+    parse.combineParentTtt({ ttt: 88.5, date: "2024-11-02" }, { ttt: 70, date: null }),
+    { ttt: 88.5, date: "2024-11-02" }
+  );
+  assert.deepEqual(
+    parse.combineParentTtt({ ttt: 40, date: "2024-11-02" }, { ttt: 91.25, date: null }),
+    { ttt: 91.25, date: null }
+  );
+  assert.deepEqual(parse.combineParentTtt(null, { ttt: 74, date: null }), { ttt: 74, date: null });
+  assert.equal(parse.combineParentTtt(null, null), null);
+});
+
+test("parent tip display accepts an object, a string, or a number", () => {
+  assert.equal(parse.formatParentTtt({ ttt: 88.5, date: "2024-11-02" }), '88.5"');
+  assert.equal(parse.formatParentTtt({ ttt: "88.5\"", date: null }), '88.5"');
+  assert.equal(parse.formatParentTtt('88.5"'), '88.5"');
+  assert.equal(parse.formatParentTtt("88.5″"), '88.5"');
+  assert.equal(parse.formatParentTtt(88.5), '88.5"');
+  assert.equal(parse.formatParentTtt(74), '74"');
+  assert.equal(parse.formatParentTtt(null), "");
+  assert.equal(parse.formatParentTtt(""), "");
+  assert.equal(parse.formatParentTtt({ ttt: null, date: null }), "");
+});
+
 test("name search ignores emoji, case, and spacing", () => {
   assert.equal(parse.matchesQuery("🥃 DH WHISKEY GIRL", "whiskey"), true);
   assert.equal(parse.matchesQuery("TT Jaguar Laura", "jaguar laura"), true);
