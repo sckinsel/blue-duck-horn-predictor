@@ -313,7 +313,7 @@ private struct EditAnimalSheet: View {
         NavigationStack {
             Form {
                 Section("Animal") {
-                    TextField(text: $name, prompt: Text("Name or tag").foregroundStyle(FarmTheme.muted))
+                    TextField("Name or tag", text: $name, prompt: Text("Name or tag").foregroundStyle(FarmTheme.muted))
                         .textInputAutocapitalization(.words)
                         .foregroundStyle(FarmTheme.navy)
                         .tint(FarmTheme.navy)
@@ -390,7 +390,7 @@ private struct AddTapeSheet: View {
                     )
                     .foregroundStyle(FarmTheme.navy)
                     .tint(FarmTheme.navy)
-                    TextField(text: $tipText, prompt: Text("Tip-to-tip inches").foregroundStyle(FarmTheme.muted))
+                    TextField("Tip-to-tip inches", text: $tipText, prompt: Text("Tip-to-tip inches").foregroundStyle(FarmTheme.muted))
                         .keyboardType(.decimalPad)
                         .foregroundStyle(FarmTheme.navy)
                         .tint(FarmTheme.navy)
