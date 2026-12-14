@@ -177,7 +177,7 @@ struct PredictView: View {
     private var nameField: some View {
         VStack(alignment: .leading, spacing: 6) {
             FieldLabel(text: "NAME OR TAG", optional: true)
-            TextField(text: $animalName, prompt: Text("e.g. Laura or 214").foregroundStyle(FarmTheme.muted))
+            TextField("e.g. Laura or 214", text: $animalName, prompt: Text("e.g. Laura or 214").foregroundStyle(FarmTheme.muted))
                 .textInputAutocapitalization(.words)
                 .foregroundStyle(FarmTheme.navy)
                 .tint(FarmTheme.navy)
@@ -196,7 +196,7 @@ struct PredictView: View {
     private var linkField: some View {
         VStack(alignment: .leading, spacing: 8) {
             FieldLabel(text: "HIRED HAND LINK", optional: true)
-            TextField(text: $hiredHandLink, prompt: Text("https://…/Default.aspx?AnimalID=…").foregroundStyle(FarmTheme.muted))
+            TextField("https://…/Default.aspx?AnimalID=…", text: $hiredHandLink, prompt: Text("https://…/Default.aspx?AnimalID=…").foregroundStyle(FarmTheme.muted))
                 .textInputAutocapitalization(.never)
                 .foregroundStyle(FarmTheme.navy)
                 .tint(FarmTheme.navy)
@@ -247,7 +247,7 @@ struct PredictView: View {
     private var tipField: some View {
         VStack(alignment: .leading, spacing: 6) {
             FieldLabel(text: "TIP-TO-TIP (INCHES)")
-            TextField(text: $tipText, prompt: Text("e.g. 42.5").foregroundStyle(FarmTheme.muted))
+            TextField("e.g. 42.5", text: $tipText, prompt: Text("e.g. 42.5").foregroundStyle(FarmTheme.muted))
                 .keyboardType(.decimalPad)
                 .foregroundStyle(FarmTheme.navy)
                 .tint(FarmTheme.navy)
@@ -515,7 +515,7 @@ private struct SaveAnimalSheet: View {
         NavigationStack {
             Form {
                 Section("Name or tag") {
-                    TextField(text: $name, prompt: Text("e.g. Laura or 214").foregroundStyle(FarmTheme.muted))
+                    TextField("e.g. Laura or 214", text: $name, prompt: Text("e.g. Laura or 214").foregroundStyle(FarmTheme.muted))
                         .textInputAutocapitalization(.words)
                         .foregroundStyle(FarmTheme.navy)
                         .tint(FarmTheme.navy)
