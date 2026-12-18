@@ -32,9 +32,9 @@ struct MethodologyView: View {
                         }
 
                         card("The v6 curves") {
-                            Text("Cow projections use the adjusted empirical curve from 703 Arrowhead cows born in 2016 or later, compiled in December 2026. The schedule is adjusted for growth after 84 months so it keeps approaching maturity instead of stopping at a seven-year tape.")
+                            Text("Cow projections use the raw median curve from 703 Arrowhead cows born in 2016 or later, compiled in December 2026.")
                             Text("Bull projections use the empirical curve from 100 Arrowhead Club 100, 90, and 80 bulls, compiled in November 2026.")
-                            Text("A 12-month cow is about 35% of mature horn. A 12-month bull is about 42%.")
+                            Text("A 12-month cow is about 37% of mature horn. A 12-month bull is about 42%.")
                         }
 
                         card("How a projection is made") {

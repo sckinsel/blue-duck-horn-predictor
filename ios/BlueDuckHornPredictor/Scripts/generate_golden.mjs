@@ -33,6 +33,8 @@ const context = {
     },
   },
 };
+// index.html publishes the curve on window for the share card.
+context.window = context;
 vm.createContext(context);
 vm.runInContext(script, context, { filename: "index.html" });
 const { GROWTH_MODELS, monthsBetween, getPercentAtAge, formatAge } = context.__horn;
@@ -149,8 +151,8 @@ for (const months of [0, 1, 2, 5, 6, 11, 12, 13, 18, 24, 25, 36, 47, 48, 60, 83,
 
 const toFixedInputs = [
   0, -0, 0.5, 1.5, 2.5, -0.5, -1.25, 1.25, 1.005, 1.015, 2.675,
-  10, 9.95, 9.994, 0.9948, 0.352, 19.4, 35.2, 99.95, 0.1 + 0.2,
-  1 / 0.352, 1 / 0.194, 1 / 0.4208, 62.5 / 0.752, 5 / 0.194, 0.04, 0.299, 0.3,
+  10, 9.95, 9.994, 0.9948, 0.370, 20.1, 37.0, 99.95, 0.1 + 0.2,
+  1 / 0.370, 1 / 0.201, 1 / 0.4208, 62.5 / 0.780, 5 / 0.201, 0.04, 0.299, 0.3,
 ];
 const toFixedCases = [];
 for (const value of toFixedInputs) {
@@ -208,7 +210,16 @@ function buildPrediction(sex, birthISO, measurementISO, tttString) {
   };
 }
 
+// Raw 703-cow median checks: tape at an anchor age must print these mature and percent labels.
+const cowSanity = [
+  ["2020-01-15", "2021-01-15", "30", "81.1", "37.0%"],
+  ["2020-01-15", "2022-01-15", "60", "93.2", "64.4%"],
+  ["2020-01-15", "2023-01-15", "70", "89.7", "78.0%"],
+  ["2020-01-15", "2024-01-15", "80", "92.6", "86.4%"],
+];
+
 const predictionInputs = [
+  ...cowSanity.map(([birth, measurement, ttt]) => ["cow", birth, measurement, ttt]),
   ["cow", "2020-03-15", "2023-03-15", "62.5"],
   ["cow", "2020-03-15", "2023-03-14", "62.5"],
   ["bull", "2023-04-30", "2024-04-30", "40"],
@@ -253,6 +264,17 @@ for (const input of predictionInputs) {
   const built = buildPrediction(...input);
   if (built.error) throw new Error(`expected a prediction, got ${built.error} for ${input.join(" ")}`);
   predictions.push(built);
+}
+for (const [birth, measurement, ttt, matureLabel, percentLabel] of cowSanity) {
+  const built = predictions.find(
+    (item) => item.sex === "cow" && item.birth === birth && item.measurement === measurement && item.ttt === ttt
+  );
+  if (!built) throw new Error(`missing cow sanity case ${ttt} at ${birth} -> ${measurement}`);
+  if (built.matureLabel !== matureLabel || built.percentLabel !== percentLabel) {
+    throw new Error(
+      `${ttt}" ${birth} -> ${measurement}: got ${built.matureLabel}" ${built.percentLabel}, expected ${matureLabel}" ${percentLabel}`
+    );
+  }
 }
 for (const built of errors) {
   if (!built.error) throw new Error(`expected an error for ${built.ttt}`);
