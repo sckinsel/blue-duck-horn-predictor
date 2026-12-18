@@ -45,6 +45,10 @@ Blue Duck Farm · Horn Predictor · v6 (703 cows / 100 bulls, Dec 2026)
 
 `longhorn,texas,cattle,ranch,cow,bull,heifer,livestock,growth,tape,ttt,tip-to-tip,calf,steer`
 
+### What’s New (1.0.1)
+
+Cow projections now follow the raw median schedule from 703 Arrowhead cows (December 2026). A 12-month cow is about 37% of mature horn.
+
 ### What’s New (1.0)
 
 First release. v6 cow and bull curves, on-device herd tapes, growth chart, and a share card.
@@ -94,7 +98,7 @@ Already set, for Debug and Release, on the project and on both targets:
 - Shared scheme `BlueDuckHornPredictor` at `xcshareddata/xcschemes/BlueDuckHornPredictor.xcscheme`
 - Deployment target iOS 17.0, iPhone and iPad, portrait on iPhone
 - Display name Horn Predictor
-- Version 1.0 (3). The iOS Release workflow archives `CURRENT_PROJECT_VERSION` from this project unless the workflow input overrides it, so the next upload is build 3. Marketing version stays 1.0.
+- Version 1.0.1 (7). The iOS Release workflow archives `CURRENT_PROJECT_VERSION` from this project unless the workflow input overrides it, so a blank `build_number` uploads build 7. Marketing version is 1.0.1.
 
 Xcode Cloud: point the workflow at that project and the shared scheme `BlueDuckHornPredictor`. Archive uses the Release configuration. Signing is automatic for team `XJCQ5A95MQ`, so the workflow does not need a manual signing override. The App ID `com.blueduckfarmtx.hornpredictor` has to exist on that Apple Developer team before the first upload.
 
