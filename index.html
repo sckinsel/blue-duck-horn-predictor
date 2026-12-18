@@ -592,7 +592,7 @@
       </div>
 
       <div class="data-note">
-        <strong>Note:</strong> These projections use 703 Arrowhead cows (Dec 2026, adjusted for post-7-year growth) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 35% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average.
+        <strong>Note:</strong> These projections use the raw medians from 703 Arrowhead cows (Dec 2026) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 37% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average.
       </div>
       <button type="button" class="share-open" id="shareOpen">Share Card</button>
     </div>
@@ -674,18 +674,17 @@
     // =====================================================
     const GROWTH_MODELS = {
       cow: {
-        // Adjusted empirical curve from 703 Arrowhead cows born 2016+ (Dec 2026,
-        // adjusted for post-84-month growth to maturity).
+        // Raw median curve from 703 Arrowhead cows born 2016+ (Dec 2026).
         milestones: [
-          { ageMonths: 6,   pct: 0.194 },
-          { ageMonths: 12,  pct: 0.352 },
-          { ageMonths: 18,  pct: 0.509 },
-          { ageMonths: 24,  pct: 0.621 },
-          { ageMonths: 36,  pct: 0.752 },
-          { ageMonths: 48,  pct: 0.830 },
-          { ageMonths: 60,  pct: 0.879 },
-          { ageMonths: 84,  pct: 0.934 },
-          { ageMonths: 120, pct: 0.965 },
+          { ageMonths: 6,   pct: 0.201 },
+          { ageMonths: 12,  pct: 0.370 },
+          { ageMonths: 18,  pct: 0.530 },
+          { ageMonths: 24,  pct: 0.644 },
+          { ageMonths: 36,  pct: 0.780 },
+          { ageMonths: 48,  pct: 0.864 },
+          { ageMonths: 60,  pct: 0.914 },
+          { ageMonths: 84,  pct: 0.972 },
+          { ageMonths: 120, pct: 0.972 },
           { ageMonths: 180, pct: 0.995 }
         ],
         label: "Cow"

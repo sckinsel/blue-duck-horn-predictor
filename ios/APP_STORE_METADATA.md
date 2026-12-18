@@ -31,7 +31,7 @@ Horn Predictor projects mature Texas Longhorn tip-to-tip from a single tape, usi
 
 Enter a date of birth, a measurement date, sex, and tip-to-tip in inches. The app shows the projected mature size, the percent of mature horn already on the animal, and a milestone table from 6 months through 15 years. A chart draws the v6 growth curve with that measurement on it.
 
-The cow curve is the adjusted empirical schedule from 703 Arrowhead cows born in 2016 or later (December 2026), including growth after seven years. The bull curve is the empirical schedule from 100 Arrowhead Club 100, 90, and 80 bulls (November 2026). A 12-month cow is about 35% of mature horn. A 12-month bull is about 42%.
+The cow curve is the raw median schedule from 703 Arrowhead cows born in 2016 or later (December 2026). The bull curve is the empirical schedule from 100 Arrowhead Club 100, 90, and 80 bulls (November 2026). A 12-month cow is about 37% of mature horn. A 12-month bull is about 42%.
 
 Name the animal when you save it to the herd, and add tapes over time. Each dated measurement keeps its own implied mature size, so you can see whether that animal is tracking the curve as the horns grow. The herd file never leaves the phone or iPad. The projection is calculated on the device. Pasting a Hired Hand link sends that address to the Blue Duck reader to fill in the name and the latest tape, and that lookup is not stored.
 

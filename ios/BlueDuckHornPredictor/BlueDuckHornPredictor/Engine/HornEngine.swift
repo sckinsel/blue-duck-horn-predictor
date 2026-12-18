@@ -27,18 +27,17 @@ struct GrowthMilestone: Identifiable, Equatable {
 }
 
 enum HornCurves {
-    /// Adjusted empirical curve from 703 Arrowhead cows born 2016+ (December 2026),
-    /// adjusted for growth after 84 months.
+    /// Raw median curve from 703 Arrowhead cows born 2016+ (December 2026).
     static let cow: [GrowthMilestone] = [
-        GrowthMilestone(ageMonths: 6, percent: 0.194),
-        GrowthMilestone(ageMonths: 12, percent: 0.352),
-        GrowthMilestone(ageMonths: 18, percent: 0.509),
-        GrowthMilestone(ageMonths: 24, percent: 0.621),
-        GrowthMilestone(ageMonths: 36, percent: 0.752),
-        GrowthMilestone(ageMonths: 48, percent: 0.830),
-        GrowthMilestone(ageMonths: 60, percent: 0.879),
-        GrowthMilestone(ageMonths: 84, percent: 0.934),
-        GrowthMilestone(ageMonths: 120, percent: 0.965),
+        GrowthMilestone(ageMonths: 6, percent: 0.201),
+        GrowthMilestone(ageMonths: 12, percent: 0.370),
+        GrowthMilestone(ageMonths: 18, percent: 0.530),
+        GrowthMilestone(ageMonths: 24, percent: 0.644),
+        GrowthMilestone(ageMonths: 36, percent: 0.780),
+        GrowthMilestone(ageMonths: 48, percent: 0.864),
+        GrowthMilestone(ageMonths: 60, percent: 0.914),
+        GrowthMilestone(ageMonths: 84, percent: 0.972),
+        GrowthMilestone(ageMonths: 120, percent: 0.972),
         GrowthMilestone(ageMonths: 180, percent: 0.995)
     ]
 
@@ -124,7 +123,7 @@ struct HornPrediction: Equatable {
 enum HornEngine {
     static let versionLabel = "v6 (703 cows / 100 bulls, Dec 2026)"
 
-    static let dataNote = "These projections use 703 Arrowhead cows (Dec 2026, adjusted for post-7-year growth) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 35% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average."
+    static let dataNote = "These projections use the raw medians from 703 Arrowhead cows (Dec 2026) and 100 Arrowhead Club 100/90/80 bulls (Nov 2026). A 12-month cow is about 37% of mature horn; a 12-month bull is about 42%. Individual animals can exceed or fall short of the average."
 
     /// Ages shown in the milestone table on the website.
     static let milestoneAges = [6, 12, 18, 24, 36, 48, 60, 84, 120, 180]
