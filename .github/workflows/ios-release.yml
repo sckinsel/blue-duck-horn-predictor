@@ -25,8 +25,8 @@ jobs:
     runs-on: macos-26
     timeout-minutes: 90
     env:
-      # Blank means the Xcode project's CURRENT_PROJECT_VERSION (3). Do not fall
-      # back to github.run_number: that counter is already past 3 and would skip
+      # Blank means the Xcode project's CURRENT_PROJECT_VERSION (7). Do not fall
+      # back to github.run_number: that counter is already past 7 and would skip
       # the next App Store Connect build.
       BUILD_NUMBER: ${{ inputs.build_number }}
     steps:
